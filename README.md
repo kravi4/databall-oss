@@ -4,7 +4,9 @@
 
 Databall is a Python toolkit for studying basketball lineups with reproducible, possession-level evidence. Start with two teammates, compare scoring when they share the floor and when they play apart, and check how much the rest of the offense changes.
 
-This first release includes a game-matched teammate comparison, offensive and defensive regularized adjusted plus-minus (RAPM), a CSV validator, and a synthetic league fixture. The examples require no credentials, external data feeds or hosted model.
+Databall 0.2 includes a local analyst, 24 directional scoring and opportunity rates, an assist network, offensive and defensive regularized adjusted plus-minus (RAPM), and a research runner that evaluates scouting leads on later games. Two fictional datasets let you try the workflow offline after installation.
+
+[Analyst and research guide](docs/research.md) · [Data contract](docs/data.md) · [Methods](docs/methods.md) · [Contributing](CONTRIBUTING.md)
 
 ## Five-minute experiment
 
@@ -29,19 +31,29 @@ The first command after installation asks how player 2 scores when player 1 is p
 
 The generator deliberately gives player 2 more opportunities alongside player 1. The team change has a wide 95% game-bootstrap interval of roughly −18 to +27. An analyst should investigate where the shots came from before claiming the lineup improved. Figures are rounded independently.
 
-## How the analysis works
+## Find a relationship and try to disprove it
 
-```text
-possession CSV
-      |
-      +-- validate game keys, ten distinct players and scoring
-      |
-      +-- compare teammates --> matched games --> scoring and uncertainty
-      |
-      +-- fit RAPM ----------> offense, defense and exposure
+The second example deliberately routes extra dunk attempts from player 1 to player 2. See if the analyst can recover that connection without naming either player.
+
+```bash
+python -m databall examples/events.csv --ask "top dunk credit" --markdown
+python -m databall examples/events.csv --ask "compare 1 to 2 dunk" > evidence.json
+python -m databall examples/events.csv --network > assists.json
+python -m databall examples/events.csv --study 20 study-demo
 ```
 
-Try reversing the direction with `--pair 2 1`. The recipient changes, so the eligible possessions can change too. See [the research note](docs/methods.md) for assumptions, equations and failure modes.
+The analyst finds player 1 → 2, traces 173 credited baskets across all shot types, identifies the least supportive game and checks the relationship with another teammate on court. The separate study freezes rankings on 20 games and tests them on 12 later games. None of the 1,008 synthetic hypotheses pass the full correction. A useful scouting lead can still have weak statistical support.
+
+```text
+possession CSV ── validate lineups, scoring and event identities
+       |
+       +── named pair ── overlap ── scoring, shot mix, evidence
+       +── all pairs ─── rank ───── challenge the strongest lead
+       +── study ─────── freeze ─── held games, baselines, uncertainty
+       +── lineups ───── RAPM ───── offensive and defensive estimates
+```
+
+See [the walkthrough](docs/research.md) for the supported question syntax, abstentions, evidence fields and research assumptions. The analyst uses fixed local tools. It needs no hosted model.
 
 ## Bring your own data
 
@@ -49,6 +61,6 @@ Follow the [data contract](docs/data.md). Use data you have permission to analyz
 
 ## Where we want to go
 
-We want an analyst to trace a basketball claim back to individual possessions and actively search for counterexamples. Useful next contributions include schedule-aware comparisons, uncertainty for player ratings and additional synthetic scenarios that break naive metrics. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
+Useful next contributions include schedule-aware comparisons, uncertainty for player ratings and additional synthetic scenarios that break naive metrics. See [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
 
 Released under [Apache 2.0](LICENSE). No affiliation with a professional league or data provider.
