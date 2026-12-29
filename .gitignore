@@ -1,0 +1,17 @@
+*
+!*/
+!/.gitignore
+!/LICENSE
+!/README.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/pyproject.toml
+!/databall/*.py
+!/tests/*.py
+!/examples/synthetic.csv
+!/docs/*.md
+!/.github/workflows/tests.yml
+.venv/
+__pycache__/
+build/
+dist/
