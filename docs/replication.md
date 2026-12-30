@@ -1,5 +1,7 @@
 # From reader to contributor
 
+[Original training jobs and reproducibility checks](../implementations/native.md) · [Native coverage by paper](../implementations/native-coverage.md)
+
 [Research library](../research/README.md) · [Contribution guide](../CONTRIBUTING.md) · [Experiment template](experiment.md)
 
 See the [paper-to-code index](../implementations/INDEX.md) for study-specific algorithms and [CSV guide](../implementations/inputs.md) for runnable methods.

@@ -8,6 +8,18 @@ When a teammate gets easier shots, does the whole offense improve? Databall foll
 
 > In [Study 069](research/studies/069/main.pdf), the recipient scored more in 11,500 comparisons. In **4,772 of them (41.5%)**, team scoring was flat or lower. That gap is why the analyst checks what happened to the other four players.
 
+## Run the original models
+
+[Native reproduction guide](implementations/native.md) · [Execution status for every paper](implementations/native-coverage.md)
+
+Run the original simulation chain for Studies 039–041, including all three generations of models and their validation controls.
+
+```bash
+uv run --script implementations/native.py 041 --out ../assignment
+```
+
+The native guide also covers the original ten-player scorer, four prepared-data experiments and the V5–V13 walk-forward comparisons. Seven of nine selected simulation RMSEs matched the published values to three decimals. [Two discrepancies remain open](implementations/native.md#read-the-evidence). Full native coverage is incomplete.
+
 ## Train from observations across all 70 papers
 
 Run from the clone with [uv](https://docs.astral.sh/uv/). The first command generates example observations, fits the selected methods and scores held-out cases. The second accepts your own prepared tables.

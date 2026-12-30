@@ -58,3 +58,54 @@ jobs:
           uv run --script implementations/train.py all --inputs "$RUNNER_TEMP/fits/inputs" --out "$RUNNER_TEMP/refit"
           diff -r "$RUNNER_TEMP/fits/predictions" "$RUNNER_TEMP/refit/predictions"
           (cd "$RUNNER_TEMP/refit" && sha256sum -c SHA256SUMS)
+  original-methods:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify panel and trajectory split contracts
+        run: |
+          python -m pip install uv numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
+          python implementations/fidelity.py | diff implementations/native-coverage.md -
+          (cd implementations && python -B -m unittest -v test_native)
+      - name: Refit original destination and linkage models
+        working-directory: implementations
+        run: |
+          d="$RUNNER_TEMP"
+          uv run --script panels.py 023 --out "$d/choices"
+          uv run --script panels.py 023 --inputs "$d/choices/023.csv" --out "$d/choices2"
+          diff "$d/choices/intel_choice_metrics.csv" "$d/choices2/intel_choice_metrics.csv"
+          uv run --script panels.py 038 --out "$d/link"
+          uv run --script panels.py 038 --inputs "$d/link/038.parquet" --out "$d/link2"
+          diff "$d/link/models.csv" "$d/link2/models.csv"
+      - name: Recompute five-channel search and twelve-season fit
+        working-directory: implementations
+        run: |
+          d="$RUNNER_TEMP"
+          uv run --script panels.py 068 --out "$d/league"
+          uv run --script panels.py 065 --inputs "$d/league/observations.parquet" --out "$d/search"
+          diff "$d/league/discovery.csv" "$d/search/discovery.csv"
+          uv run --script panels.py 068 --inputs "$d/league/observations.parquet" --out "$d/refit"
+          diff "$d/league/held.csv" "$d/refit/held.csv"
+      - name: Run archived ten-player scoring on generated and supplied forecasts
+        working-directory: implementations
+        run: |
+          d="$RUNNER_TEMP"
+          python -B native.py 070 --out "$d/ten"
+          python -B native.py 070 --inputs "$d/ten" --out "$d/ten2"
+          python - "$d" <<'PY'
+          import json, sys
+          from pathlib import Path
+          def result(name):
+              r=json.loads((Path(sys.argv[1])/name/"foundation/sprint35/evidence/stress.json").read_text())
+              for k in ("Sprint33","BCD","Full"):
+                  del r[k]["cpu"]
+                  assert 0 <= r[k]["complete"] <= r[k]["two"] <= 1200
+              return r
+          assert result("ten")==result("ten2")
+          PY

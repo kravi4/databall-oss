@@ -1,5 +1,7 @@
 # From paper to implementation
 
+[Original training jobs and reproducibility checks](native.md) · [Native coverage by paper](native-coverage.md)
+
 [70-paper code index](INDEX.md) · [Input contracts](inputs.md) · [Portable functions](portable/) · [Original source tree](source/) · [Research library](../research/README.md)
 
 ## Fit on new observations

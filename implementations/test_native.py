@@ -1,0 +1,68 @@
+"""Small checks for the native runners. No checkpoint or network required."""
+
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import numpy as np
+import pandas as pd
+import native
+import walkforward
+
+
+class Native(unittest.TestCase):
+    def setUp(self):
+        t = TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.d = Path(t.name)
+
+    def test_missing_parent(self):
+        with self.assertRaisesRegex(ValueError, "missing input"):
+            native.run(41, self.d / "out", self.d)
+        self.assertFalse((self.d / "out").exists())
+
+    def test_track_contract(self):
+        out = self.d / "out"
+        out.mkdir()
+        random = np.random.default_rng(10)
+        with patch.dict(native.COUNTS, {41: [2, 2, 2]}):
+            for i in range(3):
+                np.savez(
+                    self.d / f"d{i}.npz",
+                    x=random.normal(size=(2, 40, 11, 2)).astype("f"),
+                    marks=np.zeros((2, 40, 5), int),
+                )
+            native.supplied(self.d, out, 41, set())
+            (self.d / "d1.npz").write_bytes((self.d / "d0.npz").read_bytes())
+            with self.assertRaisesRegex(ValueError, "repeated trajectory"):
+                native.supplied(self.d, out, 41, set())
+            np.savez(
+                self.d / "d0.npz",
+                x=random.normal(size=(2, 40, 11, 2)).astype("f"),
+                marks=np.full((2, 40, 5), 6),
+            )
+            with self.assertRaisesRegex(ValueError, "assignment labels"):
+                native.supplied(self.d, out, 41, set())
+
+    def test_all_vintages(self):
+        for v in range(5, 14):
+            with self.subTest(v=v):
+                out = self.d / f"first{v}"
+                walkforward.run(v, out, None)
+                a = pd.read_csv(out / "predictions.csv")
+                case = out / f"v{v}.csv"
+                g = pd.read_csv(case)
+                g.loc[g.season == 2026, "actual"] += 50
+                g.to_csv(case, index=False)
+                dest = self.d / f"second{v}"
+                walkforward.run(v, dest, out)
+                b = pd.read_csv(dest / "predictions.csv")
+                cols = [
+                    c
+                    for c in a
+                    if c.startswith(f"v{v}_") and not c.endswith(("_through", "_used"))
+                ]
+                self.assertGreaterEqual(len(cols), 6)
+                np.testing.assert_allclose(a[cols], b[cols], atol=1e-9)
+                self.assertFalse(a.loc[a.season == 2018, f"v{v}_joint_used"].any())
+                self.assertFalse(a.actual.equals(b.actual))
