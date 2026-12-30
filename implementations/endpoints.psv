@@ -1,0 +1,71 @@
+id|design|quantity|reference|challenger
+001|weighted|First lineup scoring per 100|Earlier representation|Interaction ensemble
+002|rmse|Post-move points plus rebounds plus assists|Arrival benchmark|Tactical measurement
+003|minutes|Player minutes|Pooled rotation|Participation × conditional minutes
+004|rmse|Arrival production|Static ability|Persistent ability
+005|rmse|Mover production|Prior ability|Ability × new environment
+006|minutes|Regulation allocation|Unconstrained workload|Budget projection
+007|draws|Acquisition surplus in millions|Empirical draws|Gaussian draws
+008|rmse|Production after rotation changes|Baseline minutes input|Simulated minutes input
+009|span|First fix and continuous identity|Original track|Motion bridge
+010|rmse|Production per scheduled game|Independent forecast|Dependence correction
+011|draws|Surplus distribution by transaction phase|Uncalibrated draws|Phase-calibrated draws
+012|rmse|Net points per 100 after changes|Adjusted plus-minus|Structural correction
+013|panel|Integrated losses by target|V8|Joint correction
+014|span|Token continuity through occlusion|V19|Distilled appearance
+015|rmse|Post-move net rating|Roster benchmark|Defense correction
+016|annual|Annual substitution hazard|Constant hazard|Clock hazard
+017|binary|Positive surplus|Uncalibrated probability|Phase calibration
+018|panel|Integrated losses by target|V9|Defense and opportunity
+019|span|Named tracks after reassignment|Frozen control|Two-state reassignment
+020|span|Hidden point recovery versus full paths|Prior motion|Gap bridge
+021|binary|Made field goal|Location model|Average defender distance
+022|binary|Game participation on observed rows|Previous participation|State filter
+023|rank|Destination retrieval|Baseline choice|Market choice
+024|panel|Structural losses by target|Earlier selector|Roster insertion
+025|binary|Later-provider shot conversion|Original time|Corrected time
+026|multi|Next action category|Static policy|History-aware policy
+027|interval|Historical game margin|Schedule control|Logged margin forecast
+028|rmse|Acquisition surplus in millions|Phase distribution|Stochastic insertion
+029|span|Identity after extended gap|V22|Jersey history
+030|rmse|Game margin|Decayed schedule|Dynamic strength
+031|stability|Player reliability between game halves|Offense|Defense
+032|weighted|Scoring in unfamiliar groups|Additive lineup|Pair interactions
+033|interval|Margin interval calibration|Prior schedule|Updated schedule
+034|detection|Player detection at fixed matching threshold|Frozen detector|New detector
+035|span|Initialization versus retention|V24|V25
+036|span|Same-name position hits and continuity|V25|Relative geometry
+037|span|Hindsight upper bound on recovery|Frozen path|Ensemble path
+038|history|Outcome rescoring on common cases|Original history|Revised history
+039|masked|Hidden player errors|Interpolation|Latent prediction
+040|single|Never-visible player error|Prior predictor|Mixture predictor
+041|single|Shuffled roster error|Frozen comparator|Dynamic assignment
+042|single|Eight-second player survival|Previous predictor|Temporal ensemble
+043|single|Whole path under identity uncertainty|Frozen model|Identity-aware model
+044|single|Path transfer across generators|Within-domain rule|Transfer estimator
+045|single|Recovery under behavior changes|Frozen predictor|Behavior model
+046|single|Recovery by tactic|Direct predictor|Intention model
+047|single|Worst decile migration|Previous estimator|Tail-aware estimator
+048|single|Continuity under roster permutation|Index-sensitive estimator|Equivariant prediction
+049|single|Routing by rotation type|Previous estimator|Routed estimate
+050|pair|Original identity with two missing players|No prefix|History prefix
+051|pair|Switched versus trapped paths|Fixed counterpart|Adaptive counterpart
+052|pair|Conditional pair recovery|Fixed assignment|Generative forecast
+053|pair|Recovery by observation schedule|Initial positions|Repeated sightings
+054|pair|Offline recovery after sparse views|Linear interpolation|Backward bridge
+055|pair|Reacquisition across sample rates|Lower frequency|Higher frequency
+056|pair|Recovery from visual initialization|Initial detector|Joint repair
+057|pair|Oracle intervention gain|Frozen tracker|Oracle-assisted tracker
+058|pair|Continuous recovery under camera movement|Prior hybrid|Offline calibration
+059|pair|Worst tenth of maximum misses|Prior reconstruction|Global reconstruction
+060|pair|Reconstruction by camera regime|Original camera|Generalized camera
+061|volume|Scoring and attempts per 100|Teammate absent|Teammate present
+062|pair|Identity revision wins and losses|Frozen path|Revised identity
+063|efficiency|Value per attempt and execution|Teammate absent|Teammate present
+064|finishing|Dunk frequency and direct assist credit|Teammate absent|Teammate present
+065|search|Held-game directional replication|Magnitude ordering|Support-aware ordering
+066|pair|Choosing a path after crossing|Local reader|Learned selection
+067|pair|Joint calibration and trajectory gain|Frozen reader|Joint estimator
+068|balanced|Top-50 practical repeats|Global utility|Interleaved utility
+069|collective|Scoring redistribution|Recipient change|Whole team change
+070|ten|Full roster continuity|Frozen paths|Alternative paths

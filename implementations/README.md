@@ -2,7 +2,21 @@
 
 [70-paper code index](INDEX.md) · [Input contracts](inputs.md) · [Portable functions](portable/) · [Original source tree](source/) · [Research library](../research/README.md)
 
-Three ways to use this collection
+## One command for all 70 evaluations
+
+```bash
+uv run --script implementations/reproduce.py all --out ../synthetic-replay
+```
+
+Each study produces one endpoint report. To run a paper on your predictions, supply a folder with its three-digit CSV filename, e.g. `070.csv`.
+
+```bash
+uv run --script implementations/reproduce.py 070 --inputs ../predictions --out ../tracking-replay
+```
+
+[Read the workflow](replay.md) · [Look up the 70 comparisons and CSV headers](recipes.md)
+
+## Three ways to use this collection
 
 | Goal | Where to start | What you can check |
 |---|---|---|

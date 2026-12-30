@@ -8,6 +8,22 @@ When a teammate gets easier shots, does the whole offense improve? Databall foll
 
 > In [Study 069](research/studies/069/main.pdf), the recipient scored more in 11,500 comparisons. In **4,772 of them (41.5%)**, team scoring was flat or lower. That gap is why the analyst checks what happened to the other four players.
 
+## Replay all 70 paper evaluations
+
+From a clone with uv installed, generate fictional inputs and score one comparison per paper.
+
+```bash
+uv run --script implementations/reproduce.py all --out ../synthetic-replay
+```
+
+Open `../synthetic-replay/README.md` for the results. To evaluate your own forecasts or tracking output, follow the [input guide](implementations/replay.md) and [70-paper recipe list](implementations/recipes.md). Supply one CSV per paper, or choose a single ID such as `070`.
+
+```bash
+uv run --script implementations/reproduce.py all --inputs ../my-tables --out ../my-results
+```
+
+Each recipe reproduces a selected scoring step. Synthetic predictions demonstrate how the evaluation works. Recreating the published findings also requires the historical samples, original training and study-specific controls.
+
 ## Run the research code
 
 Look up any of the **70 papers** in the [implementation index](implementations/INDEX.md). Each entry links to its algorithms, surrounding modules and exhibit code. For a first run, try [five CSV analysis commands](implementations/inputs.md) on synthetic examples or your own records. [Recreate the Study 039 simulation](implementations/README.md#recreate-the-study-039-simulator) without game data.

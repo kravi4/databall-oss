@@ -60,3 +60,5 @@ dist/
 !/implementations/source/veteran/skills*/plan.json
 !/implementations/source/warehouse/history_ab/design.json
 !/.gitattributes
+!/implementations/endpoints.psv
+!/implementations/expected.json

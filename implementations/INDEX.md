@@ -1,6 +1,6 @@
 # Find the implementation behind a paper
 
-[Quickstart](README.md) · [Own-data guide](inputs.md) · [Machine-readable map](studies.json) · [Research library](../research/README.md)
+[Replay 70 evaluations](replay.md) · [CSV recipes](recipes.md) · [Quickstart](README.md) · [Own-data guide](inputs.md) · [Machine-readable map](studies.json) · [Research library](../research/README.md)
 
 Open the paper number for the manuscript, the directory for the complete published module set and the filenames for key algorithms. Exhibit scripts transform intermediate results into manuscript materials. They can require external inputs and directory scaffolding.
 

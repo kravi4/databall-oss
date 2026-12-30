@@ -30,3 +30,8 @@ jobs:
           for method in forecast history collective shots tracking; do
             python examples.py "$method" | python run.py "$method" -
           done
+      - name: Repeat all 70 synthetic evaluations and replay prepared CSVs
+        working-directory: implementations
+        run: |
+          python guide.py
+          python -m unittest -v test_reproduce
