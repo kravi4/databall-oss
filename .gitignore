@@ -62,3 +62,4 @@ dist/
 !/.gitattributes
 !/implementations/endpoints.psv
 !/implementations/expected.json
+!/implementations/kernels/*.py

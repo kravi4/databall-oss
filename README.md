@@ -8,6 +8,19 @@ When a teammate gets easier shots, does the whole offense improve? Databall foll
 
 > In [Study 069](research/studies/069/main.pdf), the recipient scored more in 11,500 comparisons. In **4,772 of them (41.5%)**, team scoring was flat or lower. That gap is why the analyst checks what happened to the other four players.
 
+## Train from observations across all 70 papers
+
+Run from the clone with [uv](https://docs.astral.sh/uv/). The first command generates example observations, fits the selected methods and scores held-out cases. The second accepts your own prepared tables.
+
+```bash
+uv run --script implementations/train.py all --out ../fits
+uv run --script implementations/train.py all --inputs ../my-observations --out ../my-run
+```
+
+**67 workflows fit a model or statistical component.** Three perform direct accounting or tests. The compact suite covers one experiment per paper with shared learners and adaptations. For a full nine-network training and validation run, start with Study 039.
+
+[Training and data guide](implementations/training.md) · [Methods and headers by paper](implementations/training-matrix.md) · [Full Study 039](implementations/training.md#full-study-039-experiment)
+
 ## Replay all 70 paper evaluations
 
 From a clone with uv installed, generate fictional inputs and score one comparison per paper.

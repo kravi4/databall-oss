@@ -4,7 +4,7 @@
 
 See the [paper-to-code index](../implementations/INDEX.md) for study-specific algorithms and [CSV guide](../implementations/inputs.md) for runnable methods.
 
-Start with the [one-command evaluation suite](../implementations/replay.md) and [70 input schemas and examples](../implementations/recipes.md).
+For observation-level inputs, use [training and validation](../implementations/training.md) and the [method matrix](../implementations/training-matrix.md). For existing predictions, start with the [one-command evaluation suite](../implementations/replay.md) and [70 input schemas and examples](../implementations/recipes.md).
 
 ## Pick the level of reproduction you can support
 

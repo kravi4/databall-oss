@@ -2,6 +2,14 @@
 
 [70-paper code index](INDEX.md) · [Input contracts](inputs.md) · [Portable functions](portable/) · [Original source tree](source/) · [Research library](../research/README.md)
 
+## Fit on new observations
+
+```bash
+uv run --script implementations/train.py all --out ../fits
+```
+
+Read the [training guide](training.md) and [70-paper method matrix](training-matrix.md) for input contracts, component scope and the full 039 experiment. Use the following evaluation commands if you already have predictions.
+
 ## One command for all 70 evaluations
 
 ```bash
@@ -60,7 +68,8 @@ Choose a fresh output path outside the repository. The simulator builds 192 trai
 python implementations/replay39.py ../simulation-039
 ```
 
-The output contains arrays and an evidence report. Compare the report to [the archived simulation summary](simulation39.json). Coordinate digests may vary by numerical environment. The release check reproduced all three digests on the build machine. To train nine networks and score them, install PyTorch separately and run `python implementations/replay39.py ../experiment-039 --train`. The optional training path has not been validated end to end in this public release.
+The output contains arrays and an evidence report. Compare the report to [the archived simulation summary](simulation39.json). Coordinate digests may vary by numerical environment. The release check reproduced all three digests on the build machine. The [full training path](training.md#full-study-039-experiment) was exercised on synthetic plays through both the simulator and CSV entry points. The simulator run gave JEPA test RMSEs of 10.470946 and 5.529899 feet.
+
 
 ## Working with the archive
 
