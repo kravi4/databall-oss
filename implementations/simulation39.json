@@ -1,0 +1,29 @@
+{
+  "0": {
+    "n": 192,
+    "rejections": 121,
+    "hidden": [
+      29730,
+      21120
+    ],
+    "coordinates": "6eba46096ee44ff34d70c5f561c07812dbcbfa64422176ebb94d08c73bc4b1d7"
+  },
+  "1": {
+    "n": 32,
+    "rejections": 27,
+    "hidden": [
+      4745,
+      3520
+    ],
+    "coordinates": "480994b4ef1750b6e8347f87303350cfda122433c94230b7db574801c5b899e0"
+  },
+  "2": {
+    "n": 64,
+    "rejections": 55,
+    "hidden": [
+      9870,
+      7040
+    ],
+    "coordinates": "2d3aa602cd61f40dfe2cdeaf12f4dbb0117467b098e7808621b0c051a7287eda"
+  }
+}

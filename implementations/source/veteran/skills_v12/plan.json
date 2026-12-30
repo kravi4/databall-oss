@@ -1,0 +1,54 @@
+{
+  "version": "12.0",
+  "classification": "exploratory historical study",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 12401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 512,
+  "protocol": "2015-26 source, 2018-26 point tests, 2019-26 distributions. Retain anchor in unsupported folds. Label strictly closed before earliest test cutoff. Paired weights and identifiers as V8.",
+  "parent": "c5d153d2c4589f4ae76978adfa16c11d7e92d62c1f031f23a21a356cd43548e4",
+  "tests": {
+    "H1": "2016 to 2026 strict linked shots. C=.1 standardized logistic location plus mean distance after constant velocity shift toward common lag .85s clipped \u00b1.2s vs frozen V11 mean gap. Brier decrease >=.001, abs bias increase <=.005, no worsening within-provider. Game clusters only, no provider generalization claim.",
+    "H2": "strict pregame margin 2018\u201326 vs earlier-closed winner V11 pre, team_pre, home-only or lagged team net. Add ridge alpha=n on home, lagged net, prior team style and last 10 deviations incl repetition and efficiency. RMSE >=.5% relative gain, no full harm. 2018 fallback.",
+    "H3": "zero late features, duplicates, nonreplay historical rows or missing lineage in replay. No promotion.",
+    "future": "First 500 eligible genuinely recorded pregame games after freeze, at least 20 calendar weeks, single scheduled week-block 95% paired interval, .5% RMSE and >=95% issuance. No interim promotion. Unstarted.",
+    "inference": "Holm2 focused sign flips (game Monte Carlo 20000 and exact year), 10000 paired blocks 95% limits below zero plus margins and guards. 108 Holm exploratory, sign floor .003906 > .000463. Economic threshold .25M/leg. No change to incumbents."
+  }
+}

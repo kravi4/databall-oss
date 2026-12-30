@@ -20,3 +20,13 @@ jobs:
           python -I -m databall examples/events.csv --study 20 study-demo
           (cd study-demo && sha256sum -c SHA256SUMS)
       - run: python research/tools/library.py --check
+      - name: Verify research implementation provenance and portable methods
+        working-directory: implementations
+        run: |
+          python catalog.py
+          python extract.py
+          python -m unittest test_public
+          (cd source/foundation/sprint35 && python -m unittest test35)
+          for method in forecast history collective shots tracking; do
+            python examples.py "$method" | python run.py "$method" -
+          done

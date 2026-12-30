@@ -48,3 +48,15 @@ dist/
 !/research/metrics/event_ontology.json
 !/research/metrics/definitions.psv
 .paper-env/
+!/implementations/*.md
+!/implementations/*.py
+!/implementations/portable/*.py
+!/implementations/SHA256SUMS
+!/implementations/recorded.json
+!/implementations/simulation39.json
+!/implementations/studies.json
+!/implementations/source/**/*.py
+!/implementations/source/**/*.sql
+!/implementations/source/veteran/skills*/plan.json
+!/implementations/source/warehouse/history_ab/design.json
+!/.gitattributes

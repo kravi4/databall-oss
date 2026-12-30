@@ -2,6 +2,8 @@
 
 [Research library](../research/README.md) · [Contribution guide](../CONTRIBUTING.md) · [Experiment template](experiment.md)
 
+See the [paper-to-code index](../implementations/INDEX.md) for study-specific algorithms and [CSV guide](../implementations/inputs.md) for runnable methods.
+
 ## Pick the level of reproduction you can support
 
 | Goal | Inputs | Check |

@@ -1,0 +1,69 @@
+from links import *
+
+
+def main():
+    d = read("fixture")
+    old = json.load(gzip.open("baseline/predictions.json.gz"))
+    output = []
+    clocks = {
+        (r["clip"], int(r["i"])): r["clock"]
+        for r in csv.DictReader(open("results/clocks.csv"))
+    }
+    for u in sorted(d["data"]):
+        if not Path("runs/" + u + ".gz").exists():
+            continue
+        models = json.load(gzip.open("runs/" + u + ".gz"))[0]
+        a=models["v20"]
+        cam=np.load("measurements/"+u+".npy")
+        z=np.load("measurements/"+u+".npz")
+        ix=z["ix"];px=z["px"];mask=np.unpackbits(z['mask'],axis=1).reshape(-1,48,24)
+        physical=json.load(gzip.open("measurements/"+u+".gz"))['events']
+        def outlines(i):
+            out=[]
+            for j in np.where(ix[:,0]==i)[0]:
+                _,_,x,y,x1,y1,*_=ix[j]
+                left=[];right=[]
+                for t in range(0,48,3):
+                    k=np.flatnonzero(mask[j,t])
+                    if len(k):
+                        left.append([round(x+k[0]*(x1-x)/24),round(y+t*(y1-y)/48)])
+                        right.append([round(x+k[-1]*(x1-x)/24),round(y+t*(y1-y)/48)])
+                if left:out.append([left+right[::-1],px[j].round(1).tolist()])
+            return out
+        b = json.load(gzip.open("runs/" + u + ".gz"))[0]["v18"]
+        frames = []
+
+        def ps(seq, i):
+            return {n: [round(x, 2), round(y, 2), k] for n, k, x, y in seq[i]["p"]}
+
+        for i, r in enumerate(a):
+            l = d["data"][u]["labels"][i + 2] if i < 98 else None
+            frames.append(
+                dict(
+                    ref=l["true"] if l else {},
+                    ball=l["ball"] if l else None,
+                    estimate=r["b"],
+                    src=r["source"],
+                    vis=r["visibility"],
+                    clock=clocks.get((u, i)),
+                    v20=ps(a,i),v19=ps(models['v19'],i),mask=outlines(i),camera=cam[i].round(2).tolist(),risk=r['risk'],events=[e[0] for e in physical if abs(e[1]-(100+200*i))<=100],
+                    v18=ps(b, i),
+                    **{k: ps(old[k][u], i) for k in ["v14", "v15", "v16", "v17"]},
+                )
+            )
+        output.append(
+            dict(
+                clip=u,
+                frames=frames,
+                spans=[s for s in d["spans"] if s["clip"] == u and s["hz"] == 5],
+            )
+        )
+    Path("review.html").write_text(
+        Path("viewer.html")
+        .read_text()
+        .replace("PAYLOAD", json.dumps(output, separators=(",", ":")))
+    )
+
+
+if __name__ == "__main__":
+    main()

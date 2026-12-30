@@ -1,0 +1,56 @@
+{
+  "version": "9.0",
+  "classification": "exploratory historical study",
+  "vintage": "b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 7401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "tests": "3 strict focused historical comparisons. Two-sided annual sign flip Holm .05, paired 95% resampled-season limits both below zero, gain >=0.5%, no automatic promotion. H0 no difference. All other diagnostics exploratory including 81 legacy comparisons.",
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 64,
+  "protocol": "2015-26 source, 2018-26 point tests, 2019-26 distributions. Retain anchor in unsupported folds. Label strictly closed before earliest test cutoff. Paired weights and identifiers as V8.",
+  "design": {
+    "4Q": "arrival PRA vs actions RMSE on 1675. Standard archive residual ridge on active load/rate moments, covariance and dependence, workload response and lag. Compare joint vs no covariance and active hurdle simulations. No deployment if arrival minutes worsen >0.1 RMSE.",
+    "4R": "surplus CRPS vs V8 quantile on 938. For each phase, estimate mean error and RMS standardized error from earlier closed V8 quantile forecasts. Shrink location toward zero and variance toward 1 with 80 pseudo-cases. Clip scale to [.75,1.5]. First eligible year unchanged. Require absolute offseason 90% coverage error and mean overforecast among positive mean flags not to increase.",
+    "4S": "net rating vs rapm RMSE on strict_subset 743. Archived correction on projected roster change in possession event expectations, opponent prevention and opportunity composition. Predicted deployments only. No gain claim if budget fails.",
+    "integration": "union Q and S, plus leave-family-out and metric ablations. Secondary simulations are conditional scenarios.",
+    "power": "8 nonzero seasons => minimum .0078125, seven => .015625. Wide family exploratory. No causal identification."
+  },
+  "parent": "dda7451ab63d54abab253c9e2601f730d6355ebfc7113d8683bca0c869a1c6da"
+}

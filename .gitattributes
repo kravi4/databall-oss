@@ -1,0 +1,4 @@
+# Preserve paper evidence digests, including historical whitespace.
+implementations/source/** -text -whitespace
+implementations/portable/*.py text eol=lf
+research/** -text

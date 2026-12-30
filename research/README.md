@@ -2,6 +2,8 @@
 
 **[70 working papers](studies/README.md) · [49 technical notes and volumes](notes/README.md) · [373 metric designs](metrics/catalog.md) · [16 analyst chapters](platform/README.md) · [V1–V13 model history](versions/README.md)**
 
+[Find the code for any paper](../implementations/INDEX.md) · [Use your own CSVs](../implementations/inputs.md)
+
 Start with a basketball question. Each route below connects a result, a limitation and something you can try. Every numbered study has its own PDF, editable LaTeX and figure files. Papers are working drafts. A study number identifies a document, not a software version.
 
 ## How does a teammate change the offense?

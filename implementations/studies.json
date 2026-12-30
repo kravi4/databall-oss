@@ -1,0 +1,845 @@
+[
+  {
+    "id": "001",
+    "title": "Can player interactions predict the first game of a five-player lineup?",
+    "area": "Player",
+    "directory": "veteran/skills_v5",
+    "algorithms": [
+      "veteran/skills_v5/model.py",
+      "veteran/skills_v5/benchmark.py"
+    ],
+    "exhibits": "papers/evidence.py",
+    "matched_references": 0
+  },
+  {
+    "id": "002",
+    "title": "When production changes after a move: tactical measurement, selection and forecast uncertainty",
+    "area": "Player",
+    "directory": "veteran/skills_v6",
+    "algorithms": [
+      "veteran/skills_v6/tactics.py",
+      "veteran/skills_v6/destinations.py"
+    ],
+    "exhibits": "papers/evidence.py",
+    "matched_references": 0
+  },
+  {
+    "id": "003",
+    "title": "When better rotation forecasts fail to travel with the player",
+    "area": "Player",
+    "directory": "veteran/skills_v7",
+    "algorithms": [
+      "veteran/skills_v7/opportunity.py",
+      "veteran/skills_v7/routing.py"
+    ],
+    "exhibits": "papers/evidence.py",
+    "matched_references": 0
+  },
+  {
+    "id": "004",
+    "title": "How persistence in adjusted basketball skills translates to new-team production",
+    "area": "Player",
+    "directory": "veteran/skills_v8",
+    "algorithms": [
+      "veteran/skills_v8/states.py",
+      "veteran/skills_v8/bench.py"
+    ],
+    "exhibits": "papers/evidence8.py",
+    "matched_references": 0
+  },
+  {
+    "id": "005",
+    "title": "Can historical team changes identify transferable veteran production?",
+    "area": "Player",
+    "directory": "veteran/skills_v8",
+    "algorithms": [
+      "veteran/skills_v8/trial.py",
+      "veteran/skills_v8/bench.py"
+    ],
+    "exhibits": "papers/evidence8.py",
+    "matched_references": 0
+  },
+  {
+    "id": "006",
+    "title": "When a feasible rotation worsens incoming-player forecasts",
+    "area": "Player",
+    "directory": "veteran/skills_v8",
+    "algorithms": [
+      "veteran/skills_v8/rotation.py",
+      "veteran/skills_v8/bench.py"
+    ],
+    "exhibits": "papers/evidence8.py",
+    "matched_references": 0
+  },
+  {
+    "id": "007",
+    "title": "A better distribution score can still select losing NBA acquisitions",
+    "area": "Player",
+    "directory": "veteran/skills_v8",
+    "algorithms": [
+      "veteran/skills_v8/risk.py",
+      "veteran/skills_v8/bench.py"
+    ],
+    "exhibits": "papers/evidence8.py",
+    "matched_references": 0
+  },
+  {
+    "id": "008",
+    "title": "Propagating rotation uncertainty into forecasts of NBA acquisition value",
+    "area": "Player",
+    "directory": "veteran/skills_v8",
+    "algorithms": [
+      "veteran/skills_v8/combined.py",
+      "veteran/skills_v8/bench.py"
+    ],
+    "exhibits": "papers/evidence8.py",
+    "matched_references": 0
+  },
+  {
+    "id": "009",
+    "title": "Why NBA broadcast tracking loses players during a possession",
+    "area": "Tracking",
+    "directory": "tracking/v19",
+    "algorithms": [
+      "tracking/v19/run19.py",
+      "tracking/v19/evaluate.py"
+    ],
+    "exhibits": "papers/evidence19.py",
+    "matched_references": 0
+  },
+  {
+    "id": "010",
+    "title": "Can dependence between playing time and productivity improve forecasts for arriving veterans?",
+    "area": "Player",
+    "directory": "veteran/skills_v9",
+    "algorithms": [
+      "veteran/skills_v9/joint.py",
+      "veteran/skills_v9/bench.py"
+    ],
+    "exhibits": "papers/evidence9.py",
+    "matched_references": 0
+  },
+  {
+    "id": "011",
+    "title": "Conditional calibration and selection bias in forecasts of basketball acquisition surplus",
+    "area": "Player",
+    "directory": "veteran/skills_v9",
+    "algorithms": [
+      "veteran/skills_v9/calibration.py",
+      "veteran/skills_v9/bench.py"
+    ],
+    "exhibits": "papers/evidence9.py",
+    "matched_references": 0
+  },
+  {
+    "id": "012",
+    "title": "Roster changes and possession forecasts under a fixed basketball opportunity budget",
+    "area": "Player",
+    "directory": "veteran/skills_v9",
+    "algorithms": [
+      "veteran/skills_v9/simulate.py",
+      "veteran/skills_v9/bench.py"
+    ],
+    "exhibits": "papers/evidence9.py",
+    "matched_references": 0
+  },
+  {
+    "id": "013",
+    "title": "What survives integration? A twelve-season test of player opportunity, possession structure and economic risk",
+    "area": "Player",
+    "directory": "veteran/skills_v9",
+    "algorithms": [
+      "veteran/skills_v9/integrate.py",
+      "veteran/skills_v9/bench.py"
+    ],
+    "exhibits": "papers/evidence9.py",
+    "matched_references": 0
+  },
+  {
+    "id": "014",
+    "title": "Can a broadcast follow the same NBA player through an entire possession?",
+    "area": "Tracking",
+    "directory": "tracking/v20",
+    "algorithms": [
+      "tracking/v20/run20.py",
+      "tracking/v20/evaluate.py"
+    ],
+    "exhibits": "papers/evidence20.py",
+    "matched_references": 0
+  },
+  {
+    "id": "015",
+    "title": "Defensive Interaction Models for Basketball: Shot Deterrence, Matchup Uncertainty and Possession-Level Opponent Adaptation",
+    "area": "Player",
+    "directory": "veteran/skills_v10",
+    "algorithms": [
+      "veteran/skills_v10/defense.py",
+      "veteran/skills_v10/bench.py"
+    ],
+    "exhibits": "papers/evidence10.py",
+    "matched_references": 0
+  },
+  {
+    "id": "016",
+    "title": "Dynamic Opportunity Allocation in Professional Basketball: Latent Availability, Coaching Policies and Constrained Rotation Forecasting",
+    "area": "Player",
+    "directory": "veteran/skills_v10",
+    "algorithms": [
+      "veteran/skills_v10/rotation.py",
+      "veteran/skills_v10/bench.py"
+    ],
+    "exhibits": "papers/evidence10.py",
+    "matched_references": 0
+  },
+  {
+    "id": "017",
+    "title": "Selection-Aware Economic Valuation of NBA Acquisitions: Predictive Calibration, Downside Risk and Franchise Portfolio Optimization",
+    "area": "Player",
+    "directory": "veteran/skills_v10",
+    "algorithms": [
+      "veteran/skills_v10/economics.py",
+      "veteran/skills_v10/bench.py"
+    ],
+    "exhibits": "papers/evidence10.py",
+    "matched_references": 0
+  },
+  {
+    "id": "018",
+    "title": "An Integrated Probabilistic Framework for Basketball Interaction, Player Transferability and Risk-Sensitive Franchise Decision Making",
+    "area": "Player",
+    "directory": "veteran/skills_v10",
+    "algorithms": [
+      "veteran/skills_v10/integrate.py",
+      "veteran/skills_v10/bench.py"
+    ],
+    "exhibits": "papers/evidence10.py",
+    "matched_references": 0
+  },
+  {
+    "id": "019",
+    "title": "Can a tracker preserve player identity across a basketball possession?",
+    "area": "Tracking",
+    "directory": "tracking/v21",
+    "algorithms": [
+      "tracking/v21/run21.py",
+      "tracking/v21/evaluate.py"
+    ],
+    "exhibits": "papers/evidence21.py",
+    "matched_references": 0
+  },
+  {
+    "id": "020",
+    "title": "When does filling a gap preserve a basketball possession?",
+    "area": "Tracking",
+    "directory": "tracking/v22",
+    "algorithms": [
+      "tracking/v22/run22.py",
+      "tracking/v22/evaluate.py"
+    ],
+    "exhibits": "papers/evidence22.py",
+    "matched_references": 0
+  },
+  {
+    "id": "021",
+    "title": "Spatial Defensive Intelligence in Professional Basketball. Probabilistic Matchup Assignment, Shot Deterrence, Defensive Geometry and Measurement Uncertainty",
+    "area": "Player",
+    "directory": "veteran/skills_v11",
+    "algorithms": [
+      "veteran/skills_v11/spatial.py",
+      "veteran/skills_v11/bench.py"
+    ],
+    "exhibits": "papers/evidence11.py",
+    "matched_references": 0
+  },
+  {
+    "id": "022",
+    "title": "Endogenous Coaching Policies and Dynamic Opportunity Allocation. Player Availability, Substitution Hazards, Teammate Displacement and Stochastic Rotation Simulation",
+    "area": "Player",
+    "directory": "veteran/skills_v11",
+    "algorithms": [
+      "veteran/skills_v11/coaching.py",
+      "veteran/skills_v11/bench.py"
+    ],
+    "exhibits": "papers/evidence11.py",
+    "matched_references": 0
+  },
+  {
+    "id": "023",
+    "title": "Market Identification and Selection-Aware Valuation of Professional Basketball Acquisitions. Revealed Preferences, Opportunity Costs and Portfolio Risk",
+    "area": "Player",
+    "directory": "veteran/skills_v11",
+    "algorithms": [
+      "veteran/skills_v11/market.py",
+      "veteran/skills_v11/bench.py"
+    ],
+    "exhibits": "papers/evidence11.py",
+    "matched_references": 0
+  },
+  {
+    "id": "024",
+    "title": "An Integrated Structural Framework for Counterfactual Basketball Player Valuation. Spatial Interaction, Coaching Adaptation, Market Constraints and Franchise Utility",
+    "area": "Player",
+    "directory": "veteran/skills_v11",
+    "algorithms": [
+      "veteran/skills_v11/integrate.py",
+      "veteran/skills_v11/bench.py"
+    ],
+    "exhibits": "papers/evidence11.py",
+    "matched_references": 0
+  },
+  {
+    "id": "025",
+    "title": "Measurement Science for Professional Basketball Intelligence. Clock Alignment, Tracking Uncertainty and Defensive Responsibility",
+    "area": "Player",
+    "directory": "veteran/skills_v12",
+    "algorithms": [
+      "veteran/skills_v12/measurement.py",
+      "veteran/skills_v12/bench.py"
+    ],
+    "exhibits": "papers/evidence12.py",
+    "matched_references": 0
+  },
+  {
+    "id": "026",
+    "title": "Adaptive Basketball Intelligence. Repeated Actions, Player Responses, Substitution Timing and the Allocation of Minutes",
+    "area": "Player",
+    "directory": "veteran/skills_v12",
+    "algorithms": [
+      "veteran/skills_v12/dynamics.py",
+      "veteran/skills_v12/bench.py"
+    ],
+    "exhibits": "papers/evidence12.py",
+    "matched_references": 0
+  },
+  {
+    "id": "027",
+    "title": "Prospective Validation of Basketball Forecasts. An Append-Only Registry, Historical Replay and Sequential Monitoring",
+    "area": "Player",
+    "directory": "veteran/skills_v12",
+    "algorithms": [
+      "veteran/skills_v12/monitor.py",
+      "veteran/skills_v12/bench.py"
+    ],
+    "exhibits": "papers/evidence12.py",
+    "matched_references": 0
+  },
+  {
+    "id": "028",
+    "title": "Basketball Player Valuation Under Measurement Error. Roster Adaptation and the Cost of Acting",
+    "area": "Player",
+    "directory": "veteran/skills_v12",
+    "algorithms": [
+      "veteran/skills_v12/market.py",
+      "veteran/skills_v12/integrate.py",
+      "veteran/skills_v12/bench.py"
+    ],
+    "exhibits": "papers/evidence12.py",
+    "matched_references": 0
+  },
+  {
+    "id": "029",
+    "title": "Can more jersey history and robust motion recover a defender through a screen?",
+    "area": "Tracking",
+    "directory": "tracking/v23",
+    "algorithms": [
+      "tracking/v23/run23.py",
+      "tracking/v23/evaluate.py"
+    ],
+    "exhibits": "papers/evidence23.py",
+    "matched_references": 0
+  },
+  {
+    "id": "030",
+    "title": "Does Dynamic Opponent Adjustment Improve NBA Margin Forecasts Beyond Schedule and Recent Form?",
+    "area": "Player",
+    "directory": "veteran/skills_v13",
+    "algorithms": [
+      "veteran/skills_v13/strength.py",
+      "veteran/skills_v13/bench.py"
+    ],
+    "exhibits": "papers/evidence13.py",
+    "matched_references": 0
+  },
+  {
+    "id": "031",
+    "title": "Estimating Player Contribution under Unequal Competition with Regularized Possession Models",
+    "area": "Player",
+    "directory": "veteran/skills_v13",
+    "algorithms": [
+      "veteran/skills_v13/features.py",
+      "veteran/skills_v13/bench.py",
+      "veteran/skills_v13/transfer.py"
+    ],
+    "exhibits": "papers/evidence13.py",
+    "matched_references": 0
+  },
+  {
+    "id": "032",
+    "title": "Testing Player Complementarity on New Lineups and Veteran Acquisitions",
+    "area": "Player",
+    "directory": "veteran/skills_v13",
+    "algorithms": [
+      "veteran/skills_v13/features.py",
+      "veteran/skills_v13/bench.py",
+      "veteran/skills_v13/transfer.py"
+    ],
+    "exhibits": "papers/evidence13.py",
+    "matched_references": 0
+  },
+  {
+    "id": "033",
+    "title": "From Historical Basketball Replay to Timestamped Prospective Evaluation",
+    "area": "Player",
+    "directory": "veteran/skills_v13",
+    "algorithms": [
+      "veteran/skills_v13/live.py",
+      "veteran/skills_v13/bench.py"
+    ],
+    "exhibits": "papers/evidence13.py",
+    "matched_references": 0
+  },
+  {
+    "id": "034",
+    "title": "From player detection to continuous tracking",
+    "area": "Tracking",
+    "directory": "tracking/v24",
+    "algorithms": [
+      "tracking/v24/run24.py",
+      "tracking/v24/evaluate.py"
+    ],
+    "exhibits": "papers/evidence24.py",
+    "matched_references": 0
+  },
+  {
+    "id": "035",
+    "title": "Where continuous NBA tracking breaks",
+    "area": "Tracking",
+    "directory": "tracking/v25",
+    "algorithms": [
+      "tracking/v25/run25.py",
+      "tracking/v25/evaluate.py"
+    ],
+    "exhibits": "papers/evidence25.py",
+    "matched_references": 0
+  },
+  {
+    "id": "036",
+    "title": "When relative geometry fails to recover a possession",
+    "area": "Tracking",
+    "directory": "tracking/v26",
+    "algorithms": [
+      "tracking/v26/run26.py",
+      "tracking/v26/evaluate.py"
+    ],
+    "exhibits": "papers/evidence26.py",
+    "matched_references": 0
+  },
+  {
+    "id": "037",
+    "title": "What can an ensemble recover from NBA broadcasts?",
+    "area": "Tracking",
+    "directory": "tracking/v27",
+    "algorithms": [
+      "tracking/v27/run27.py",
+      "tracking/v27/evaluate.py"
+    ],
+    "exhibits": "papers/evidence27.py",
+    "matched_references": 0
+  },
+  {
+    "id": "038",
+    "title": "Reconstructing NBA player histories under incomplete information",
+    "area": "History",
+    "directory": "warehouse/history_ab",
+    "algorithms": [
+      "warehouse/history_ab/models.py",
+      "warehouse/history_ab/bench.py"
+    ],
+    "exhibits": "papers/evidence_history.py",
+    "matched_references": 0
+  },
+  {
+    "id": "039",
+    "title": "Databall Research Foundations X — Synthetic Basketball Dynamics and Joint Embedding Predictive Architecture",
+    "area": "Simulation",
+    "directory": "foundation/sprint10",
+    "algorithms": [
+      "foundation/sprint10/sim.py",
+      "foundation/sprint10/score.py"
+    ],
+    "exhibits": "papers/evidence39.py",
+    "matched_references": 7
+  },
+  {
+    "id": "040",
+    "title": "Databall Research Foundations XI — Relational and Probabilistic Basketball World Models",
+    "area": "Simulation",
+    "directory": "foundation/sprint11",
+    "algorithms": [
+      "foundation/sprint11/model.py",
+      "foundation/sprint11/eval11.py"
+    ],
+    "exhibits": "papers/evidence40.py",
+    "matched_references": 12
+  },
+  {
+    "id": "041",
+    "title": "Databall Research Foundations XII — Dynamic Defensive Intelligence and Robust Basketball World Models",
+    "area": "Simulation",
+    "directory": "foundation/sprint12",
+    "algorithms": [
+      "foundation/sprint12/learn.py",
+      "foundation/sprint12/assignment.py"
+    ],
+    "exhibits": "papers/evidence41.py",
+    "matched_references": 20
+  },
+  {
+    "id": "042",
+    "title": "Databall Research Foundations XIII — Temporal Basketball Intelligence and Continuous Possession Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint13",
+    "algorithms": [
+      "foundation/sprint13/model13.py",
+      "foundation/sprint13/evaluate.py"
+    ],
+    "exhibits": "papers/evidence42.py",
+    "matched_references": 38
+  },
+  {
+    "id": "043",
+    "title": "Databall Research Foundations XIV — Identity-Aware Basketball World Models and Cross-Simulator Generalization",
+    "area": "Simulation",
+    "directory": "foundation/sprint14",
+    "algorithms": [
+      "foundation/sprint14/identity.py",
+      "foundation/sprint14/score14.py"
+    ],
+    "exhibits": "papers/evidence43.py",
+    "matched_references": 81
+  },
+  {
+    "id": "044",
+    "title": "Databall Research Foundations XV — Domain-Invariant Basketball Intelligence and Zero-Shot Generalization",
+    "area": "Simulation",
+    "directory": "foundation/sprint15",
+    "algorithms": [
+      "foundation/sprint15/infer15.py",
+      "foundation/sprint15/bench15.py"
+    ],
+    "exhibits": "papers/evidence44.py",
+    "matched_references": 73
+  },
+  {
+    "id": "045",
+    "title": "Databall Research Foundations XVI — Behavioral World Models, Causal Representation Learning and Zero-Shot Basketball Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint16",
+    "algorithms": [
+      "foundation/sprint16/joint16.py",
+      "foundation/sprint16/bench16.py"
+    ],
+    "exhibits": "papers/evidence45.py",
+    "matched_references": 82
+  },
+  {
+    "id": "046",
+    "title": "Databall Research Foundations XVII — Hierarchical Basketball Intelligence and Counterfactual Trajectory Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint17",
+    "algorithms": [
+      "foundation/sprint17/forecast17.py",
+      "foundation/sprint17/bench17.py"
+    ],
+    "exhibits": "papers/evidence46.py",
+    "matched_references": 94
+  },
+  {
+    "id": "047",
+    "title": "Databall Research Foundations XVIII — Adaptive Trajectory Reconstruction and Tail-Risk Optimization",
+    "area": "Simulation",
+    "directory": "foundation/sprint18",
+    "algorithms": [
+      "foundation/sprint18/filter18.py",
+      "foundation/sprint18/bench18.py"
+    ],
+    "exhibits": "papers/evidence47.py",
+    "matched_references": 105
+  },
+  {
+    "id": "048",
+    "title": "Databall Research Foundations XIX — Permutation-Equivariant Basketball Intelligence and Domain-Invariant Trajectory Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint19",
+    "algorithms": [
+      "foundation/sprint19/model19.py",
+      "foundation/sprint19/bench19.py"
+    ],
+    "exhibits": "papers/evidence48.py",
+    "matched_references": 115
+  },
+  {
+    "id": "049",
+    "title": "Databall Research Foundations XX — Dynamic Defensive Intelligence, Joint Trajectory Recovery and Real-World Validation",
+    "area": "Simulation",
+    "directory": "foundation/sprint20",
+    "algorithms": [
+      "foundation/sprint20/joint20.py",
+      "foundation/sprint20/bench20.py"
+    ],
+    "exhibits": "papers/evidence49.py",
+    "matched_references": 129
+  },
+  {
+    "id": "050",
+    "title": "Databall Research Foundations XXI — Persistent Player Identity, Hierarchical Defensive Intelligence and Continuous Possession Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint21",
+    "algorithms": [
+      "foundation/sprint21/identity21.py",
+      "foundation/sprint21/bench21.py"
+    ],
+    "exhibits": "papers/evidence50.py",
+    "matched_references": 141
+  },
+  {
+    "id": "051",
+    "title": "Databall Research Foundations XXII — Persistent Basketball Identity, Adaptive Trajectory Generation and Continuous Possession Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint22",
+    "algorithms": [
+      "foundation/sprint22/fit22.py",
+      "foundation/sprint22/scoring22.py"
+    ],
+    "exhibits": "papers/evidence51.py",
+    "matched_references": 150
+  },
+  {
+    "id": "052",
+    "title": "Databall Research Foundations XXIII — Generative Basketball Intelligence, Conditional Defensive Branching and Persistent Player Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint23",
+    "algorithms": [
+      "foundation/sprint23/infer23.py",
+      "foundation/sprint23/bench23.py"
+    ],
+    "exhibits": "papers/evidence52.py",
+    "matched_references": 158
+  },
+  {
+    "id": "053",
+    "title": "Databall Research Foundations XXIV — Basketball Observability, Information Requirements and Continuous Possession Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint24",
+    "algorithms": [
+      "foundation/sprint24/recover24.py",
+      "foundation/sprint24/metrics24.py"
+    ],
+    "exhibits": "papers/evidence53.py",
+    "matched_references": 168
+  },
+  {
+    "id": "054",
+    "title": "Databall Research Foundations XXV — Unified Video Perception, Asynchronous Player Tracking and Basketball World-Model Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint25",
+    "algorithms": [
+      "foundation/sprint25/model25.py",
+      "foundation/sprint25/bench25.py"
+    ],
+    "exhibits": "papers/evidence54.py",
+    "matched_references": 11
+  },
+  {
+    "id": "055",
+    "title": "Databall Research Foundations XXVI — High-Frequency Basketball Perception, Occlusion Recovery and Joint Spatiotemporal Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint26",
+    "algorithms": [
+      "foundation/sprint26/track.py",
+      "foundation/sprint26/score.py"
+    ],
+    "exhibits": "papers/evidence55.py",
+    "matched_references": 15
+  },
+  {
+    "id": "056",
+    "title": "Databall Research Foundations XXVII — Autonomous Visual Initialization, Learned Basketball Perception and Marker-Free World-Model Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint27",
+    "algorithms": [
+      "foundation/sprint27/recover.py",
+      "foundation/sprint27/run.py"
+    ],
+    "exhibits": "papers/evidence56.py",
+    "matched_references": 22
+  },
+  {
+    "id": "057",
+    "title": "Databall Research Foundations XXVIII — Oracle Experiments, Reconstruction Failure Attribution and Real-World Validation Readiness",
+    "area": "Simulation",
+    "directory": "foundation/sprint28",
+    "algorithms": [
+      "foundation/sprint28/factor.py",
+      "foundation/sprint28/score.py"
+    ],
+    "exhibits": "papers/evidence57.py",
+    "matched_references": 27
+  },
+  {
+    "id": "058",
+    "title": "Databall Research Foundations XXIX — Continuous Camera Calibration, Persistent Visual Identity and Joint Basketball Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint29",
+    "algorithms": [
+      "foundation/sprint29/model.py",
+      "foundation/sprint29/score.py"
+    ],
+    "exhibits": "papers/evidence58.py",
+    "matched_references": 33
+  },
+  {
+    "id": "059",
+    "title": "Databall Research Foundations XXX — Global Basketball Reconstruction, Selective Initialization and Generalized Visual Intelligence",
+    "area": "Simulation",
+    "directory": "foundation/sprint30",
+    "algorithms": [
+      "foundation/sprint30/reconstruct.py",
+      "foundation/sprint30/score.py"
+    ],
+    "exhibits": "papers/evidence59.py",
+    "matched_references": 34
+  },
+  {
+    "id": "060",
+    "title": "Databall Research Foundations XXXI — Generalized Camera Intelligence, Identity Correction and Joint Basketball Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint31",
+    "algorithms": [
+      "foundation/sprint31/arena.py",
+      "foundation/sprint31/metrics.py"
+    ],
+    "exhibits": "papers/evidence60.py",
+    "matched_references": 44
+  },
+  {
+    "id": "061",
+    "title": "Who takes the shots when a teammate plays? A private twelve-season study of NBA scoring volume",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi17",
+    "algorithms": [
+      "basketball_intelligence/bi17/study.py",
+      "basketball_intelligence/bi17/analyze.py"
+    ],
+    "exhibits": "papers/evidence61.py",
+    "matched_references": 4
+  },
+  {
+    "id": "062",
+    "title": "Databall Research Foundations XXXII — Multi-Hypothesis Player Identity, Global Association and Reliable Basketball Reconstruction",
+    "area": "Simulation",
+    "directory": "foundation/sprint32",
+    "algorithms": [
+      "foundation/sprint32/identity.py",
+      "foundation/sprint32/results32.py"
+    ],
+    "exhibits": "papers/evidence62.py",
+    "matched_references": 45
+  },
+  {
+    "id": "063",
+    "title": "Fewer attempts, different shots? Separating teammate shot mix, conversion and team scoring",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi18",
+    "algorithms": [
+      "basketball_intelligence/bi18/shots.py",
+      "basketball_intelligence/bi18/pairs.py"
+    ],
+    "exhibits": "papers/evidence63.py",
+    "matched_references": 15
+  },
+  {
+    "id": "064",
+    "title": "Where did Castle get his dunks? Tracing offensive advantages through twelve NBA seasons",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi19",
+    "algorithms": [
+      "basketball_intelligence/bi19/shooting.py",
+      "basketball_intelligence/bi19/chain.py"
+    ],
+    "exhibits": "papers/evidence64.py",
+    "matched_references": 11
+  },
+  {
+    "id": "065",
+    "title": "Can a league-wide search rediscover Castle? A private analyst for NBA finishing relationships",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi20",
+    "algorithms": [
+      "basketball_intelligence/bi20/analysis.py",
+      "basketball_intelligence/bi20/search.py"
+    ],
+    "exhibits": "papers/evidence65.py",
+    "matched_references": 16
+  },
+  {
+    "id": "066",
+    "title": "Databall Research Foundations XXXIII — Learned Trajectory Selection, Occlusion Recovery and Real-World NBA Validation Readiness",
+    "area": "Simulation",
+    "directory": "foundation/sprint33",
+    "algorithms": [
+      "foundation/sprint33/recover33.py",
+      "foundation/sprint33/score33.py"
+    ],
+    "exhibits": "papers/evidence66.py",
+    "matched_references": 62
+  },
+  {
+    "id": "067",
+    "title": "Databall Research Foundations XXXIV — Geometric Camera Intelligence, Visual Recovery and Real-World Validation Clearance",
+    "area": "Simulation",
+    "directory": "foundation/sprint34",
+    "algorithms": [
+      "foundation/sprint34/joint34.py",
+      "foundation/sprint34/score34.py"
+    ],
+    "exhibits": "papers/evidence67.py",
+    "matched_references": 77
+  },
+  {
+    "id": "068",
+    "title": "Which teammate relationships deserve a closer look? A twelve-season test of NBA scouting shortlists",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi21",
+    "algorithms": [
+      "basketball_intelligence/bi21/fit.py",
+      "basketball_intelligence/bi21/rank.py"
+    ],
+    "exhibits": "papers/evidence68.py",
+    "matched_references": 15
+  },
+  {
+    "id": "069",
+    "title": "When does a better finish travel to the scoreboard? Matched teammate and lineup accounting in the NBA",
+    "area": "Teammates",
+    "directory": "basketball_intelligence/bi22",
+    "algorithms": [
+      "basketball_intelligence/bi22/collective.py",
+      "basketball_intelligence/bi22/transfer.py"
+    ],
+    "exhibits": "papers/evidence69.py",
+    "matched_references": 18
+  },
+  {
+    "id": "070",
+    "title": "Databall Research Foundations XXXV — Full-Game Readiness and Ten-Player Possession Recovery",
+    "area": "Simulation",
+    "directory": "foundation/sprint35",
+    "algorithms": [
+      "foundation/sprint35/harness.py",
+      "foundation/sprint35/stress.py"
+    ],
+    "exhibits": "papers/evidence70.py",
+    "matched_references": 6
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "version": "7.0",
+  "classification": "exploratory historical study",
+  "vintage": "b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 7401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "tests": "63 strict primary contrasts, V7 joint vs incumbent, V1-4 joint/refit, V5 ensemble and V6 joint, 0.5 percent margin and Holm .05. Secondary CRPS family on relocation, wins, surplus. No deployment.",
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 64,
+  "protocol": "Annual dynamic ridge transition .78, opening precision 2500, role recency and minute allocation. Nested past winner diagnostic. Local-100 versus adaptive mixture residuals, earliest closed folds only. No automatic promotion."
+}

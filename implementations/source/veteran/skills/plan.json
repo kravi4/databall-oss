@@ -1,0 +1,11 @@
+{
+ "version":"1.0",
+ "classification":"exploratory historical study",
+ "vintage":"b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+ "years":[2015,2026],"first_test":2018,"alpha":0.05,"seed":4180,"bootstrap":10000,
+ "quality":["full","strict","strict_history","strict_subset"],
+ "anchor":"stronger of the archived named reference and archived leader, with separate frozen reference where different",
+ "primary":{"redistribution":"suppress_three_rate_arrival","opportunity":"amp_assisted_arrival","gravity":"amp_three_rate_arrival","elasticity":"actual_pra","portability":"wins"},
+ "tests":"Five individual additions, joint, five ablations, one development-only permutation control",
+ "regularization":1.0,"min_train":30,"promotion":false
+}

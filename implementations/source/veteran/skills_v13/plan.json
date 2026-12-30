@@ -1,0 +1,55 @@
+{
+  "version": "13.0",
+  "classification": "exploratory historical study",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 13401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 512,
+  "protocol": "2015-26 source, 2018-26 point tests, 2019-26 distributions. Retain anchor in unsupported folds. Label strictly closed before earliest test cutoff. Paired weights and identifiers as V8.",
+  "parent": "6b2b7a7ed39f862f8c92f6371346add9a94fe39347153d43621305b8c2fa7b84",
+  "tests": {
+    "H1": "strict 2019-26 margin. standardized ridge .05 n direct home net10 net82 schedule plus OU efficiency differential (60d half life stationary sd 5 observation sd 11 calibrated to exposure) vs frozen basic",
+    "H2": "strict unseen possession-weighted RMSE joint ridge correction vs same correction excluding pair block (incumbent plus adjusted player and role terms). Also challenge earlier closed selector",
+    "H3": "strict incoming nonreleased actual_pra equal-case pooled trade signing claim incl offseason. joint vs past closed selector incl V12 using frozen historical target and observation rules",
+    "inference": "Holm3 exact annual flips, 10000 paired season bootstrap, upper <0, p adj <.05, gain >=.005, no full-panel loss increase, no promotion. 117 broad exploratory Holm. Economic margin .25M per leg.",
+    "future": "V12 protocol unchanged. Additional schedule, basic and H1 exploratory only. No live enrollment until independently timed inputs and model lock."
+  },
+  "spec": "a14ab0320e3b933318d4da05f7d26adc59755b5860e14fd9eda5f1a5b8970159"
+}

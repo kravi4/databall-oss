@@ -1,0 +1,11 @@
+{
+ "study":"AB-1 historical exploration after prior audit, no untouched season",
+ "years":[2015,2026],"development":[2015,2017],"first_test":2018,"seed":3817,"resamples":10000,
+ "primary":["trade identity against held-out text","salary identity against existing IDs","injury identity against existing IDs"],
+ "holdout":"all selected source extracts excluded from linkage. Hold out players via id modulo 5 and seasons forward. Proxies do not count as independent adjudication.",
+ "thresholds":[0.95,0.975,0.99,0.995,0.999],"windows":[30,60,90,120,180,270,365,540,730],
+ "rule":"retain incumbent unless independent one-sided 95% lower precision >=.99, positive coverage change, no temporal violations and documented provenance. Separate case-specific documentary corrections from model approvals.",
+ "costs":[100,1,0.2],"alpha":0.05,"multiplicity":"Holm over three linkage comparisons, other contrasts descriptive",
+ "downstream":"strict primary, other matched arms descriptive. Prefer control unless paired upper 95% delta below -0.01 RMSE with no material subgroup harm. Exposure varies by task. No causal gain claims.",
+ "future":"freeze rules before next unseen season and blind adjudication of unique people and packages"
+}

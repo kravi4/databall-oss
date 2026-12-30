@@ -2,11 +2,23 @@
 
 **Basketball research you can read, question and build on.**
 
-[Research library](research/README.md) · [All 70 papers](research/studies/README.md) · [Metric explorer](research/metrics/catalog.md) · [Run the analyst](#five-minute-experiment) · [Replicate a study](docs/replication.md)
+[Research library](research/README.md) · [All 70 papers](research/studies/README.md) · [Paper → code](implementations/INDEX.md) · [Metric explorer](research/metrics/catalog.md) · [Run the analyst](#five-minute-experiment) · [Replicate a study](docs/replication.md)
 
 When a teammate gets easier shots, does the whole offense improve? Databall follows that question from individual possessions to five-player lineups, roster decisions and the limits of what game records can tell us.
 
 > In [Study 069](research/studies/069/main.pdf), the recipient scored more in 11,500 comparisons. In **4,772 of them (41.5%)**, team scoring was flat or lower. That gap is why the analyst checks what happened to the other four players.
+
+## Run the research code
+
+Look up any of the **70 papers** in the [implementation index](implementations/INDEX.md). Each entry links to its algorithms, surrounding modules and exhibit code. For a first run, try [five CSV analysis commands](implementations/inputs.md) on synthetic examples or your own records. [Recreate the Study 039 simulation](implementations/README.md#recreate-the-study-039-simulator) without game data.
+
+| Goal | Implementation | Example |
+|---|---|---|
+| Forecast player outcomes using only earlier labels | [Chronological residual model](implementations/source/veteran/skills_v2/learner.py) | `forecast` |
+| Compare two sets of forecasts on identical cases | [Paired historical evaluation](implementations/source/warehouse/history_ab/bench.py) | `history` |
+| Estimate player and zone effects relative to expected makes | [Shot conversion model](implementations/source/basketball_intelligence/bi19/shooting.py) | `shots` |
+| Measure how much individual lift reaches the team | [Collective scoring](implementations/source/basketball_intelligence/bi22/collective.py) | `collective` |
+| Find tracking errors outside a selected pair | [Ten-player evaluation](implementations/source/foundation/sprint35/harness.py) | `tracking` |
 
 ## Follow a discovery
 
@@ -48,7 +60,7 @@ python3 research/tools/library.py --check
 
 - **Public toolkit.** Run 24 directional rates, an assist network, offensive and defensive regularized adjusted plus-minus (RAPM), local analyst reports and held-game evaluation on two synthetic datasets or compatible records you supply.
 - **Research catalog.** Explore [373 metric designs](research/metrics/catalog.md) across 15 families. The [4,476 metric-season entries](research/metrics/metric_season_coverage.csv) describe evidence requirements and coverage. A design can still lack observations, implementation or validation.
-- **Reproduction.** [Rebuild the manuscripts](docs/replication.md) and recalculate selected decisions. Full historical reruns require separately authorized data and additional study-specific pipelines. Original feeds, video and private infrastructure stay outside this repository.
+- **Reproduction.** [Rebuild the manuscripts](docs/replication.md) and recalculate selected decisions. Full historical reruns require separately authorized data, upstream artifacts and study-specific environments. See [reproduction limits](implementations/README.md). Original feeds, video and private infrastructure stay outside this repository.
 
 ## Five-minute experiment
 
@@ -58,12 +70,13 @@ Use Python 3.12. From the repository root, run
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
+python implementations/examples.py collective | python implementations/run.py collective -
 python -m databall examples/synthetic.csv --pair 1 2
 python -m databall examples/synthetic.csv
 python -m unittest discover -s tests -v
 ```
 
-The first command after installation asks how player 2 scores when player 1 is present. The second fits RAPM for every player. Both analyses run offline after installation.
+The collective example measures scoring redistribution. The named pair command asks how player 2 scores when player 1 is present. The unnamed lineup command fits RAPM for every player. Both analyses run offline after installation.
 
 | Synthetic example | Player 1 off | Player 1 on | Change per 100 possessions |
 |---|---:|---:|---:|

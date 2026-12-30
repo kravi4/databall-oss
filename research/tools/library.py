@@ -44,6 +44,10 @@ def indexes():
         header,
         "Each entry links to a full manuscript and its editable LaTeX. Figures sit beside the source. The topic pages include abstracts. Numbers follow the original series.",
     ]
+    sources = {
+        r["id"]: r
+        for r in json.loads((ROOT.parent / "implementations/studies.json").read_text())
+    }
     for category, rows in group(studies, "area").items():
         name = slug(category) + ".md"
         landing.append(f"## [{category}]({name})")
@@ -51,9 +55,14 @@ def indexes():
         full = ["# " + category, "[All papers](README.md) · " + header]
         for item in rows:
             k = item["id"]
-            links = f"[PDF]({k}/main.pdf) · [LaTeX]({k}/main.tex) · [Figures]({k}/)"
+            code = " · ".join(
+                f"[{Path(p).stem}](../../implementations/source/{p})"
+                for p in sources[k]["algorithms"]
+            )
+            module = sources[k]["directory"]
+            links = f"[PDF]({k}/main.pdf) · [LaTeX]({k}/main.tex) · [Figures]({k}/) · Code · {code}"
             listing.append(
-                f"* **{k}** · [{item['title']}]({k}/main.pdf) · [Source]({k}/main.tex)"
+                f"* **{k}** · [{item['title']}]({k}/main.pdf) · [LaTeX]({k}/main.tex) · [Implementation](../../implementations/source/{module}/)"
             )
             full.extend(
                 [

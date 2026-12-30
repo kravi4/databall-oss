@@ -1,0 +1,55 @@
+{
+  "version": "10.0",
+  "classification": "exploratory historical study",
+  "vintage": "b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 10401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "tests": "Historical. Three strict two-sided equal-season sign flips with Holm .05, paired 10000 season bootstrap pooled 95% limits below zero, >=0.5% lower loss and phase safeguards. No promotion. 90 legacy contrasts and all other analyses exploratory. Use unchanged rows when unsupported.",
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 64,
+  "protocol": "2015-26 source, 2018-26 point tests, 2019-26 distributions. Retain anchor in unsupported folds. Label strictly closed before earliest test cutoff. Paired weights and identifiers as V8.",
+  "design": {
+    "4T": "743 strict_subset net rating RMSE. RAPM + chronological residual bridge on prior season multivariate defensive possession ridge coefficients and interaction proxy vs RAPM. Require no rise in equal-season official margin RMSE over raw cycles with calibrated defensive scale and defensive event Brier below prior league mean.",
+    "4U": "13247 strict rotation RMSE. Reference V8 partial for prior participants and V9 joint for incoming. Fit historical residual ridge on role, history, availability and carry. Project with two 48-minute reserve slots set from earlier unaccounted minutes. First year use projected reference vs unchanged reference. Require incoming RMSE rise <=0.10 and zero budget failures.",
+    "4V": "834 strict 2020-26 sign Brier vs V9 Platt. Fit L2 logistic regression on earlier closed V8 log odds and phase indicators, C=.25. Require no larger dollar optimism and no lower realized mean among same annual selection count as V9 phase positive screen. No causal inference.",
+    "resolution": "9,8,7,6 changing seasons give minimum .00391,.00781,.01563,.03125. Six cannot lead Holm, seven can. 90 family first cutoff .000556 unreachable. No new prospective data."
+  },
+  "parent": "40263005f59b8e1c3abc1aa01cf89eab65667b9036f5c34b3f24c1a04946db35"
+}

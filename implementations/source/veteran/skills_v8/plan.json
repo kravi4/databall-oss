@@ -1,0 +1,74 @@
+{
+  "version": "8.0",
+  "classification": "exploratory historical study",
+  "vintage": "b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 7401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "tests": "Focused historical family: strict arrival PRA joint vs actions, incoming budgeted specialist vs minutes anchor, surplus CRPS Gaussian location-scale vs V6 local. Two-sided annual sign flips Holm .05, require >=0.5% improvement, interval excludes zero, no promotion. Broad 9x8 secondary. H0 no shift vs lower loss expected. Other tests exploratory.",
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 64,
+  "protocol": "Exploratory. V7 posterior replay and fixed two-speed role conditioned transition, five environment rates, constrained minutes, empirical and parametric risks. 2018 anchor, corrections on closed years. No selection on new scores.",
+  "design": {
+    "seed": 7401,
+    "rho": [
+      0.65,
+      0.88
+    ],
+    "role_adjust": 0.04,
+    "prior_precision": 2500,
+    "reg": 0.1,
+    "penalties": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "tails": [
+      0.5,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "folds": "2018-2026",
+    "identification": "conditional forecast, no causal or economic policy claim"
+  },
+  "parent": "f2c94f064c5e6f2ba4089c1d72ded97855614d5517b9e98e2e825f6b054c631b"
+}

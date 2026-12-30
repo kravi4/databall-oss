@@ -1,0 +1,55 @@
+{
+  "version": "11.0",
+  "classification": "exploratory historical study",
+  "vintage": "b323c5245cb840f09228ebd5ede728cbb5a9aeca319a9bf5dc8586c97d4a8721",
+  "years": [
+    2015,
+    2026
+  ],
+  "first_test": 2018,
+  "alpha": 0.05,
+  "seed": 11401,
+  "bootstrap": 10000,
+  "quality": [
+    "full",
+    "strict",
+    "strict_history",
+    "strict_subset"
+  ],
+  "anchor": "stronger of the archived named reference and archived leader, with separate frozen reference where different",
+  "primary": [
+    "unseen",
+    "relocation",
+    "removal",
+    "expansion",
+    "opponent",
+    "rotation",
+    "net_rating",
+    "surplus_m",
+    "wins"
+  ],
+  "tests": "Holm3 .05 two-sided annual sign enumeration ties below 1e-7, pooled 10000 paired year bootstrap excludes zero. Negative loss change desirable. 99 broad contrasts exploratory. No promotion.",
+  "regularization": 1.0,
+  "min_train": 30,
+  "promotion": false,
+  "v1": "dfd5b0427454626dc2476a8276e00a827fb7a6fb824c6bd8a9a1d968f7173fd1",
+  "penalties": [
+    1.0,
+    0.25,
+    4.0
+  ],
+  "practical_fraction": 0.005,
+  "minimum_inner_seasons": 2,
+  "outer_margin": "0.5% relative loss reduction vs incumbent, plus adjusted evidence, no automatic promotion",
+  "net_seed": 4180,
+  "preseason_freeze": "June 1",
+  "draws": 512,
+  "protocol": "2015-26 source, 2018-26 point tests, 2019-26 distributions. Retain anchor in unsupported folds. Label strictly closed before earliest test cutoff. Paired weights and identifiers as V8.",
+  "design": {
+    "W": "8809 strict games official margin RMSE vs corrected reverse. Earlier closed standardized ridge alpha=n on margin differences of epv,reverse,def10,adapt, attack and scheme context quick-v-slow projected allowed. Require .5% gain, no worse pregame team_pre on separate pregame ridge and independent assignment evidence. No independent labels at registration, tactical promotion blocked.",
+    "X": "1667 incoming 25 game rotation minutes RMSE vs V10 direct. Earlier closed ridge alpha=n residual using direct, route, before,after, new lagged descriptors, train incoming only. Keep returners on V8 partial. Require .5% gain, returners no harm, separate simulation conserves minutes.",
+    "Y": "834 strict legs matched retrospective annual K positive mu, rank mu - .25 scale vs positive mu. Negative realized mean $M per selected leg, require .25M improvement, no worse Brier than Platt using earlier closed stack on Platt and risk score and verified executable support. This is screening only. No policy identification.",
+    "resolution": "9/8/7 nonzero years minimum .003906/.0078125/.015625. 99 tests first Holm cutoff .000505. Fixed scenarios at 512. Exploratory video if independent labels absent. No automatic deployment."
+  },
+  "parent": "da5270e0b5f90f9ef8e91535b8f0dc6f461b9ec5346eaa6ff50c29bf5b72104b"
+}
