@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{59}{Global basketball reconstruction}{Databall Research Foundations XXX --- Global Basketball Reconstruction, Selective Initialization and Generalized Visual Intelligence}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+A tracker can recover more complete possessions while making larger mistakes when it fails. On 1,200 fresh synthetic possessions the new offline system recovered 277, versus 28 for the previous full model. The average of the worst 120 maximum errors rose from 32.31 to 35.95 feet. The new model missed every target. Removing identity memory reduced distance error. Camera estimation and mistaken identity warrant separate interventions before further integration.
+\end{abstract}
+\section{What changed when we changed the camera?}
+Study 058 \cite{p} found strong recovery under one family of half-court projections. A replay of the saved P arrays gave 1,022 complete cases (85.17 percent), 99.40 percent named and 0.9953 feet for ABCDE. The additional initialization pass in ABCDEF yielded 1,004 (83.67 percent), 99.39 percent and 0.9773 feet. We froze both as controls. P served as development material.
+
+Simulator Q uses independent seeds 1030000 through 1031199. It retains related play and sprite conventions while varying cuts, defender movement, elevation, zoom, skew, projective tilt, radial distortion, illumination, compression, jersey fonts and occlusion. All 240 initial wipes remain. The seed determines several overlapping stresses, so clothing and camera effects can be confounded. Exact trajectory hashes were disjoint from O and P. No claim about NBA footage follows.
+
+Each eight-second sequence supplies 201 images at 25 Hz including both endpoints. The acquisition clock advances two ticks on a 50 Hz grid. The renderer animates its effects with tick divided by 25, twice the physical clock. A burn-in of 50 ticks never enters the tracker. We infer ten identities with unknown starts. Evaluation selects two original teammates at ticks $3+10j$ for $0\leq j<40$. No image falls on a target tick. There are 96,000 withheld points. No exclusions or hindsight relabeling enter primary scoring.
+
+\clearpage
+\section{A. When should later observations move the start?}
+All 29 regressions and 11 repairs on P changed first-target success. Just three regressions and one repair involved an initially unavailable player. Treating every start as missing thus puts many valid positions at risk. We retain a supported left observation when available. With only a right observation we compare holding the first reliable point to moving backward by an estimated velocity.
+
+For 12 censoring draws per player on P, perturb the first sighting with confidence-dependent noise. Let $y$ indicate whether extrapolation beats holding in radial distance. Fit a regularized logistic preference on intercept, confidence, gap length, distance from a fixed court reference and speed. For design matrix $X$ and $p=\sigma(X\beta)$, differentiating the Bernoulli log likelihood with unit quadratic penalty gives the update
+\[
+ \beta^+=\beta+(X^\top\mathrm{diag}(p(1-p))X+I)^{-1}
+ [X^\top(y-p)-\beta].
+\]
+Eight iterations on 28,800 examples yield a positive-score gate for gaps longer than one frame. The training labels measure proximity under artificial corruption. They do not optimize whole-possession success directly. On Q the gate added fourteen complete cases and lost ten relative to BCDE. Its net gain is too small to establish reliable improvement.
+
+\section{B. How can early errors persist?}
+The frozen detector \cite{o} provides team, numeral probabilities, three appearance features, reliability and flow. Each name maintains a prototype updated with excess confidence above 0.78. Past mass decays by 0.996 and saturates at twelve. A capped appearance penalty reduces trust in inconsistent crops. Previous name probabilities propagate using team compatibility, court displacement and flow agreement. Recurrence extends the useful history beyond a single crop. A confident early mistake can also reinforce itself.
+
+The memory variant recovered 46 cases and lost 32 against ACDE. Its paired continuity interval spans $-0.33$ to $2.58$ percentage points. The RMSE increase spans 0.47 to 0.79 feet. These exploratory intervals motivate resetting stale prototypes after cuts. They do not establish that a reset would help.
+
+\clearpage
+\section{C. Optimizing the assignment sequence}
+Every frame offers three injective roster proposals drawn from recurrent votes, raw numerals and a conservative blend. A detection nominates one identity. Only the strongest detection for that name can survive. Missing names carry a cost of 0.48. A retained name with strength $w$ costs $1-w$. For proposals $i,j$, sum the transition penalties over players. A missing endpoint costs 0.16. Two present endpoints cost $\min(3,(\|\Delta x\|/1.38)^2)$. With emission cost $c$ and transition cost $d$,
+\[
+ V_t(j)=c_t(j)+\min_i[V_{t-1}(i)+d_t(i,j)].
+\]
+Conditioning on the last edge leaves an optimal prefix, which proves exact recovery by traceback within this three-state graph. Complexity is $O(TK^2N)$ for $K=3$ and $N=10$. A valid assignment absent from all three proposals cannot win. Multi-frame gaps break direct motion continuity. We reject isolated jumps using prior frames at offsets two, five and ten.
+
+Same-team matching to withheld pixel feet within six pixels provides a diagnostic identity proxy. Of 1,504,829 selected nodes, 161 lacked a match. Among matched nodes 1,453,169 of 1,504,668 were correct (96.58 percent). Overlaps can make this proxy ambiguous.
+
+\section{D. Separating projection and motion}
+For centered pixel coordinates $(x,y)$ scaled by 240, let $u=1+k(x^2+y^2)$. The normalized horizontal court coordinate is
+\[
+ X=(ax+by+cu)/\max(0.5,u+gx+hy).
+\]
+The vertical component uses its own numerator with the same denominator. Cross-multiplying a boundary constraint $X=\pm1$ gives a linear residual after fixing the numerator's radial factor at its previous estimate. We sample 180 edge locations and solve thirteen weighted ridge systems. Residual weights $(1+(e/s)^2)^{-2}$ suppress outliers as $s$ decreases from 0.43 to 0.03. A second causal step blends coefficients with the previous state. This step approximates a temporal penalty since minimizing $\|p-a\|^2+\lambda\|p-b\|^2$ assigns weight $1/(1+\lambda)$ to measurement $a$. Jumps raise gain to 0.92 with adequate support. The solver estimates image geometry, leaving physical camera height unidentified.
+
+\clearpage
+\section{Geometry failures and uncertain motion}
+On an independent development fixture the first solver missed its 0.65-foot median tolerance. Multiplying the prior penalty by 0.07 reduced median error from 1.109 to 0.071 feet. Clean boundaries overstate performance. On Q the median maximum projection error over ten rounded player foot locations was 0.297 feet. Its 95th percentile was 5.835 feet and 17.15 percent of frames exceeded three feet. The diagnostic includes projected locations beyond the image. Matched detected feet gave 1.801 feet RMSE across 1,842,070 matches.
+
+After the scripted cut, the first maximum error at most one foot took more than five frames for 338 possessions. All reached the threshold and the 95th percentile delay was 1.48 seconds. A single good frame suffices here. In a post hoc split, 150 of 860 possessions with severe drift on more than a tenth of frames succeeded, versus 127 of 340 others. This association does not isolate a causal effect.
+
+\section{E. What does the uncertainty estimate miss?}
+We interpolate between supported endpoints, or hold a single observation with selective backcasting. Absent both, the reference is $(72,25)$. Endpoint speed is capped at 0.72 feet per frame for up to eight frames. A second branch adjusts the bridge toward velocity predictions. Two lateral branches perturb the midpoint of the first two. All are clipped to the half court. Confidence and roster association link observations, but the branches lack a learned teammate-spacing distribution and a hard acceleration guarantee.
+
+For trajectories $h_i$, use weights $(.45,.25,.15,.15)$ and report the mean prediction. With $d$ the root mean squared radial distance over eighty points, the empirical energy score is
+\[
+ \sum_i w_i d(h_i,y)-\tfrac12\sum_{i,j} w_i w_j d(h_i,h_j).
+\]
+The second term discounts redundant concentration. Weighted pair distance was 1.376 feet and energy score 3.412 feet. A hypothetical selector knowing the answer recovered 312 cases, including 36 missed by the mean. The mean alone recovered one. A nominal Gaussian 90 percent radius of $\sqrt{2\log 10}$ times the gap scale averaged 3.96 feet and covered only 78.33 percent. Ten-bin absolute calibration error was 0.566 using the mass of branches within five feet of the mean throughout. This proxy is overconfident.
+
+\clearpage
+\section{Matched results and uncertainty}
+For radial error $e_{pt}$ on original names, named accuracy averages $\ind[e_{pt}\leq5]$. Whole recovery averages the minimum of these indicators per possession. Radial RMSE takes the square root after averaging squared distances. Success required strictly above 90 and 99.5 percent respectively and below 0.75 feet simultaneously. No ordinary arm passed.
+
+\exhibit{Q results with frozen P controls and privileged diagnostics}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & RMSE & Tail & Switches & Fix/loss\\\midrule
+PABCDE & 2.25 & 71.99 & 5.85 & 31.54 & 7717 & 0/0\\
+PABCDEF & 2.33 & 72.09 & 5.89 & 32.31 & 7775 & 3/2\\
+ABCDE & 23.08 & 87.83 & 5.13 & 35.95 & 4930 & 262/12\\
+oracleBC & 92.00 & 99.69 & 0.79 & 8.77 & 1473 & 1077/0\\
+oraclehybridBC & 91.92 & 99.69 & 0.80 & 8.79 & 1473 & 1076/0\\
+oracleABCDEFG & 99.92 & 100.00 & 0.16 & 2.45 & 293 & 1172/0\\
+\bottomrule\end{tabular}}}
+
+Whole and named are percentages. Tail is the mean of the largest 120 possession maxima in feet. Switches count adjacent changes of nearest same-team identity when each point is within five feet of a teammate. Even accurate paths can change nearest neighbor. Fixes and losses compare against PABCDE. Prefix P denotes the old pipeline evaluated on Q.
+
+Compared with PABCDEF we recovered 261 formerly failed possessions and lost twelve. The paired gain was 20.75 points (95 percent interval 18.33 to 23.25). The old pipelines lost 82.92 and 81.33 points respectively from P to Q. These descriptive gaps compare different samples.
+
+\exhibit{Offline ABCDE and differences from PABCDE}{{\footnotesize\begin{tabular}{lrrr}\toprule Metric & Marginal & Joint & Paired delta\\\midrule
+Whole & 20.750 to 25.500 & 20.250 to 26.000 & 18.417 to 23.333\\
+Named & 86.948 to 88.607 & 86.788 to 88.833 & 14.706 to 16.963\\
+RMSE & 4.875 to 5.394 & 4.807 to 5.450 & -0.962 to -0.478\\
+\bottomrule\end{tabular}}}
+
+Resample 1,200 whole possessions with replacement 5,000 times using seed 41. Recompute the square root within every draw. Marginal and paired limits are percentile 95 percent intervals. Joint limits use tails of $0.025/3$ for three primary endpoints by the union bound. The remaining contrasts are exploratory. Resampling cannot capture uncertainty about simulator design.
+
+The first two privileged rows inject true geometry and matched identities into earlier decoders. The final row adds exact visible observations, ball and reappearance information, then chooses between two paths with hindsight. It misses one point despite rounded 100.00 percent. These are diagnostic references, with a different decoder and privileged inputs. The gap to 92 percent cannot be attributed solely to geometry.
+
+\clearpage
+\section{Which components transferred?}
+Plain uses the former forward camera and a simple bridge. Letters denote enabled changes within this sprint. F changes the time budget and applies to the full ABCDE pipeline. The five letters in the P controls follow the older study's definitions.
+
+\exhibit{Individual changes and cumulative integration}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & RMSE & Tail & Switches & Fix/loss\\\midrule
+plain & 0.17 & 42.04 & 11.18 & 35.94 & 4761 & 2/27\\
+A & 0.17 & 42.82 & 11.13 & 36.65 & 4798 & 2/27\\
+B & 0.17 & 41.72 & 11.18 & 36.00 & 4918 & 2/27\\
+C & 0.17 & 41.63 & 11.23 & 35.88 & 4719 & 2/27\\
+D & 20.42 & 89.40 & 4.46 & 34.01 & 4786 & 231/13\\
+E & 0.17 & 43.32 & 11.07 & 35.94 & 4838 & 2/27\\
+AB & 0.17 & 42.48 & 11.12 & 36.69 & 4975 & 2/27\\
+ABC & 0.17 & 42.43 & 11.12 & 36.62 & 4894 & 2/27\\
+ABCD & 22.50 & 87.44 & 5.16 & 35.90 & 5145 & 256/13\\
+ABCDE & 23.08 & 87.83 & 5.13 & 35.95 & 4930 & 262/12\\
+\bottomrule\end{tabular}}}
+\exhibit{Remaining components after removal}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & RMSE & Tail & Switches & Fix/loss\\\midrule
+BCDE & 22.75 & 87.68 & 5.12 & 35.67 & 4931 & 258/12\\
+ACDE & 21.92 & 89.57 & 4.50 & 34.34 & 4492 & 248/12\\
+ABDE & 21.58 & 87.30 & 5.31 & 36.77 & 5112 & 246/14\\
+ABCE & 0.17 & 43.69 & 11.01 & 36.63 & 4988 & 2/27\\
+ABCD & 22.50 & 87.44 & 5.16 & 35.90 & 5145 & 256/13\\
+ABCDE & 23.08 & 87.83 & 5.13 & 35.95 & 4930 & 262/12\\
+\bottomrule\end{tabular}}}
+
+D alone recovered 245 complete cases. Removing D from the integrated model left two. Adding everything to D improved continuity by 2.67 points but increased RMSE by 0.68 feet. The memory-free arm reached 89.57 percent named accuracy. Different objectives would therefore select different candidates.
+
+\exhibit{Whole recovery within overlapping subsets}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Subset & N & P five & P six & Q offline & Q causal\\\midrule
+start & 251 & 1.99 & 1.99 & 19.92 & 0.00\\
+clear & 949 & 2.32 & 2.42 & 23.92 & 1.26\\
+gap & 53 & 0.00 & 0.00 & 28.30 & 0.00\\
+reentry & 1104 & 2.26 & 2.36 & 23.10 & 1.00\\
+crossing & 701 & 2.43 & 2.57 & 21.40 & 0.71\\
+rotation & 265 & 3.40 & 3.77 & 20.75 & 0.38\\
+\bottomrule\end{tabular}}}
+
+Start requires an unavailable initial target under the rendered visibility rule. Clear is its complement. Gap requires at least 25 consecutive missed frames for one target. Reentry counts any return. Crossing means the pair came within four feet at a scored instant. Rotation uses play code three. The alternate uniform subset yielded 36 successes in 172 cases versus 241 in 1,028 others. The same seed index influences cut timing. This comparison cannot distinguish uniform ambiguity from correlated stress.
+
+\clearpage
+\section{F. How much future video is necessary?}
+Each requested lag supplies $b$ frames at 25 Hz. Reserve $\lfloor b/2\rfloor$ for traceback and the remainder for finding bridge endpoints. Rounding down at the input boundary preserves the time limit. Offline decoding uses the whole sequence. On six development sequences, replacing future observations at four cutoffs left earlier eligible outputs identical across five bounded modes. We also verified unique node allocation and straight-line gap recovery. These tests cover the observation interface. They do not certify a live video service.
+
+\exhibit{Lookahead in milliseconds and unrestricted ABCDE}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & RMSE & Tail & Switches & Fix/loss\\\midrule
+L0 & 1.00 & 78.19 & 7.01 & 37.47 & 7624 & 12/27\\
+L200 & 2.33 & 80.55 & 6.56 & 36.06 & 6311 & 26/25\\
+L500 & 5.50 & 82.95 & 6.19 & 35.97 & 5381 & 62/23\\
+L1000 & 11.00 & 85.13 & 5.80 & 35.91 & 5143 & 124/19\\
+L2000 & 19.50 & 87.02 & 5.39 & 35.94 & 4970 & 220/13\\
+ABCDE & 23.08 & 87.83 & 5.13 & 35.95 & 4930 & 262/12\\
+\bottomrule\end{tabular}}}
+
+Two seconds recovered 234 cases, 43 fewer than offline. Zero lag recovered twelve. These delays describe information availability. The cached Q inference sweep consumed 31.80 process seconds across new arms excluding the visual front end. Costs share intermediate computations. A branch-shape failure was corrected before scoring. A missing batch helper in the separate privileged calculation was repaired without revising candidates.
+
+\section{Decision and reproduction}
+Keep both frozen controls. For Sprint 31 cross actual versus exact geometry with actual versus exact identities under one decoder on exposed Q. Log the interaction $C_{11}-C_{10}-C_{01}+C_{00}$. Test new methods on fresh seeds with under five percent severe drift, below 20 feet worst-decile maximum and above 40 percent continuous recovery as interim goals. Preserve the original joint targets.
+
+The sprint register links frozen inputs, per-arm evidence, video comparisons and local CPU usage. Use the reproduction script in an empty disposable output tree with the recorded parent artifacts. Q is now exposed. This experiment supports no real-data clearance, publication or production change.
+
+\begin{thebibliography}{9}
+\bibitem{p} Databall. Foundations XXIX, study 058. Continuous camera calibration and persistent identity, 2026.
+\bibitem{o} Databall. Foundations XXVII, study 056. Autonomous visual initialization, 2026.
+\end{thebibliography}
+\clearpage
+\section{Visual failure audit}
+\begin{center}
+\includegraphics[width=.74\linewidth]{forest.pdf}\\[12pt]
+\includegraphics[width=.88\linewidth]{diagnostic.pdf}
+\end{center}
+The upper example is selected by largest named-hit gain against PABCDE. Original names are fixed by team and jersey. The top left image is rendered at a withheld instant for illustration only. The heatmap reports first failures as a share of all possessions. The two films include the largest adverse contrast and the first two rotation examples.
+\end{document}

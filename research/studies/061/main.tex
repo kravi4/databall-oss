@@ -1,0 +1,215 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{61}{Teammate scoring and opportunity}{Who takes the shots when a teammate plays? A private twelve-season study of NBA scoring volume}{Exploratory}
+\begin{abstract}
+We compare the same recipient's scoring and shot volume with a teammate on and off the court. In 2014--15 through 2025--26, 46,427 directed team-season pairs met raw support thresholds in strict regular-season games. Requiring within-game overlap at the same position count left 21,676 supported matched records. In a prespecified San Antonio example, all three guards attempted fewer shots alongside Victor Wembanyama. Two of the three scoring intervals included zero. These estimates describe recorded possessions. They do not identify player value, efficiency or a causal effect.
+\end{abstract}
+
+\section*{BI17-A \quad What question can these records answer?}
+A team considering a scorer needs to know whether an incumbent guard
+usually takes fewer shots with a particular big man on court. That can
+happen even if the guard gets cleaner looks. We separate live points
+(B01) from field-goal attempts (B02). Both are recipient counts per
+100 retained team offensive possessions. Neither divides by shots.
+
+The earlier individual shot-value study treated shot choice and
+conversion separately \cite{internal}. The BI16 rehearsal \cite{prior}
+tested accounting on constructed records. Here we use real game data,
+report coverage losses, and preserve the distinction between an
+observed association and a prediction. No external source, optical
+measurement or inferred defender assignment enters the analysis.
+
+\section*{BI17-B \quad Governance and scope}
+The owner authorized local raw and matched exploration in this session.
+The private protocol has identifier 060. The shared paper library
+already assigned 060 to a separate project, so this paper is 061.
+The integrated BI03 protocol still requires independent gates. The
+192 existing registry requests remain pending. No use of these
+results for deployment, player rankings or recommendations follows.
+The local withdrawal check is manual. Hashes detect changes under
+a trusted snapshot but confer no identity or third-party rights.
+
+\newpage
+\section*{BI17-C \quad Population and attrition}
+We use the repository's NBA action archive via Bill Mill, possession
+records via Ramiro Bentes and the documented alternate feed, and
+SportsDataverse event lineups. BI01-A records supply event order and
+fives. BI01-C v3 supplies revised links and control-level score checks.
+The roster and display-name tables come from the frozen local warehouse.
+Original season, team, competition and tier define separate populations.
+We exclude holds. The four remaining strata have 2,973,443 legal
+disjoint controls, of which 2,656,895 survive the screen. Positions
+are complete on 1,930,493 of those.
+
+Require score closure, no linked administrative or side-only points,
+no flagged suspect candidate and agreement between credited points,
+attempts and the control. For linked actions require order, actor,
+lineup and side consistency, rejecting tied exchanges and special trips.
+A surviving zero-credit control counts in the denominator. Missing
+actions can still look like zeros. Recorded fives cannot exclude a
+silent substitution or validate every possession boundary.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Ending & Eligible & Retained & Positions & Raw pairs & Matched pairs\\\midrule
+2015 & 196,442 & 171,608 & 122,217 & 3,889 & 1,877\\
+2016 & 202,462 & 181,382 & 142,249 & 3,717 & 2,169\\
+2017 & 196,872 & 176,405 & 126,468 & 3,786 & 1,886\\
+2018 & 199,408 & 179,800 & 135,171 & 3,737 & 1,914\\
+2019 & 207,032 & 186,767 & 125,144 & 4,004 & 1,794\\
+2020 & 177,101 & 158,940 & 114,947 & 3,563 & 1,743\\
+2021 & 174,634 & 157,924 & 112,131 & 3,523 & 1,580\\
+2022 & 194,600 & 175,349 & 114,158 & 3,940 & 1,652\\
+2023 & 204,566 & 183,480 & 120,909 & 4,093 & 1,636\\
+2024 & 201,701 & 181,777 & 134,940 & 3,873 & 1,867\\
+2025 & 203,671 & 183,685 & 125,444 & 4,122 & 1,700\\
+2026 & 199,636 & 172,268 & 120,833 & 4,180 & 1,858\\
+\midrule
+Total &2,358,125&2,109,385&1,494,611&46,427&21,676\\
+\bottomrule
+\end{tabular}
+\end{center}
+Strict regular season only. A directed pair can recur in several years.
+Both screens pass on 21,655 records. A matched subset can have more
+balanced effective exposure than its raw parent. We do not require raw
+eligibility to display a separately supported matched estimate.
+
+Strict playoffs yield 1,426 raw and 745 matched records. The separate
+sensitivity-only regular season yields 2,883 and 654. No sensitivity-only
+playoff pair passes either screen. That absence is not a zero effect.
+Comparisons with acquisition models are inapplicable because they target
+different outcomes and decision times.
+
+\newpage
+\section*{BI17-C \quad Estimation and falsification}
+For each source $i$ observed on offense in a team-game, consider each
+distinct recipient $j$ present on a retained control. Arm 1 includes
+$i$ and arm 0 excludes $i$. A miss, offensive rebound and second
+attempt can contribute two attempts in one control. Count credited
+live points including ordinary free throws. Keep zero outcomes.
+The raw difference is 100 times the difference of pooled arm means.
+
+For the matched comparison, $x$ is the game and the count on court of
+the source's primary roster position (first letter, G/F/C). Require
+all five positions, consistent source position and positive counts in
+both arms. Fixing the position count requires another occupant of that
+role in the off arm. It does not fix the other three teammates, opposing
+five, margin, availability, period or actual assignment. A shared game
+holds opponent team, date and venue fixed. Final roster positions can
+reflect later information, so only retrospective use is appropriate.
+
+Let $n_{ax}$ and $Y_{ax}$ be arm counts and recipient totals.
+Assign each control weight $m_x/n_{ax}$ for $m_x=\min(n_{1x},n_{0x})$.
+Both arms contribute mass $m_x$, giving
+\[
+ D=100\frac{\sum_xm_x(Y_{1x}/n_{1x}-Y_{0x}/n_{0x})}{\sum_xm_x}.
+\]
+For example, 6 points in 20 possessions versus 2 in 10 gives
+$100(0.30-0.20)=10$ with mass 10. Require 200 controls, ten games
+and effective games $(\sum_g W_g)^2/\sum_g W_g^2\ge8$ per arm,
+summing all weights within each physical game before squaring.
+The 20-shot floor for accuracy measures does not apply here.
+
+For displayed pairs resample whole games 2,000 times (seed 1701).
+The within-game cells are fixed, so multiplying their contributions
+by draw counts retains overlap. Use percentile 95\% intervals conditional
+on the observed games. No invalid replicates occurred. Arm-sign flips
+probe symmetry only. We make no simultaneous significance claim and
+do not treat pairs sharing games as independent. A direct event recount
+agreed on 1,702 context rows covering 50,078 recipient exposures.
+
+\newpage
+\section*{BI17-C \quad San Antonio, season ending 2026}
+With Wembanyama on court, all three recipients had lower matched
+attempt volume. The association was largest in magnitude for Fox.
+Less volume can coexist with better efficiency. We did not test
+efficiency, team improvement or which player should take a shot.
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Recipient & Metric & Raw & Matched [95\% interval] & Mass\\\midrule
+De'Aaron Fox & B01 & -8.3 & -11.0 [-22.0, -0.3] & 372\\
+De'Aaron Fox & B02 & -9.5 & -12.7 [-18.4, -7.3] & 372\\
+Stephon Castle & B01 & -4.2 & -3.2 [-9.8, +3.7] & 332\\
+Stephon Castle & B02 & -8.6 & -5.6 [-10.0, -1.5] & 332\\
+Dylan Harper & B01 & -5.6 & -5.1 [-14.0, +4.0] & 346\\
+Dylan Harper & B02 & -6.5 & -6.9 [-11.9, -2.3] & 346\\
+\bottomrule
+\end{tabular}
+\end{center}
+\includegraphics[width=\linewidth]{diagnostic.pdf}
+
+Dots show matched differences with game intervals. Crosses show raw
+differences. For Fox the comparison uses 1,017 on and 460 off controls
+in 41 overlapping games. Their common mass is 372 per arm. The same
+team may stagger two creators or ask one to initiate more frequently
+against reserves. This design cannot separate either explanation.
+
+\textbf{Missingness stress test.} For retained total $Y$, exposure $n$,
+filtered recorded exposure $u$ and hypothetical cap $C$, consider
+$[Y/(n+u),(Y+Cu)/(n+u)]$. Subtract opposite extremes and multiply by
+100. With $C=2$ attempts, Fox's raw interval under this adverse scenario
+is approximately $[-36.0,20.5]$. A cap of four points gives
+$[-62.7,50.4]$. These are conditional scenarios, not physical maxima.
+They omit entirely unknown exposure and do not bound the matched
+estimand. The direction can reverse under selective omission.
+
+\newpage
+\section*{BI17-C \quad Twelve annual comparisons}
+For each season display the largest overlap mass among strict regular
+pairs passing both screens. Ties use team and player IDs. Selection was
+fixed before inspecting pair estimates and favors stable rotations.
+\begin{center}
+\includegraphics[width=\linewidth]{forest.pdf}
+\end{center}
+Dots and intervals are matched. Crosses are raw. Of 21,676 supported
+matched contrasts, 10,879 scoring differences and 10,891 attempt
+differences were negative. Raw and matched target different populations.
+A change between them need not represent removal of bias.
+
+\textbf{Decision.} Use these observations to choose questions for
+review. Prefer a separately registered later-game comparison with
+raw differences, additive RAPM and earlier role means before claiming
+predictive value. No model, calibration, holdout, causal identification,
+practical decision threshold or deployment test was applied here.
+Preserve null, unstable and unsupported rows privately.
+
+\textbf{Reproduction.} BI17 stores the frozen plan, SQL, private output
+digests, failure logs and review. Input years are season ends. Direct
+recount checks 20 on-court directions per retained control. A repeat
+aggregation differed by less than $1.1\times10^{-14}$ per 100.
+Intervals and stress columns accompany the local examples file.
+
+\begin{thebibliography}{9}
+\bibitem{internal} Databall. Individual shot-value research. Private study of shot attribution, local
+methods record, \texttt{veteran/shotvalue/README.md}.
+\bibitem{prior} Databall. BI16, Ordering and attribution. Private
+technical note and activation audit, 2026.
+\end{thebibliography}
+\end{document}

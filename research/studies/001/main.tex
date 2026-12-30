@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{01}{Lineup generalization}{Can player interactions predict the first game of a five-player lineup?}{V1--V5}
+\begin{abstract}
+A first appearance removes one source of predictive information, the lineup's own record. This makes it a useful test of whether a representation transfers from individual players to unfamiliar combinations. We compare five generations of player and lineup estimators over twelve NBA seasons. The fifth release combines pair products, role constraints, permutation-invariant pooling, teammate messages and attention. On 109,517 strict first-appearance units, possession-weighted root mean squared error falls from 51.02456 to 51.00863 points per 100 possessions. A refit using the preceding representation reaches 51.00867. The ordering reverses at five- and ten-possession thresholds. In 1,675 incoming veteran cases, the ensemble slightly increases production error relative to the incumbent. The findings distinguish generalization to an unseen unit given its deployment from prediction of who receives minutes after a move.
+\end{abstract}
+
+\section{A question about unit composition}
+Suppose four players have extensive shared history and a fifth joins them for the first time. Adding five player ratings assigns the newcomer the same marginal effect on every roster. A general interaction model can instead learn that one lineup lacks creation while another already has enough. Such flexibility is valuable only if the estimated departures from additivity survive changes in lineup, opponent and playing time.
+
+We study three predictions. First, does the new representation improve on an additive forecast? Second, does it retain that improvement against earlier features with the same downstream regression? Third, do improvements on observed combinations transfer to acquisition decisions made before the rotation exists? These questions use distinct outcomes. For example, the first one conditions on a coach having selected a unit that may never have played under an alternative policy.
+
+\paragraph{Related work.} The Deep Sets construction \cite{sets} provides a way to make a predictor insensitive to input order. Attention \cite{attention} allows dependence on the other players in a unit. We apply those architectures to summaries available before the game. The event representation is substantially coarser than a continuously tracked possession process \cite{cervone}. These design choices neither identify assignments nor recover the defensive reactions that a lineup might induce.
+
+\section{Common evaluation protocol}
+\paragraph{Information set.} The parent archive covers seasons ending 2015--2026. Its regular-season possession study includes 14,439 games and 2,864,246 valid possessions. The trusted subset contains 11,900 games and 2,358,126 possessions. The full arm accepts repaired games under the parent rules. Strict history filters the inputs. The strict team subset also filters the games contributing to team outcomes. For player transfers the outcome window remains the same across histories. An eligibility change can change the estimand, so comparisons below are paired within panels.
+
+For a case $i$ let $s_i$ be its season, $c_i$ its prediction cutoff and $b_i$ the first date its complete outcome is available. For evaluation season $s$, define
+\[
+ {\cal T}_s=\{i:s_i<s,\ b_i<\min_{j:s_j=s}c_j\}.
+\]
+Seasons ending 2015--2017 supply development information. Nine chronological test seasons end in 2018--2026. On panels lacking prior labeled corrections the first forecast stays with the reference. Some offseason cutoffs occur near opening night, after contract execution. Those cases test forecast quality with roster information already available. A claim about what could be known on signing day would require an earlier cutoff.
+
+\paragraph{Targets.} Arrival production is points plus rebounds plus assists (PRA) per team game in the first 25-game window. A nonappearance contributes zero. Rotation uses minutes per team game on the projected roster. Peer absence and role expansion measure game PRA among players with recent rotation activity and positive minutes that game. The former conditions on a high-minute peer missing the game. The latter conditions on a realized field-goal attempt share increase of at least five percentage points. Both are diagnostics conditional on a realized event. Matchup losses use observed five-player exposure and points per 100 possessions. The unfamiliar-defense group uses the opponent's lagged opening profile relative to prior opponents. Net rating measures the package outcome. Wins and surplus, when shown, are modeled labels from historical trade accounting.
+
+\paragraph{Incremental information.} Let $f_i^0$ be a frozen control. Within a fold standardize observed feature columns on training cases, clip to four standard deviations and replace missing standardized coordinates with zero. Require at least 30 observed values for a usable feature. With $r_i=y_i-f_i^0$ and training weights normalized to mean one, the residual learner solves
+\begin{equation}
+ \hat b_s=(Z^\top WZ+nI)^{-1}Z^\top Wr,\qquad
+ \hat y_i=f_i^0+z_i^\top\hat b_s .
+\end{equation}
+Here $n$ counts valid training rows. Released, unsupported or cold-start rows retain the control where specified in the archived panel. These rows remain in the denominator. Nonnegative production and minutes predictions are floored at zero. Earlier release labels refer to saved forecasts for existing targets. For first lineups, unfamiliar defenses, peer absence, expansion and rotation, V1--V4 denote feature refits created in V5 because those releases had no published forecasts for these endpoints.
+
+\paragraph{Loss and uncertainty.} Let $L(f)=[\sum_i w_i(y_i-f_i)^2/\sum_i w_i]^{1/2}$. Use exposure weighting for matchup cells and unit weights for the primary player and package comparisons. Define $\Delta=L(f)-L(f^0)$. Negative values favor the candidate. Resample complete evaluation seasons 10,000 times, recomputing each pooled RMSE and its paired difference. The displayed 95\% intervals are percentile intervals conditional on fitted predictions. The forest plots divide both endpoints by the fixed observed control loss for visual comparability.
+
+A second procedure uses the annual differences $d_s$ and enumerates all $2^S$ sign assignments:
+\[
+ p=2^{-S}\sum_{\epsilon\in\{-1,1\}^S}
+ \ind\left\{\left|\sum_s \epsilon_s d_s\right|\ge\left|\sum_s d_s\right|\right\}.
+\]
+This statistic gives equal weight to seasons. It requires sign symmetry under the null, an assumption that shared players and overlapping training windows can weaken. It need not agree with the pooled bootstrap. For sorted probabilities apply the monotone Holm rule $p^*_{(j)}=\min(1,\max_{k\le j}(m-k+1)p_{(k)})$. With nine seasons, the minimum possible two-sided probability is $2/512$. Any family of 13 or more hypotheses therefore cannot reject its first null at 5\% under this procedure. An exact zero season further coarsens the distribution. This reflects limited temporal resolution. It cannot establish equivalence. We retain the historical adjustment for comparability and report effect sizes against a 0.5\% relative improvement screen.
+
+\section{From player metrics to representations}
+\subsection{V1 and V2: what does a teammate contribute?}
+The initial five hypotheses concern redistribution of opponent shots, teammate opportunities, shooting gravity, role elasticity and portability. The V1 portability proxy reduced strict modeled-wins RMSE from 1.07706 to 1.07477 on 1,271 cases. The difference, about 0.21\%, illustrates the gap between measurable association and an acquisition-relevant effect. In that five-hypothesis family the adjusted probability was 0.0391. The wider search did not preserve this result.
+
+V2 reconstructs linked opening actions and assigns separate regressors to the actor, the remaining offensive players and opponents. For opening value $y_p$, a schematic linear predictor is
+\[
+ y_p=\beta_0+\alpha_{a(p)}+\sum_{i\in O_p\setminus a(p)}u_i
+      -\sum_{j\in D_p}v_j + x_p^\top\gamma+\varepsilon_p .
+\]
+The actor term absorbs part of direct production while $u_i$ can reflect shared opportunity and selection. The training archive contains 2,826,038 linked openings overall and 2,326,790 on trusted history. The player penalty is 1,500, with lighter team shrinkage. A workload response for player $i$ borrows the pooled regression through
+\[
+ \hat b_i=(X_i^\top W_iX_i+D)^{-1}
+ (X_i^\top W_i y_i+D\hat b_{\rm pool}).
+\]
+For sparse histories the pooled prediction dominates. This stabilizes the fit but cannot establish that the response to a forced role change equals the association under observed deployment.
+
+\subsection{V3 and V4: attribution and evolving player state}
+V3 compares opening credit, teammate effects, scheme transfer, latent structure and isolated substitutions. Its diagnostic compares pre/post changes around single substitutions with stable windows from the same game, period and offensive side. A coach can substitute in response to fatigue or a tactical failure. Matching nearby possessions leaves this decision mechanism unresolved. The V3 latent correction reduced strict PRA error from 4.92089 to 4.91778 on 2,269 rows including releases. The denominator differs from the incoming-veteran panel.
+
+V4 models eleven state components, including scoring, creation, defensive credit and interior volume. For elapsed days $d$, $\phi=\exp(-d/1080)$, absence flag $I$, exposure $n$ and measurement scale $R$, the scalar update has the form
+\begin{align}
+ m^- &= \phi m+f(\text{age})d/365-bI,&
+ P^- &= \phi^2 P+1-\phi^2+0.06I,\\
+ P^+ &= ((P^-)^{-1}+n/R)^{-1},&
+ m^+ &=m^-+P^+(n/R)(y-m^-).
+\end{align}
+The one-sided updates assume fixed process dynamics. Six prior representations include principal components, factor analysis, nonnegative factors, multiview directions, a nonlinear bottleneck and supervised embeddings. The best retrospective V4 individual correction for strict team net rating used principal components and scored 4.90108 versus 4.91294 for adjusted plus-minus. Selecting the lowest error after the experiment gives an optimistic comparator.
+
+\section{V5: functions of a five-player set}
+\paragraph{Explicit interaction.} Let $a,b\in\R^5$ denote two standardized skills among teammates. Define
+\[
+ C(a,b)=\frac{(\sum_i a_i)(\sum_i b_i)-\sum_i a_i b_i}{20}.
+\]
+This is the mean of $a_i b_j$ over distinct ordered pairs. For a single player who is simultaneously the team's only shooter and only interior scorer, this cross-player term vanishes. Splitting those two skills across distinct players changes the value, even though the team skill totals remain unchanged. The formula avoids enumerating pairs by subtracting the diagonal. It remains an interaction of historical skill proxies.
+
+The pair head uses ten such terms and four learned projected products. The explicit set includes passing with finishing, three-point volume with interior activity, defensive compensation, creation competition and rebounding. Every term is evaluated alone and by subtraction from the fixed trained network followed by downstream refitting. Dropping a term does not retrain the encoder, so the contrast measures its contribution conditional on the learned representation.
+
+\paragraph{Composition heads.} A second predictor uses extrema and softened role counts. If $p_{ik}$ is player $i$'s soft role assignment, $\log(1+\sum_i p_{ik})$ has derivative $(1+\sum_i p_{ik})^{-1}$. An additional player in a well-represented role changes this input less. The network is free to assign either sign to the transformed count. The other three heads are
+\begin{align}
+ f_{\rm set}(X)&=\rho\left(\tfrac15\sum_i\phi(x_i)\right),\\
+ f_{\rm graph}(X)&=g\left(\tfrac15\sum_i e(h_i,\tfrac14\sum_{j\ne i}h_j)\right),\\
+ f_{\rm attn}(X)&=r\left(\tfrac15\ind_5^\top
+ \operatorname{softmax}(QK^\top/\sqrt{8})V\right).
+\end{align}
+Here $\ind_5$ is the all-ones vector. Permuting teammates permutes the intermediate rows and leaves the pooled value unchanged. The message model uses a complete teammate graph. Separate offensive and defensive outputs enter additively, so none of these heads identifies the effect of a particular defensive assignment.
+
+\paragraph{Training and deployment.} Each arm has eleven annual checkpoints. For each, use up to three earlier seasons closed before June 1 preceding the forecast season. Require eight profiled players among the ten. Draw 80 batches of 384 matchup observations with probability proportional to possession count. The residual target subtracts a training mean, additive player offsets and home adjustment before scaling by eight. Optimize a squared discrepancy with an output penalty of 0.08 using AdamW with learning rate 0.006. The ensemble averages five outputs before calibration. A separate joint fit learns a linear correction on all five.
+
+For a transaction package sample 64 paired units using the pre- and post-move rotation projections. Share random perturbations so that unrelated changes in sample composition contribute less simulation noise. Require 32 pairs with four profiled players on each side. For a player evaluation use twelve sampled quartets and compare the fifth player against a centered feature vector, requiring six supported draws. This contrast does not specify an available market replacement.
+
+\section{Results}
+\exhibit{Table 1. Strict paired losses and 95\% intervals for the difference}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+Endpoint & Cases & Control & Candidate & $\Delta$ & Lower & Upper\\ \midrule
+Arrival PRA & 1,675 & 5.72563 & 5.72616 & 0.00053 & -0.00399 & 0.00489\\
+Rotation & 13,247 & 8.44994 & 8.44275 & -0.00719 & -0.01127 & -0.00312\\
+Peer absence & 15,542 & 9.95251 & 9.94831 & -0.00420 & -0.01250 & 0.00233\\
+Role expansion & 18,960 & 14.03722 & 14.04091 & 0.00370 & -0.01036 & 0.01963\\
+First lineup & 109,517 & 51.02456 & 51.00863 & -0.01593 & -0.02560 & -0.00698\\
+New defense & 1,493 & 11.07581 & 11.08059 & 0.00478 & -0.00256 & 0.01350\\
+\bottomrule\end{tabular}\end{center}}
+\plot{forest}{V5 ensemble gains against controls. The dotted line marks the practical threshold. Errors from unlike outcomes are scaled only for visualization.}
+The ensemble improves three control comparisons. The largest numerical decrease in points per 100 occurs on the least-exposed lineup target. On team acquisitions, the constraint head reaches 4.90474, the joint head 4.90945 and the ensemble 4.91030. All trail the retrospectively chosen V4 principal-component estimate. Pairwise interactions alone score 4.91427. The data give little reason to prefer a richer aggregation function on this endpoint.
+
+\subsection{How much evidence is in a first appearance?}
+If independent possession values have variance $\sigma^2$, a first-game unit mean scaled by 100 has conditional variance $10^4\sigma^2/n$. One-possession units can therefore dominate the range of observed outcomes. Possession weighting reduces their influence per unit but leaves the evaluation conditional on which players the coach actually deployed.
+\exhibit{Table 2. First-game RMSE by minimum possession count}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Minimum & Control & V4 & V5 mean & V5 pair\\ \midrule
+1 & 51.02456 & 51.00867 & 51.00863 & 51.02363\\
+2 & 47.85107 & 47.83166 & 47.83613 & 47.85070\\
+5 & 39.21319 & 39.18755 & 39.20104 & 39.21460\\
+10 & 30.65689 & 30.64156 & 30.64992 & 30.66066\\
+20 & 23.00201 & 23.00809 & 23.00119 & 23.00622\\
+\bottomrule\end{tabular}\end{center}}
+\plot{diagnostic}{Relative advantage changes with the minimum possession count. Each threshold defines a nested, selected population.}
+At five possessions 47,225 strict cases remain. At ten, 13,828 remain. At twenty only 2,703 remain. Coaches can continue a unit because it plays well, making duration a post-selection variable. The apparent reversal at twenty possessions is not a recommended decision threshold. A useful future design would forecast lineup selection jointly with duration before the game.
+
+\section{Implications}
+Feature stability alone is insufficient. V1 shooting gravity had split-half reliability around 0.94 while its strict teammate three-rate correction changed RMSE by only $-0.000039$. A reliable proxy may carry little information beyond a strong control. Conversely a noisy skill can still contain information when assessed across many similar examples. We retain the incumbent and carry two hypotheses forward: player estimates require explicit precision, and rotation opportunity deserves a separate outcome model.
+\clearpage\appendix
+\section{Paired historical evidence}
+\exhibit{Earlier representation or frozen forecast losses}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Endpoint & V1 & V2 & V3 & V4\\ \midrule
+Arrival PRA & 5.72964 & 5.73555 & 5.73476 & 5.72943\\
+First lineup & 51.01687 & 51.01971 & 51.01889 & 51.00867\\
+New defense & 11.06723 & 11.09256 & 11.07010 & 11.06003\\
+Peer absence & 9.92539 & 9.90845 & 9.95209 & 9.94492\\
+Role expansion & 13.99767 & 13.93474 & 14.02783 & 14.02376\\
+Rotation & 8.44582 & 8.44457 & 8.44977 & 8.44015\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Annual directional evidence relative to the control}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Endpoint & Better years & $p_{\rm flip}$ & $p_{\rm Holm}$ & Gain (\%)\\ \midrule
+Arrival PRA & 4/9 & 0.84375 & 1.00000 & -0.00928\\
+Rotation & 7/9 & 0.02344 & 0.60938 & 0.08511\\
+Peer absence & 7/9 & 0.38281 & 1.00000 & 0.04225\\
+Role expansion & 5/9 & 0.59375 & 1.00000 & -0.02633\\
+First lineup & 8/9 & 0.00781 & 0.22656 & 0.03122\\
+New defense & 4/9 & 0.20312 & 1.00000 & -0.04318\\
+\bottomrule\end{tabular}\end{center}}
+Better years count strictly lower loss, with ties retained in the denominator. Gain is $100(L_0-L)/L_0$. Adjusted probabilities refer to the full primary family for this study, including comparisons to earlier versions.
+\exhibit{Annual changes in selected losses, by season ending year}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Year & Arrival PRA & Rotation & Peer absence & Role expansion\\ \midrule
+2018 & 0.00000 & 0.00000 & 0.00203 & -0.00367\\
+2019 & -0.00569 & -0.00021 & -0.00737 & 0.05065\\
+2020 & 0.00263 & 0.00182 & -0.00189 & 0.02465\\
+2021 & -0.00379 & -0.00601 & -0.00054 & -0.00548\\
+2022 & -0.00011 & -0.00811 & -0.00033 & 0.00304\\
+2023 & -0.01328 & -0.00404 & -0.00031 & -0.00000\\
+2024 & 0.00746 & -0.01728 & -0.02948 & -0.03229\\
+2025 & 0.01194 & -0.01694 & -0.00842 & -0.01412\\
+2026 & 0.00536 & -0.00834 & 0.01042 & 0.01902\\
+\bottomrule\end{tabular}\end{center}}
+\clearpage
+\section{Veteran acquisition audit}
+\exhibit{PRA per team game after acquisition, strict history}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+Arrival group & Cases & Control & Candidate & Lower & Upper\\ \midrule
+arrivals & 1675 & 5.72563 & 5.72616 & -0.00399 & 0.00489\\
+offseason & 982 & 5.94142 & 5.94307 & -0.00714 & 0.00922\\
+age32 & 308 & 6.42383 & 6.43480 & 0.00211 & 0.02094\\
+injury & 751 & 6.23015 & 6.23350 & -0.00342 & 0.00970\\
+low minutes & 848 & 4.72322 & 4.72061 & -0.00713 & 0.00170\\
+trade & 668 & 6.81839 & 6.81577 & -0.01002 & 0.00429\\
+signing & 984 & 4.86532 & 4.86836 & -0.00042 & 0.00789\\
+claim & 23 & 4.94772 & 4.96958 & -0.01277 & 0.05701\\
+inseason trade & 375 & 6.45629 & 6.44865 & -0.02036 & 0.00513\\
+inseason signing & 313 & 3.75576 & 3.76592 & 0.00294 & 0.01942\\
+\bottomrule\end{tabular}\end{center}}
+The last two columns bound the paired candidate-minus-control difference. Subgroups overlap. Age, prior injury flags, role and move mechanism can select the same case. Small subgroups have few independent transaction packages even when they span multiple seasons. The claim group is particularly sparse. An apparent change here is a reason to collect more evidence before recommending a policy.
+
+\clearpage
+\section{Historical sample ledger}
+\exhibit{Regular-season possession support by season ending year}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+End & Games & Strict & Possessions & Strict poss. & Stage\\ \midrule
+2015 & 1,230 & 1,035 & 233,878 & 196,442 & Development\\
+2016 & 1,230 & 1,046 & 238,228 & 202,462 & Development\\
+2017 & 1,230 & 1,010 & 240,126 & 196,872 & Development\\
+2018 & 1,230 & 1,016 & 241,730 & 199,408 & Evaluation\\
+2019 & 1,230 & 1,025 & 248,939 & 207,032 & Evaluation\\
+2020 & 1,059 & 873 & 214,925 & 177,101 & Evaluation\\
+2021 & 1,080 & 872 & 216,576 & 174,634 & Evaluation\\
+2022 & 1,230 & 982 & 244,120 & 194,600 & Evaluation\\
+2023 & 1,230 & 1,019 & 247,007 & 204,566 & Evaluation\\
+2024 & 1,230 & 1,013 & 245,095 & 201,702 & Evaluation\\
+2025 & 1,230 & 1,017 & 246,037 & 203,671 & Evaluation\\
+2026 & 1,230 & 992 & 247,585 & 199,636 & Evaluation\\
+\bottomrule\end{tabular}\end{center}}
+The strict column counts games meeting the trusted input criterion. Possession counts reflect valid records within each arm. The table gives the common data source for the historical replay. Outcome panels further restrict eligibility by exposure, roster membership, cutoff, label availability and acquisition mechanism. Summing the case counts across endpoints would count some players, games and packages repeatedly.
+\section{Reproduction and reporting boundaries}
+The local study directory contains the manuscript, generated tables, vector figures, a figure preparation script in the parent archive, machine-readable experiment excerpts and an evidence digest. Each paper is assembled from historical aggregate exhibits. The private checkout contains the case-level records. Reproduction from raw data requires the corresponding frozen parent releases. The private archive does not grant redistribution rights to third-party game logs.
+
+These analyses are exploratory. The same historical seasons informed earlier design choices. Model selection after examining them, including subgroup routing, can inflate estimated gains. Record the next eligible prediction at decision time, freeze the comparison and wait for the full horizon before scoring. Avoid individual contract or health judgments from modeled proxies. No paper in this series establishes a causal ranking of unobserved destinations. The series has not undergone external peer review or arXiv submission.
+
+\paragraph{Preparation.} The authorship field is deliberately pending review. AI-assisted drafting used local experiment outputs and a deterministic exhibit builder. The local PaperOrchestra installation \cite{orchestra} supplied PDF text extraction for manuscript checks. No external writing agent received the dataset. Numerical tables use the saved loss precision rather than values read off figures.
+\begin{thebibliography}{9}\raggedright
+\bibitem{sets} M. Zaheer et al. Deep Sets. 2017. \arx{1703.06114}.
+\bibitem{attention} A. Vaswani et al. Attention Is All You Need. 2017. \arx{1706.03762}.
+\bibitem{cervone} D. Cervone et al. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}\end{document}

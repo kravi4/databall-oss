@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{64}{Offensive advantages}{Where did Castle get his dunks? Tracing offensive advantages through twelve NBA seasons}{Private exploration}
+\begin{abstract}
+A guard can take fewer shots overall while taking more dunks per possession. Across 43 matched San Antonio games, Stephon Castle took 2.71 recorded dunk attempts per 100 offensive possessions with Victor Wembanyama versus 0.68 without him. Eight of twenty on-court dunk attempts carried Wembanyama assist credits. A wider definition of close attempts gave a less precise difference. Across the league, adding player effects to a shot model improved Brier loss by 0.00047, below our practical margin. Adding historical teammate edges to adjusted plus-minus worsened next-season team predictions. The records support a targeted review of cuts and lobs. They cannot establish defensive attraction or the value of an unchosen pass.
+\end{abstract}
+\section*{BI19-R \quad A concrete question for film review}
+Should an analyst investigate a direct passing connection, an indirect spacing mechanism or a change in overall shot volume? Study 061 established a volume difference \cite{volume}. Study 063 found an increase in modeled value per shot \cite{mix}. We prespecified four rates using the same retrospective benchmark. It is a selected example, not independent replication on new games.
+
+Using BI17's local event and possession reconstructions, we verified 64 BI18 files and 936 earlier hashes. The underlying records combine NBA actions via Bill Mill, SportsDataverse lineups, Ramiro Bentes possessions, an alternate playoff feed and final roster positions. We retain the same quality and scoring screens, exclude holds and preserve separate playoff and sensitivity strata. Access is private and session-limited. Final revisions and scorer-coded shot descriptions prevent live forecasting claims.
+
+Castle's on-minus-off differences reproduced the previous results to printed precision. Field-goal attempts fell by 5.6 per 100, expected points per shot rose by .143, residual conversion changed by $-.0002$, close and dunk shares rose by 16.6 and 12.2 percentage points and team scoring rose by 13.6 per 100. Exact remaining-lineup mass was 37.
+\newpage
+\section*{BI19-B \quad Opportunity versus composition}
+Keep Castle on court and compare Wembanyama present to absent. Context $x$ fixes game and the number of players at the source's roster position. Weight each of $n_{ax}$ possessions in arm $a$ by $\min(n_{1x},n_{0x})/n_{ax}$. The 945 on and 501 off controls give equal mass 332. Five offensive players must be position-coded. An attempt at the rim here is a placed two within four feet. Recorded dunk labels overlap that category.
+
+\begin{center}\includegraphics[width=.96\linewidth]{forest.pdf}\end{center}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Per 100 controls & Off & On & 95\% difference interval & Holm $p$\\\midrule
+Attempts & 23.63 & 18.00 & $[-9.91,-1.42]$ & .0411\\
+Close twos & 4.96 & 6.77 & $[-.70,4.09]$ & .3172\\
+Dunks & .68 & 2.71 & $[.96,3.18]$ & .0052\\
+Expected FG points & 23.92 & 20.79 & $[-7.88,1.25]$ & .3172\\\bottomrule
+\end{tabular}
+\end{center}
+Let $A$ denote attempts per 100 and $s$ the close share. The exact identity $\Delta(As)=\bar s\Delta A+\bar A\Delta s$ uses the two arm midpoints. Volume contributed $-1.65$ and mix $+3.46$, yielding $+1.81$. Removing close dunks leaves $-0.12$. Reassigning unplaced twos in opposite directions bounds the observed close contrast at $[1.17,2.83]$. This range holds observed exposure fixed and excludes sampling uncertainty.
+
+Short controls lasting at most seven seconds contributed 1.05 of the 1.81 difference. Longer controls contributed .76. Duration is a proxy, influenced by how the play ended. Both arms faced the same game-weighted prior opponent rating of 110.36 points allowed per 100 retained controls. Individual defender assignments remain unknown.
+\newpage
+\section*{BI19-B \quad Direct evidence and missing mechanisms}
+The 277 attempts include 20 on-court dunks (18 made) and four off-court dunks (four made). Of the twenty, eight carried a Wembanyama assist in the recorded description, six credited other teammates and six had no recorded assist. The eight account for 1.08 weighted dunk attempts per 100. This is an accounting contribution, not a causal fraction.
+
+\begin{center}\small
+\begin{tabular}{lrrll}\toprule
+Game ID & Action & Quarter & Clock & Recorded finish\\\midrule
+0022500010 & 410 & 4 & 9:25 & Cutting dunk\\
+0022500032 & 450 & 4 & 3:54 & Cutting dunk\\
+0022500220 & 197 & 2 & 3:29 & Alley-oop\\
+0022500417 & 289 & 3 & 6:23 & Cutting dunk\\
+0022500749 & 336 & 3 & 6:53 & Driving dunk\\
+0022500851 & 3 & 1 & 11:47 & Cutting dunk\\
+0022500973 & 511 & 4 & 1:39 & Alley-oop\\
+0022501056 & 24 & 1 & 9:15 & Running alley-oop\\\bottomrule
+\end{tabular}
+\end{center}
+
+Removing those eight from the shot denominator reduces the neutral quality difference from .143 to .102. Removing all dunks leaves .054. These exploratory exclusions change the shot population. They do not simulate a world without Wembanyama. The largest positive close contribution came from game 0022501230, which included a Fox-assisted running layup. Game 0022500370 contributed in the opposite direction. Leaving out any one game gave dunk differences from 1.81 to 2.22.
+
+Both tighter screens fell to mass 37. Across four named alternatives the largest mass was 18 and no alternative supplied ten games. Retain the BI18 minimum of 200 controls, ten games and eight effective games per arm. The historical metadata intersection yielded 631 optical games in 2016 and 660 in 2026. All relevant permission labels were unverified \cite{inventory}. No tracking data were used. Screen assists, weak-side rotations, help distance, relocation, missed reads and gravity remain unidentified. A later rights-cleared review should blind readers to the result and include failures and off-ball windows without a shot.
+\newpage
+\section*{BI19-A \quad Shooting and decision evidence}
+For attempt $s$ with BI18 neutral probability $p_s$, shooter $i$ and zone $z$, fit
+\[
+\operatorname{logit} \pi_s=\operatorname{logit}p_s+\alpha_i+u_{iz},\qquad
+\alpha_i\sim N(0,.20^2),\quad u_{iz}\sim N(0,.15^2).
+\]
+Minimize binomial negative log likelihood plus the two Gaussian quadratic penalties. Summing the residuals $y_s-\pi_s$ and curvatures $\pi_s(1-\pi_s)$ by shooter and zone yields an eight-parameter Newton system per shooter. Eliminate the seven diagonal zone entries before solving for the shared intercept. Inverse curvature gives conditional Laplace standard errors. Unseen players use zero offsets. Save seven zone counts and breadth across six placed zones at twenty prior attempts. Sparse cells pull toward the shooter and the neutral baseline.
+
+Use the earlier strict regular seasons and their historical out-of-year probabilities, including fixed 2015 priors. No target-season outcomes enter the fit. Calibration bins, seasonal losses and attempt predictions accompany the paper. Revisions and subtype labels remain potential sources of bias. Conditioning on realized shot family makes this a release-time descriptive model.
+
+\begin{center}\includegraphics[width=.95\linewidth]{diagnostic.pdf}\end{center}
+Over 1,775,756 later strict regular attempts, Brier loss fell from .229597 to .229124 (paired game SE of difference .000028), short of the .001 margin. Log loss moved from .64923 to .64824. The global-only fit reached .229157. A spatial-only offset reached .233654. The old personalized estimate scored .231803. Its zone-level update blended unlike shot contexts. The offset retains shot family while estimating deviations. This ablation cannot isolate every reason for the improvement.
+
+Among 387,282 attempts by known shooters with no earlier strict shooting sample for that team, loss fell from .230469 to .230167. That subset measures limited portability. The decision regret $\max_{a\in A} Q(a)-Q(c)$ is missing everywhere because the feasible set $A$ was unobserved. Execution $v_s(y_s-\pi_s)$ has units of points and includes omitted difficulty.
+\newpage
+\section*{BI19-C \quad Directed networks and team value}
+Use the prior season's strict regular controls to fit a local additive ridge model with separate offensive and defensive indicators for each player. For points $Y$ and lineup design $X$, minimize $\|Y-b-X\beta\|^2+2000\|\beta\|^2$. Center the design to leave $b$ unpenalized. New players have zero coefficients. This RAPM-style refit targets a single possession. It differs from acquisition and franchise targets in earlier Databall releases.
+
+Let $d_{ij}$ be the prior team-specific role-matched change in $j$'s scoring per 100 when $i$ plays. Add $\sum_{i\ne j}d_{ij}/400$ for the current five. This averages four possible teammate contributions per recipient, counts unavailable edges as zero and converts to points. It is a diagnostic rule. Reversing all arrows leaves the sum unchanged. Direction matters in recipient analysis, while a permutation of edge weights tests lineup specificity.
+
+\begin{center}\scriptsize
+\begin{tabular}{lrrrrrr}\toprule
+End & Shots & Neutral & Old personal & Hierarchical & RAPM & With pooled edges\\\midrule
+2015 & 157215 & 0.24485 & 0.24485 & 0.24485 & --- & ---\\
+2016 & 165064 & 0.22984 & 0.23276 & 0.23132 & 1.13838 & 1.13846\\
+2017 & 160244 & 0.23041 & 0.23353 & 0.23061 & 1.15445 & 1.15457\\
+2018 & 163603 & 0.23196 & 0.23345 & 0.23136 & 1.16970 & 1.16975\\
+2019 & 171122 & 0.22902 & 0.23185 & 0.22862 & 1.17646 & 1.17669\\
+2020 & 144901 & 0.22786 & 0.23079 & 0.22732 & 1.18567 & 1.18569\\
+2021 & 144627 & 0.23122 & 0.23320 & 0.23053 & 1.19266 & 1.19277\\
+2022 & 161459 & 0.22883 & 0.23052 & 0.22809 & 1.19226 & 1.19230\\
+2023 & 167932 & 0.22890 & 0.23073 & 0.22787 & 1.18906 & 1.18933\\
+2024 & 168197 & 0.22958 & 0.23158 & 0.22855 & 1.19464 & 1.19466\\
+2025 & 169824 & 0.22925 & 0.23103 & 0.22830 & 1.20273 & 1.20281\\
+2026 & 158783 & 0.22872 & 0.23047 & 0.22781 & 1.19897 & 1.19904\\
+\bottomrule\end{tabular}
+\end{center}
+Strict regular Brier scores and team RMSE. The first year is cold. Across 1,937,777 later controls RMSE was 1.18132 for additive, 1.18208 with raw edges, 1.18142 with pooled edges and 1.18177 after shuffling. Restricting to 1,475,552 controls with a prior edge left pooled RMSE higher, 1.18249 versus 1.18236. Retain additive. The target gain was .005.
+
+Among 4,992 repeat directed team pairs the cross-year correlation was .165. Predicting the next contrast with the raw prior gave RMSE 7.77, versus 5.94 with BI18 pooling and 5.97 for zero. Repeat eligibility selects stable roles. These comparisons offer little support for interpreting raw associations as enduring chemistry.
+\newpage
+\section*{BI19-C \quad Advantage propagation}
+Represent each control by ordered shot nodes carrying player, action, period and clock. Connect observed consecutive attempts once. No inferred pass links enter the chain. For 2,656,895 retained controls and 2,434,129 attempts, verify
+\[
+Y=Q_{\rm first}+Q_{\rm later}+\sum_s v_s(y_s-\pi_s)+F,
+\]
+where $Q$ sums $v_s\pi_s$ and $F$ is made free throws. All 2,875,982 points reconcile, including 282,475 free throws. Some 230,980 controls had multiple attempts. Turnovers and prior offensive rebounds remain flags and counts with no extra point credit.
+
+As a secondary analysis, estimate expected total return $V_t$ at shot number $t$ (third and later pooled) by value, zone and family. Shrink the earlier strict mean toward the earlier league control mean $V_0$ with 100 pseudo-controls. With $V_0=1.1$, 50 prior cases totaling 70 points give $V_t=1.2$. The update is .1. Save $V_t-V_{t-1}$ and the terminal residual $Y-V_T$. They telescope to $Y-V_0$. Controls without shots keep the entire error. First-shot RMSE was 1.188 versus 1.220 for $V_0$ on 1,585,032 later strict regular shot controls. This conditions on reaching a shot and uses additional information. It does not isolate action effects.
+
+\section*{Technical appendix \quad Inference and reuse}
+Draw 2,000 paired game bootstrap samples and 9,999 game sign flips, seed 1901. Intervals are nominal and condition on fitted probabilities. Holm adjustment covers the four rate diagnostics. Assignment was observational and matched exposure does not guarantee exchangeability. The selected benchmark, duration proxy, fixed lineup support and post hoc exclusions limit generalization. Retain adverse results. Earlier shot tables required separate clock and assist joins. Corrected joins were checked for unique actions. Verify the private ledger before any reuse. No deployment or G disposition follows.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{volume} Databall. Study 061. Who takes the shots when a teammate plays?
+\bibitem{mix} Databall. Study 063. Fewer attempts, different shots?
+\bibitem{inventory} Databall. WM00-A inventory and BI08-R historical coverage, section 09.
+\end{thebibliography}
+\end{document}

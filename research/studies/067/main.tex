@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{67}{Camera recovery on U}{Databall Research Foundations XXXIV --- Geometric Camera Intelligence, Visual Recovery and Real-World Validation Clearance}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+How much does better camera calibration help when a teammate disappears? On 1,200 frozen synthetic possessions, a combined visual and trajectory system recovered 937 complete pairs of named paths, compared with 844 for the previous system. The paired improvement was 7.75 percentage points with a six-endpoint adjusted interval of 5.42 to 10.08. The most consequential removal was the learned crop reader. Camera initialization and reacquisition reduced severe drift to 0.75\%. Only 180 of 310 long-gap possessions passed. Gap-specific disks were narrower and scored better but covered 87.15\% against a 90\% objective. These findings concern a synthetic renderer. We reconciled a separate historical index and have no authorized new NBA measurements.
+\end{abstract}
+\section{Decision}
+Retain both the integrated model and its simpler camera-plus-reader variant for the next experiment. The integrated model passed two of six point targets. It reduced radial error by 18.19\% relative to the matched incumbent, yet a 1.21-foot average scale still coexisted with 263 incomplete possessions. The strongest reason to keep working on missing observations is that the inherited decoder recovered 96.17\% with privileged visible footpoints and names. That reference changes the information supplied to the tracker.
+
+\exhibit{Paired U estimates. Rates in percent, distances in feet.}{{\footnotesize\begin{tabular}{lrrrr}\toprule Outcome & Estimate & Marginal & Adjusted & Adjusted change\\\midrule
+whole & 78.08 & 75.75 to 80.33 & 74.92 to 81.00 & 5.42 to 10.08\\
+drift & 0.75 & 0.62 to 0.88 & 0.57 to 0.93 & -2.16 to -1.63\\
+tail & 10.70 & 9.94 to 11.44 & 9.68 to 11.73 & -1.70 to -0.28\\
+named & 98.76 & 98.57 to 98.93 & 98.52 to 98.99 & 0.37 to 0.67\\
+rmse & 1.21 & 1.13 to 1.30 & 1.11 to 1.33 & -0.34 to -0.21\\
+long & 58.06 & 52.53 to 63.42 & 50.92 to 65.01 & 2.88 to 12.70\\
+\bottomrule\end{tabular}}}\par\medskip
+Changes subtract the frozen Sprint 33 result on the same U possessions. The adjusted interval for absolute RMSE extends beyond the target of 1.25 feet. All six adjusted changes favor the candidate, but joint target attainment would also require whole success above 80\%, named above 99\%, long above 75\%, severe drift below 1\% and tail below ten feet.
+\clearpage
+\section{What the benchmark identifies}
+A dropped corner cutter can return to the correct location while the reconstruction still attributes three seconds of motion to a teammate. The estimand here is the chance that two preselected names survive an eight-second replay without either leaving its five-foot disk at a scored tick. It says nothing about unscored instants. It also cannot establish success for a ten-player lineup. The procedure reconstructs all ten offline, withholds both scored names from the selection logic and checks original identities without an outcome-dependent exchange.
+
+Study 062 introduced the visual controls used in this series \cite{s}. Study 066 tested path selection on Simulator T \cite{t}. Recomputing the frozen T panel gave 77.33\% whole, 98.67\% named, 1.40 ft radial RMSE, 65.17\% long-gap success, 2.08\% severe drift and 11.28 ft tail error. These are checks of saved forecasts. T had 1,192 opening drift failures in the prior diagnostic. We use T for development only. The matched comparison reruns its incumbent on U.
+
+\subsection{Sampling and timing}
+Each of 1,200 seeds from 1470000 through 1471199 drives one coordinated offense, defensive response and ball path. The generator integrates an initial second before the measured interval. Capped pursuit, staggered reversals, late flares and changing matchups induce crossings. Separate visual streams vary camera acceleration, tilt, radial distortion, player scale, obstruction, opening wipes and JPEG quality. Shared graphics and court assumptions limit external validity. We checked exact trajectory disjointness against T and reproducibility of the arrays. Distinct seeds do not prove that tactical mechanisms are independent.
+
+On a 50 Hz clock, acquired frames occur at $2k$ for $0\le k\le200$. Scores use $3+10j$ for $0\le j<40$. Parity rules out a coincident frame. Thus 241,200 acquired images support 96,000 named targets with no supplied starting positions. No case may be dropped for poor detection. The time parameter of the renderer runs at twice physical time, including its programmed change of view. Computational replay on private synthetic artifacts is the only empirical population. No NBA seasons, roster transactions or game outcomes enter these estimates.
+
+\clearpage
+\section{Recovering the court}
+The normalized pixel is $u=((x-240)/240,(y-144)/240)$. The forward lens model perturbs a centered ideal point by $u'=u(1+k\|u\|^2)$. After radial correction, a planar homography maps the homogeneous point to normalized court coordinates. Divide by its last component, multiply by $(23.5,25)$ and add $(70.5,25)$ feet. Fixing the bottom-right coefficient to one removes a projective scale ambiguity. A single planar view leaves focal length and depth confounded. We estimate effective scale as part of eight projective coefficients plus distortion.
+
+The incumbent combines borders and internal marks. A second estimate uses both fitted maps, support fractions, median edge positions and key features. Both networks in this study use separate standardized inputs clipped to five standard deviations, hidden ReLU widths 96 and 64, and AdamW with seed 347, batches up to 2,048 and learning rate 0.003 reduced to 0.0007 for the last four epochs. The camera fit uses 180,900 frames over 27 epochs on T. Standardized smooth absolute loss limits leverage from atypical target parameters.
+
+For each hypothesis, project stripe samples onto the floor and average truncated deviations from $x=75$ over the lane. Blend the learned estimate with weight
+\[
+ w=\operatorname{clip}_{[.20,.97]}(.78+.4(r_{old}-r_{new})).
+\]
+The stripe shares features with the fit. Empty support contributes zero residual, a weakness under occlusion. An independent diagnostic projects twelve known locations on the six-foot free throw circle through the simulator camera and back through each estimate. Only scoring sees those projections.
+
+Frames with at most fifteen usable border observations borrow nearby fitted parameters. Changes in two coefficients across four frames trigger competing shot segments with nine-frame suppression. Within a segment we average supported neighbors at lag $j$ with weights proportional to $(5-|j|)/(1+(d_j/.095)^2)$ for $|j|\le4$, where $d_j$ is scaled parameter distance. This bounds the influence of abrupt jumps. B applies the result through the first 13 frames or six frames from initial support, whichever ends later. Opening velocity uses median differences and at most three steps of extrapolation. C acts on the remaining frames. Offline recovery can use later evidence.
+
+\clearpage
+\section{Reading names and bridging gaps}
+On T the reader uses 150,474 grayscale patches from every ninth frame of the first 900 possessions. A one-to-one proximity match within team supplies a digit or rejection and, for matched crops, a pixel correction. Thirteen epochs minimize cross entropy plus 0.4 times smooth absolute offset loss. At inference we combine 76\% new probability at temperature 1.10 with 24\% incumbent probability. Apply 85\% of each correction clipped to two pixels per axis. D refines existing proposals. A completely merged instance needs independent evidence in other frames. Temporal pooling, name competition and anchor linking recover some overlapping paths without generating new boxes.
+
+The path library contains a local estimate, curved and straight bridges, a relational bridge using nearby opponents, a fast track and a prior. For each player and tick, costs combine truncated second differences and disagreement with interpolation, a penalty for a teammate within one foot and distance to the nearest opposing estimate capped at ten feet. Let $c_{bt}$ denote this cost for branch $b$. With prior masses $(.40,.18,.10,.08,.11,.13)$ in the implementation order,
+\[
+ q_{bt}\propto \pi_b\exp\left[-c_{bt}-.33\sum_{j=1}^3(c_{b,t-j}+c_{b,t+j})\right].
+\]
+Normalizing yields the minimizer of expected accumulated cost plus relative entropy to the prior. It represents a heuristic distribution over paths. Other players enter via a shared reference configuration, so this approximation cannot enforce all constraints jointly. Work scales as $O(BTP^2)$ for $B$ hypotheses, $T$ ticks and $P$ players.
+
+The early revision lost single-name continuity on the final 150 development possessions (89.73\% versus 90.27\% local). We reduced influence to .16 for disagreement above four feet and used .52 otherwise. Revised continuity was 90.13\%. E also considers reciprocal same-team swaps spanning one to four ticks, requiring anchors on both sides and a reduction in boundary jumps. An injected swap was repaired, while clean and unsupported controls remained unchanged. These controls cannot establish robustness to visually identical teammates.
+
+\clearpage
+\section{Estimands and decision rule}
+Write $e_{iat}=\|\hat x_{iat}-x_{iat}\|_2$ in feet, $M_i=\max_{a,t}e_{iat}$ and $W_i=\mathbf1[M_i\le5]$. Whole success averages $W_i$. Named accuracy averages $\mathbf1[e_{iat}\le5]$. One six-foot miss among 80 otherwise perfect targets yields 98.75\% named, zero whole and $6/\sqrt{80}$ ft RMSE. The tail averages the largest 120 maxima. Long success conditions on at least 25 consecutive acquired frames of invisibility for either name, using in-image location and at least 60 retained mask pixels for visibility. Severe drift counts acquired frames where the worst of ten mapped true footpoints exceeds three feet. Lower drift, RMSE and tail are favorable.
+
+The primary comparison resamples 1,200 possessions jointly 5,000 times with seed 41. Recompute pooled RMSE from mean squared distances, tail ranks and long denominators on every draw. The six endpoints use percentile limits at $2.5/6$ and $100-2.5/6$ percent within each family. Only about 21 draws determine each adjusted extreme. At 80\% success the independent binomial approximation gives 1.15 percentage points of standard error. Paired changes depend on discordant counts. All other contrasts are descriptive.
+
+\subsection{Predictive disks}
+Use bins of at most six, seven through 24 and longer anchor gaps, with precedence for one-sided or unsupported boundaries. Calibration uses T cases 900--1049. With positive scale $s$ and group $g$, use the higher empirical 90th percentile of $e/s$ in $g$ times $s$. For $u=e-r$ the score $\max(.9u,-.1u)$ has expected derivative in $r$ equal to $F_e(r)-.9$ at continuity points. A lower score rewards tight, correctly placed radial quantiles. This is a marginal predictive disk, with no simultaneous coverage guarantee. Cases 1050--1199 on T informed design changes. The final T diagnostic covered 89.65\% at mean diameter 1.86 feet. Calibration F changes only uncertainty.
+\clearpage
+\section{Separating improvements}
+\exhibit{Matched comparisons. Switch counts are proximity proxies.}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Whole & Named & RMSE & Long & Drift & Tail & Switch\\\midrule
+Sprint33 & 70.33 & 98.24 & 1.48 & 50.32 & 2.64 & 11.71 & 2537\\
+Local & 69.50 & 98.20 & 1.49 & 49.68 & 2.64 & 11.82 & 2532\\
+B & 69.67 & 98.21 & 1.49 & 50.00 & 2.14 & 11.82 & 2533\\
+C & 70.25 & 98.25 & 1.40 & 49.68 & 1.24 & 11.76 & 2265\\
+D & 76.17 & 98.72 & 1.30 & 56.13 & 2.64 & 10.66 & 2352\\
+E & 69.08 & 98.08 & 1.53 & 48.39 & 2.64 & 12.10 & 2506\\
+BC & 70.58 & 98.26 & 1.40 & 50.32 & 0.75 & 11.75 & 2265\\
+BD & 76.42 & 98.73 & 1.29 & 56.45 & 2.14 & 10.66 & 2344\\
+CD & 77.25 & 98.80 & 1.20 & 57.42 & 1.24 & 10.52 & 2097\\
+BCD & 77.75 & 98.81 & 1.19 & 58.06 & 0.75 & 10.52 & 2089\\
+BCE & 70.50 & 98.15 & 1.44 & 50.00 & 0.75 & 12.04 & 2208\\
+BDE & 75.92 & 98.67 & 1.31 & 55.48 & 2.14 & 10.82 & 2321\\
+CDE & 77.67 & 98.75 & 1.22 & 57.74 & 1.24 & 10.70 & 2052\\
+Full & 78.08 & 98.76 & 1.21 & 58.06 & 0.75 & 10.70 & 2045\\
+\bottomrule\end{tabular}}}\par\medskip
+Local uses the existing path mixture. B changes opening geometry, C changes later geometry, D changes crop evidence and E revises joint paths. Strings denote cumulative additions or removals. Full joins BCDE with F uncertainty. The Sprint33 row retains its learned path selection. Each new visual arm uses the shared local decoder, so subtraction from Local estimates a different contrast from subtraction from Sprint33.
+
+\exhibit{Whole recovery. Diameter in feet. Subsets overlap.}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Subset & N & Sprint33 & Local & BCD & Full & Diameter\\\midrule
+initial & 253 & 69.57 & 68.38 & 75.10 & 74.70 & 2.03\\
+crossing & 732 & 67.76 & 67.35 & 75.14 & 75.41 & 2.04\\
+rotation & 243 & 71.60 & 71.60 & 77.37 & 77.78 & 1.87\\
+short & 769 & 78.15 & 77.11 & 84.92 & 85.70 & 1.72\\
+medium & 121 & 71.90 & 71.90 & 82.64 & 80.99 & 1.98\\
+long & 310 & 50.32 & 49.68 & 58.06 & 58.06 & 2.49\\
+double & 445 & 60.90 & 59.78 & 69.21 & 68.99 & 2.25\\
+bothlong & 86 & 36.05 & 36.05 & 48.84 & 48.84 & 2.94\\
+\bottomrule\end{tabular}}}\par\medskip
+Initial means either scored player starts invisible. Crossing means the two names come within four feet at a target tick. Rotation uses the simulator call. Short and medium cover maximum missing runs below 12 and 12--24 frames. Double requires concurrent invisibility, bothlong requires 25 consecutive frames together. Only 42 of 86 bothlong cases succeeded. Even among short gaps 14.30\% failed. The proximity proxy counts changes of nearest same-team name across consecutive ticks within five feet. A teammate passing closer can produce a spurious change.
+\clearpage
+\section{Why the camera and reader differ}
+\exhibit{Independent court check and time to reacquire.}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Lens & Opening & Any & Arc P95 & Delay P95 & Censored\\\midrule
+F & 1234 & 535 & 1.43 & 27.00 & 0\\
+B & 41 & 382 & 1.35 & 27.00 & 0\\
+C & 1234 & 374 & 0.89 & 12.00 & 0\\
+BC & 41 & 180 & 0.79 & 12.00 & 0\\
+Causal & 5599 & 1191 & 4.35 & 44.00 & 1\\
+\bottomrule\end{tabular}}}\par\medskip
+Opening counts severe frames within the first thirteen. Any counts possessions with at least one severe frame. Arc P95 is a distance in feet over twelve projected landmarks per frame. Delay is acquired frames from the programmed cut until all ten projected feet are within one foot, excluding censored events. BC reduced P95 delay from 1.08 to 0.48 seconds. Of 1,200 programmed cuts, 1,170 had a reset within four frames. Crediting once per cut left 1,041 unmatched resets. Frequent internal resets limit this detector's value as a broadcast edit classifier.
+
+\exhibit{Matched foot error and two-pixel recall in the visual audit.}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Support & Matched & Pixels & Recall & Digit & Joint\\\midrule
+Visible old & 1714492 & 0.93 & 70.16 & 93.26 & 67.42\\
+Visible new & 1714492 & 0.67 & 74.32 & 97.07 & 72.73\\
+Crowded old & 648850 & 1.11 & 53.24 & 83.62 & 48.10\\
+Crowded new & 648850 & 0.77 & 58.50 & 92.48 & 55.22\\
+\bottomrule\end{tabular}}}\par\medskip
+We associate each raw proposal once to a same-team foot within six pixels, closest first. Hold matches fixed for the correction. Pixels is mean matched radial distance. Recall divides two-pixel hits by all visible instances. Digit scores correct names on matched instances, counting rejection as a miss. Joint requires both conditions over all visible instances. Crowded requires another projected center within 18 pixels. These conditional associations favor already localized proposals. Neither reader can recover every absent box.
+
+Across 2,274,987 visible instances, mean matched error fell by roughly a quarter pixel. In crowds the correct-digit fraction rose by 8.86 points. Removing D cost 91 net complete paths, compared with 26 for removing C and five for removing B. The preliminary scoring script mapped the Full label to the old F camera. We corrected that lookup to BC, verified the mapping and recomputed the report from identical sealed forecasts. The preliminary report is preserved separately and excluded from inference.
+\clearpage
+\section{What the joint update lost}
+\exhibit{Full against each comparator. Extreme counts maxima above 20 ft.}{{\footnotesize\begin{tabular}{lrrrr}\toprule Comparator & Fix & Loss & Paired change interval & Extreme\\\midrule
+Sprint33 & 106 & 13 & 6.00 to 9.50 & 2\\
+Local & 114 & 11 & 6.83 to 10.33 & 2\\
+B & 112 & 11 & 6.67 to 10.17 & 2\\
+C & 101 & 7 & 6.17 to 9.42 & 2\\
+D & 33 & 10 & 0.83 to 3.00 & 2\\
+E & 115 & 7 & 7.33 to 10.67 & 2\\
+BC & 97 & 7 & 5.92 to 9.08 & 2\\
+BCD & 9 & 5 & -0.25 to 0.92 & 2\\
+BCE & 94 & 3 & 6.08 to 9.08 & 2\\
+BDE & 29 & 3 & 1.25 to 3.08 & 2\\
+CDE & 5 & 0 & 0.08 to 0.83 & 2\\
+Full & 0 & 0 & 0.00 to 0.00 & 2\\
+\bottomrule\end{tabular}}}\par\medskip
+Fixes and losses refer to whole possessions. Intervals here are marginal paired bootstrap intervals in percentage points. The revision corrected nine BCD failures and damaged five successes. Its interval includes zero. It also worsened named accuracy, RMSE and the tail relative to BCD. The reciprocal exchange rule never fired on U despite passing the injected test. Apparent benefits therefore cannot be credited to that rule.
+
+\exhibit{Privileged diagnostic references with the inherited decoder.}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Whole & Named & RMSE & Long & Drift & Tail & Switch\\\midrule
+Center & 0.00 & 7.19 & 14.30 & 0.00 & -- & 28.22 & 3034\\
+Causal & 1.25 & 84.35 & 5.16 & 0.00 & 22.67 & 34.24 & 7217\\
+Sprint33 & 70.33 & 98.24 & 1.48 & 50.32 & 2.64 & 11.71 & 2537\\
+Full & 78.08 & 98.76 & 1.21 & 58.06 & 0.75 & 10.70 & 2045\\
+OracleID & 76.33 & 98.86 & 1.30 & 50.97 & 2.64 & 9.70 & 3239\\
+OracleBoth & 79.75 & 99.01 & 1.12 & 57.74 & -- & 9.49 & 2858\\
+OracleAll & 96.17 & 99.88 & 0.53 & 85.16 & -- & 5.03 & 786\\
+\bottomrule\end{tabular}}}\par\medskip
+Center reports a static location. Causal uses a forward-only control with less information. OracleID supplies matched names. OracleBoth adds the underlying camera. OracleAll also supplies visible projected feet. The ball estimate still comes from visual detections. These are separate reference pipelines, without a guarantee of monotonic improvement over a stronger decoder.
+
+A retrospective choice of one common branch for both names could solve 1,034 possessions. Full missed 97 of those and solved none outside them. Mean excess peak error relative to that choice was 0.89 ft. This oracle uses future answers. It motivates training a selector on exposed data, with a frozen test on new possessions.
+\clearpage
+\section{Uncertainty and failure concentration}
+\exhibit{Radial coverage in percent. Diameter and quantile loss in feet.}{{\footnotesize\begin{tabular}{lrrrr}\toprule Model or bin & Points & Coverage & Diameter & Loss\\\midrule
+Sprint33 & 96000 & 80.47 & 2.40 & 0.161\\
+Raw & 96000 & 93.12 & 2.24 & 0.099\\
+Full & 96000 & 87.15 & 1.94 & 0.092\\
+Near & 71238 & 87.09 & 1.14 & 0.059\\
+Medium & 13395 & 88.00 & 2.09 & 0.084\\
+Far & 8220 & 86.06 & 6.03 & 0.289\\
+Boundary & 3147 & 87.89 & 8.70 & 0.355\\
+Long cases & 24800 & 84.67 & 2.49 & 0.130\\
+Crossings & 58560 & 87.11 & 2.04 & 0.099\\
+\bottomrule\end{tabular}}}\par\medskip
+Raw uses the single inherited multiplier on the revised scale. Sprint33 uses its own center and radius. The T reference coverage was 82.45\%. On U the incumbent reached 80.47\%. Full improved on that result with smaller disks but fell 2.85 points short of nominal coverage. The raw multiplier overcovered. The largest disks arise when support is missing on one side. The 90\% objective cannot be restored by picking a new multiplier on U and claiming the same test.
+
+\subsection{A falsifiable next experiment}
+Of 263 incomplete possessions, 139 had a miss in the first or last five ticks, down from 206 of 356. In the long group 130 failed. These counts overlap. For the same denominators, clearing 80\% overall requires 24 net repairs and clearing 75\% on long gaps requires 53. Test additional visible proposals during merges, short tracklets linked across re-entry, and a common-path ranker. Retain the current visual module and compare against both Full and BCD. On a new panel preregister at least a 17-point gain on long cases, the original six targets and 88--92\% disk coverage without increasing average diameter above 2.40 feet. Report observed denominators again. These thresholds are proposed goals.
+
+\subsection{Runtime and limits}
+The candidate stage used 32.72 CPU seconds over 1,200 possessions after cached feature extraction and frozen control production. The associated ablation stage used 91.41 seconds. Rendering and preprocessing alone used over 1,300 CPU seconds. These measurements do not imply live throughput. Shared visual conventions, deterministic matching, simplified uniforms and persistent roster identity all favor this synthetic task.
+\clearpage
+\section{Separate historical evaluation}
+The seven-game inventory is a retrospective development panel. We reconciled metadata for all 84 identifiers against the earlier acquisition and split registers. Their acquisition records list unavailable raw inputs and pending rights review. This describes those records only. No provider assets were opened. A local adapter rehearsal passed synthetic records through each provider schema and rejected 756 invalid attempts. Four additional packet mutations were rejected. Tests of request handling cannot establish the accuracy of alignment on real video.
+
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Source & Games & Clips & With windows & Windows & Spans\\\midrule
+Game Pulse & 6 & 72 & 8 & 8 & 47\\
+SportVU & 1 & 12 & 3 & 4 & 33\\\bottomrule
+\end{tabular}
+\end{center}
+The 73 remaining clips retain their place in the inventory. They have no previous strict windows. Prior V17 records cannot substitute for a new paired comparison. One SportVU game cannot support between-game uncertainty. Outcomes for the new models are missing across both providers.
+
+\subsection{Minimum engineering replay}
+Select one single-window clip per provider, minimizing span count then identifier. The two clips cover eleven named spans. This deliberately favors a small systems check and would bias a population estimate. Require written scope for footage and each coordinate source, including exact revisions, authorized access, temporary processing, retention and derivative terms. No grant has been recorded. Separately, an eligible independent reviewer must resolve WM00-G and the owner must approve the exact scope. The packet contains blank forms. It confers no authority.
+
+Before scoring, freeze clock anchors, masks, roster mappings, revisions and comparison outputs. Separate presentation time, provider index, physical time and stopped game clocks. Break spans at cuts and substitutions. Count missing predictions as failures on valid targets. Resolve real player identification independently of the synthetic color and digit vocabulary. Compare V17 on exactly matched support and reserve game-level inference for a broader authorized sample. Training, publication and deployment remain outside scope.
+\clearpage
+\appendix
+\section{Reproduction and examples}
+From a disposable matching checkout run \texttt{bash foundation/sprint34/reproduce.sh}. The private register links hashes, environment, pilot revisions, run times and outcome tables. Preserve the original T controls. Compare deterministic logical outputs separately from timings. The top panel is a withheld illustration from the largest net point gain, selected retrospectively. The heatmap gives first failure counts divided by 1,200 in each one-second bin.
+\begin{center}
+\includegraphics[width=.61\linewidth]{forest.pdf}\\[5pt]
+\includegraphics[width=.74\linewidth]{diagnostic.pdf}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{s} Databall. Study 062. Multi-hypothesis identity on Simulator S. Internal working paper.
+\bibitem{t} Databall. Study 066. Learned trajectory selection on Simulator T. Internal working paper.
+\end{thebibliography}
+\end{document}

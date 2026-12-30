@@ -1,0 +1,267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{06}{Rotation opportunity}{When a feasible rotation worsens incoming-player forecasts}{V8 / 4O}
+\begin{abstract}
+We estimate participation and conditional workload separately for incoming veterans and other roster members. We shrink the specialist estimates toward a shared model and impose a regulation-time team constraint. On 13,247 strict player-package rows, projected RMSE falls from 8.450 to 7.898 minutes. On 1,667 arrival rows it rises from 7.765 to 7.998. The adverse difference is .233 minutes with paired season limits [.123,.326] and a three-test adjusted probability of .046875. We supply an exact five-player decomposition and show why arithmetic feasibility does not establish decision quality.
+\end{abstract}
+\section{What changes after an acquisition?}
+A veteran receiving 28 minutes can displace three teammates by 12, 10 and six minutes. At illustrative values of .12, .10, .08 and .07 points per minute, gross contribution is 3.36 and displaced output is 2.42. The difference is .94 before changes in usage, opponents or combinations. This accounting explains why a roster forecast should be tested both at the team and incoming-player margins. A set representation \cite{sets} can summarize teammates invariantly, while a roster budget additionally couples their outputs.
+\section{Common evaluation protocol}
+\paragraph{Information set.} The parent archive covers seasons ending 2015--2026. Its regular-season possession study includes 14,439 games and 2,864,246 valid possessions. The trusted subset contains 11,900 games and 2,358,126 possessions. The full arm accepts repaired games under the parent rules. Strict history filters the inputs. The strict team subset also filters the games contributing to team outcomes. For player transfers the outcome window remains the same across histories. An eligibility change can change the estimand, so comparisons below are paired within panels.
+
+For a case $i$ let $s_i$ be its season, $c_i$ its prediction cutoff and $b_i$ the first date its complete outcome is available. For evaluation season $s$, define
+\[
+ {\cal T}_s=\{i:s_i<s,\ b_i<\min_{j:s_j=s}c_j\}.
+\]
+Seasons ending 2015--2017 supply development information. Nine chronological test seasons end in 2018--2026. On panels lacking prior labeled corrections the first forecast stays with the reference. Some offseason cutoffs occur near opening night, after contract execution. Those cases test forecast quality with roster information already available. A claim about what could be known on signing day would require an earlier cutoff.
+
+\paragraph{Targets.} Arrival production is points plus rebounds plus assists (PRA) per team game in the first 25-game window. A nonappearance contributes zero. Rotation uses minutes per team game on the projected roster. Peer absence and role expansion measure game PRA among players with recent rotation activity and positive minutes that game. The former conditions on a high-minute peer missing the game. The latter conditions on a realized field-goal attempt share increase of at least five percentage points. Both are diagnostics conditional on a realized event. Matchup losses use observed five-player exposure and points per 100 possessions. The unfamiliar-defense group uses the opponent's lagged opening profile relative to prior opponents. Net rating measures the package outcome. Wins and surplus, when shown, are modeled labels from historical trade accounting.
+
+\paragraph{Incremental information.} Let $f_i^0$ be a frozen control. Within a fold standardize observed feature columns on training cases, clip to four standard deviations and replace missing standardized coordinates with zero. Require at least 30 observed values for a usable feature. With $r_i=y_i-f_i^0$ and training weights normalized to mean one, the residual learner solves
+\begin{equation}
+ \hat b_s=(Z^\top WZ+nI)^{-1}Z^\top Wr,\qquad
+ \hat y_i=f_i^0+z_i^\top\hat b_s .
+\end{equation}
+Here $n$ counts valid training rows. Released, unsupported or cold-start rows retain the control where specified in the archived panel. These rows remain in the denominator. Nonnegative production and minutes predictions are floored at zero. Earlier release labels refer to saved forecasts for existing targets. For first lineups, unfamiliar defenses, peer absence, expansion and rotation, V1--V4 denote feature refits created in V5 because those releases had no published forecasts for these endpoints.
+
+\paragraph{Loss and uncertainty.} Let $L(f)=[\sum_i w_i(y_i-f_i)^2/\sum_i w_i]^{1/2}$. Use exposure weighting for matchup cells and unit weights for the primary player and package comparisons. Define $\Delta=L(f)-L(f^0)$. Negative values favor the candidate. Resample complete evaluation seasons 10,000 times, recomputing each pooled RMSE and its paired difference. The displayed 95\% intervals are percentile intervals conditional on fitted predictions. The forest plots divide both endpoints by the fixed observed control loss for visual comparability.
+
+A second procedure uses the annual differences $d_s$ and enumerates all $2^S$ sign assignments:
+\[
+ p=2^{-S}\sum_{\epsilon\in\{-1,1\}^S}
+ \ind\left\{\left|\sum_s \epsilon_s d_s\right|\ge\left|\sum_s d_s\right|\right\}.
+\]
+This statistic gives equal weight to seasons. It requires sign symmetry under the null, an assumption that shared players and overlapping training windows can weaken. It need not agree with the pooled bootstrap. For sorted probabilities apply the monotone Holm rule $p^*_{(j)}=\min(1,\max_{k\le j}(m-k+1)p_{(k)})$. With nine seasons, the minimum possible two-sided probability is $2/512$. Any family of 13 or more hypotheses therefore cannot reject its first null at 5\% under this procedure. An exact zero season further coarsens the distribution. This reflects limited temporal resolution. It cannot establish equivalence. We retain the historical adjustment for comparability and report effect sizes against a 0.5\% relative improvement screen.
+\section{Participation and workload}
+For scheduled-window average minutes $Y$, define $D=\ind[Y>0]$. Set $p=P(D=1\mid X)$ and let $\mu,\sigma^2$ denote the conditional mean and variance among players with positive minutes. From the two moments $\E Y=p\mu$ and $\E Y^2=p(\mu^2+\sigma^2)$ we obtain
+\[
+ \Var(Y\mid X)=p\sigma^2+p(1-p)\mu^2.
+\]
+A player with .8 probability of any appearance and conditional window mean 20 has expected minutes 16. This is not the probability of appearing in a particular game. The historical record does not reliably separate medical absence, rest and coaching discretion.
+
+Train one shared model and two specialists split by identified incoming status. Features include pre- and post-move projections, change, exit status, the number of projected roles above 20 minutes, historical load, appearance, trend, injury indicators, shot volume and the eleven V8 features. Fill missing values with zero before training-only standardization. Clip standardized values to four units. Use logistic regression at $C=.2$ and ridge regression with penalty $.1n$ for positive cases, where $n$ is the size of the training group. Clip conditional minutes to $[0,48]$.
+
+For group size $n_g$, the raw projected mean is
+\[
+ r_i=\omega_g \hat p_{ig}\hat\mu_{ig}+(1-\omega_g)\hat p_i\hat\mu_i,
+ \qquad \omega_g=n_g/(n_g+500).
+\]
+This interpolates predicted means. A hierarchical posterior would also estimate the uncertainty in pooling. The return specialist includes projected departures. In evaluation, returning rows require positive slots before and after and exclude arrivals.
+
+\section{Projection and decomposition}
+For supported post-move slots minimize $\sum_i b_i(m_i-r_i)^2/2$ subject to $\sum_i m_i=240$ and $0\leq m_i\leq48$. Unsupported slots receive zero. Lagrange stationarity on the free set gives $b_i(m_i-r_i)+\eta=0$. Complementarity yields
+\[
+ m_i=[r_i-\eta/b_i]_0^{48}.
+\]
+Bisection is valid because the sum is continuous and nonincreasing. The primary projection uses $b_i=1$. A sensitivity projection shifts the target by .3 times point quality and weights it by one plus the historical injury fraction. These are heuristic choices. The relative-entropy alternative has $m_i=\min(48,\lambda r_i)$ after flooring positive-support weights. Neither projection recovers coach preferences.
+
+To construct five-player groups, place successive lengths $m_i$ on a 240-minute line. For a common $u$ in $[0,48)$ choose intervals containing $u+48j$ for $j=0,\ldots,4$. Each interval has length at most 48 so its player appears at most once. Breakpoints occur at cumulative lengths modulo 48. Integrating over the resulting cells gives precisely the original player exposures. The algorithm costs $O(n\log n)$ after projection. Ordering affects joint membership. The construction supplies a feasibility witness, with no position, fatigue or tactical restrictions.
+
+\exhibit{Table 1. Strict RMSE by allocation method}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+Model & Overall & Returning & Incoming\\ \midrule
+base only & 7.92077 & 8.44840 & 7.99575\\
+budget & 7.89797 & 8.42014 & 7.99777\\
+euclidean & 7.93178 & 8.44780 & 8.08579\\
+hurdle & 7.77437 & 8.28550 & 7.88966\\
+kl & 7.97154 & 8.51621 & 7.95907\\
+partial & 7.74579 & 8.25969 & 7.82807\\
+projected & 8.00601 & 8.55902 & 7.95465\\
+quadratic & 7.91741 & 8.44182 & 8.01148\\
+role only & 7.76907 & 8.28500 & 7.85124\\
+shared & 7.78147 & 8.28660 & 7.93748\\
+specialist & 7.74634 & 8.25518 & 7.86091\\
+v7 joint & 8.42325 & 9.09588 & 7.74337\\
+v8 joint & 8.43784 & 9.10439 & 7.81491\\
+\bottomrule\end{tabular}\end{center}}
+Hurdle and projected denote the V7 specialist-free estimator and its proportional budget. Base only and role only are V7 ablations. Euclidean projects the shared V8 model, budget projects the partially pooled model and KL rescales that same mixture proportionally. V7 and V8 joint rows are generic residual corrections.
+\plot{diagnostic}{Incoming errors for the challengers. Negative bars improve on the original projection.}
+\exhibit{Table 2. Paired change limits for the budgeted specialist}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+Group & Rows & Anchor & Budget & Lower & Upper\\ \midrule
+all & 13247 & 8.44994 & 7.89797 & -0.70185 & -0.38711\\
+arrivals & 1667 & 7.76458 & 7.99777 & 0.12270 & 0.32607\\
+returning & 10139 & 9.12649 & 8.42014 & -0.89315 & -0.50197\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Table 3. Annual signed changes in RMSE}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+End & Overall & Returning & Incoming\\ \midrule
+2018 & 0.00000 & 0.00000 & 0.00000\\
+2019 & -0.58466 & -0.74017 & 0.19792\\
+2020 & -0.57203 & -0.76792 & -0.06528\\
+2021 & -0.71398 & -0.86836 & 0.08167\\
+2022 & -0.34528 & -0.44945 & 0.38157\\
+2023 & -0.70740 & -0.94841 & 0.35108\\
+2024 & -0.44056 & -0.59869 & 0.36514\\
+2025 & -0.81796 & -1.00290 & 0.30457\\
+2026 & -0.78917 & -1.00787 & 0.36655\\
+\bottomrule\end{tabular}\end{center}}
+\plot{forest}{Returning players improve in all eight trainable years. Incoming veterans improve in one.}
+
+\section{Failure analysis}
+Pooling reduces incoming error relative to the shared hurdle, from 7.937 to 7.828. Imposing the budget raises it to 7.998. Returning players account for 10,139 rows. Another 1,441 rows are classified as departures. The full window can include injury, overtime, new roster additions and other moves. A budget defined at the forecast date and a realized multi-game roster need not have the same support.
+
+The cold-start year is scored at the exact control. In an earlier audit, correcting sub-millionth slot rounding produced a spurious five-billionth minute improvement in incoming RMSE. The final forecast preserves the tied fold. The unit decomposition is verified within numerical tolerance.
+
+The evidence favors testing a returning-only policy prospectively with a separate incoming safeguard. The existing incoming forecast should be retained. A prospective trial must specify an incoming noninferiority margin before observing results and monitor later entrants. Additional evidence is needed for a coach-specific optimization problem or a claim about the best closing lineup.
+\clearpage\appendix
+\section{Companion experiments and statistical resolution}
+All five V8 studies reuse the same frozen history. Tables below distinguish the common point correction from the specialized opportunity and distributional estimators. A control combines the archived named forecast and earlier comparison process. Repeating these results across papers allows independent reading. It does not supply additional evidence.
+
+\exhibit{Focused historical comparisons with familywise adjustment}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+Test & Cases & Control & Test-loss & Lower & Upper & Holm\\ \midrule
+relocation & 1675 & 5.72563 & 5.74547 & 0.00124 & 0.03905 & 0.28125\\
+arrivals & 1667 & 7.76458 & 7.99777 & 0.12270 & 0.32607 & 0.04688\\
+surplus m & 938 & 2.95014 & 2.94722 & -0.11231 & 0.11584 & 0.99219\\
+\bottomrule\end{tabular}\end{center}}
+The first row scores team-game PRA for new veterans. The second scores incoming rotation minutes under the partially pooled, budgeted specialist. The last scores a Gaussian surplus distribution against the local residual forecast. Negative changes are favorable. Limits refer to paired changes. The three endpoints were recorded before challenger scoring. The budget allocation details were not fully fixed by the plan. Treat these as focused historical tests. All three fail the joint improvement, interval and adjusted significance rule. The only adjusted rejection is in the adverse direction.
+
+\exhibit{Approximate annual sensitivity in the units of each endpoint}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Endpoint & Years & SD & MDE & Resolution\\ \midrule
+relocation & 9 & 0.03034 & 0.03272 & 0.00781\\
+arrivals & 9 & 0.17406 & 0.18773 & 0.00781\\
+surplus m & 8 & 0.18777 & 0.21480 & 0.00781\\
+\bottomrule\end{tabular}\end{center}}
+Using annual change standard deviation $s_d$ and $S$ folds, the planning approximation is
+\[
+ \mathrm{MDE}_{.8}\simeq (z_{1-.05/6}+z_{.8})s_d/\sqrt S .
+\]
+This normal approximation uses estimated retrospective variability. It does not give exact power for a discrete test. Resolution counts distinct nonzero sign contributions. Development anchors generate an exact tie in the first point fold. The distribution test starts one year later. The 72 historical contrasts below have insufficient resolution to reject under the same two-sided Holm design.
+
+\exhibit{Annual incoming production forecasts, shared V8 correction}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+End & Cases & Control & V8 & Change\\ \midrule
+2018 & 176 & 5.71423 & 5.71423 & 0.00000\\
+2019 & 193 & 6.00198 & 6.07344 & 0.07145\\
+2020 & 155 & 6.36853 & 6.41123 & 0.04270\\
+2021 & 163 & 5.27152 & 5.26236 & -0.00916\\
+2022 & 257 & 5.30085 & 5.35058 & 0.04973\\
+2023 & 161 & 6.10767 & 6.13273 & 0.02506\\
+2024 & 196 & 5.32934 & 5.32859 & -0.00074\\
+2025 & 171 & 5.42502 & 5.41737 & -0.00766\\
+2026 & 203 & 6.10619 & 6.09648 & -0.00970\\
+\bottomrule\end{tabular}\end{center}}
+\clearpage
+\section{Paired point forecasts and ablations}
+\exhibit{Strict losses and paired limits for candidate minus control}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+Outcome & Cases & Control & V8 & Lower & Upper & Raw-p\\ \midrule
+Role expansion & 18960 & 14.03722 & 14.02673 & -0.01806 & -0.00353 & 0.02344\\
+Net rating & 743 & 4.91294 & 4.93715 & -0.00873 & 0.05956 & 0.25000\\
+New defense & 1493 & 11.07581 & 11.09048 & -0.06400 & 0.09172 & 0.99219\\
+Arrival PRA & 1675 & 5.72563 & 5.74547 & 0.00124 & 0.03905 & 0.14062\\
+Peer absence & 15542 & 9.95251 & 9.95052 & -0.00699 & 0.00209 & 0.57031\\
+Rotation & 13247 & 8.44994 & 8.43784 & -0.03116 & 0.00492 & 0.21094\\
+Surplus & 1028 & 6.22545 & 6.24471 & -0.02815 & 0.07340 & 0.54688\\
+First lineup & 109517 & 51.02456 & 51.02700 & -0.00224 & 0.01089 & 0.91406\\
+Wins proxy & 1271 & 1.07706 & 1.08427 & 0.00035 & 0.01553 & 0.17969\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Earlier forecasts or matched refits on identical rows}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+Outcome & V1 & V2 & V3 & V4 & V5 & V6 & V7\\ \midrule
+Role expansion & 13.99767 & 13.93474 & 14.02783 & 14.02376 & 14.04091 & 14.02814 & 13.98637\\
+Net rating & 4.93197 & 4.93534 & 4.92159 & 4.91332 & 4.91030 & 4.94749 & 4.95166\\
+New defense & 11.06723 & 11.09256 & 11.07010 & 11.06003 & 11.08059 & 11.12925 & 11.06491\\
+Arrival PRA & 5.72964 & 5.73555 & 5.73476 & 5.72943 & 5.72616 & 5.75733 & 5.72427\\
+Peer absence & 9.92539 & 9.90845 & 9.95209 & 9.94492 & 9.94831 & 9.95202 & 9.90916\\
+Rotation & 8.44582 & 8.44457 & 8.44977 & 8.44015 & 8.44275 & 8.45638 & 8.42325\\
+Surplus & 6.23208 & 6.23991 & 6.25928 & 6.23862 & 6.23000 & 6.28462 & 6.27318\\
+First lineup & 51.01687 & 51.01971 & 51.01889 & 51.00867 & 51.00863 & 51.02605 & 51.01649\\
+Wins proxy & 1.07559 & 1.07830 & 1.08088 & 1.07607 & 1.07706 & 1.08631 & 1.08257\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Incoming PRA ablations against the incumbent}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+Block & Control & RMSE & Lower & Upper\\ \midrule
+ability & 5.72563 & 5.73905 & 0.00076 & 0.02876\\
+environment & 5.72563 & 5.73133 & -0.00591 & 0.01867\\
+joint & 5.72563 & 5.74547 & 0.00124 & 0.03905\\
+shuffle & 5.72563 & 5.74638 & -0.00807 & 0.05459\\
+fixed & 5.72563 & 5.73659 & -0.00068 & 0.02482\\
+without distance & 5.72563 & 5.74488 & 0.00128 & 0.03765\\
+without fit & 5.72563 & 5.74231 & -0.00065 & 0.03395\\
+\bottomrule\end{tabular}\end{center}}
+The ability correction uses scoring, rim and three volume, security, assisted events, point scale and logistic three propensity. Environment adds a regularized distance, a rate interaction, inverse dispersion and a role proxy. The fixed block uses six preceding-generation inputs. Both composition and transitions differ. A shuffled training block is a diagnostic for accidental fit. None of these comparisons identifies the effect of assigning a player to an unobserved team.
+
+\clearpage
+\section{Acquisition subgroups}
+\exhibit{Strict player production panel with paired change limits}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+Group & Rows & Control & V8 & Lower & Upper\\ \midrule
+arrivals & 1675 & 5.72563 & 5.74547 & 0.00124 & 0.03905\\
+offseason & 982 & 5.94142 & 5.95382 & -0.00051 & 0.02644\\
+injury & 751 & 6.23015 & 6.24205 & -0.00413 & 0.02914\\
+low minutes & 848 & 4.72322 & 4.74435 & -0.00229 & 0.04685\\
+coach unknown & 53 & 7.14888 & 7.15503 & -0.06584 & 0.05321\\
+large projected role gain & 289 & 4.76644 & 4.77762 & -0.01401 & 0.03998\\
+large projected role loss & 177 & 6.75549 & 6.76892 & -0.00752 & 0.03819\\
+limited history & 313 & 3.61093 & 3.60702 & -0.02293 & 0.01408\\
+high salary & 336 & 7.99299 & 8.02371 & 0.00150 & 0.05994\\
+low salary & 1339 & 4.99776 & 5.01385 & -0.00066 & 0.03448\\
+large change & 489 & 6.21468 & 6.24630 & -0.00918 & 0.07783\\
+small change & 1051 & 5.63873 & 5.65461 & -0.00030 & 0.03192\\
+high minutes & 183 & 8.19911 & 8.21069 & -0.01309 & 0.04569\\
+age30 & 520 & 6.27630 & 6.31801 & 0.00546 & 0.08369\\
+age32 & 308 & 6.42383 & 6.47649 & -0.00187 & 0.11659\\
+age35 & 106 & 6.40380 & 6.45242 & -0.00438 & 0.10973\\
+trade & 668 & 6.81839 & 6.84398 & -0.00417 & 0.06060\\
+inseason trade & 375 & 6.45629 & 6.50139 & -0.01363 & 0.11442\\
+signing & 984 & 4.86532 & 4.88020 & -0.00286 & 0.03382\\
+inseason signing & 313 & 3.75576 & 3.76189 & -0.02091 & 0.02581\\
+claim & 23 & 4.94772 & 4.96906 & -0.07113 & 0.15861\\
+inseason claim & 5 & 6.32062 & 6.36375 & -0.13893 & 0.17606\\
+\bottomrule\end{tabular}\end{center}}
+These are overlapping slices of the player production panel. The release row, where present, is separate from arrivals. A high prior salary denotes at least one tenth of the cap. A large measured context change denotes distance at least three. A movement mechanism can overlap offseason status. Only 23 waiver claims support the claim comparison. A small interval from repeated appearances of a player need not imply transportability to a new player.
+
+\clearpage
+\section{Data provenance and execution}
+\exhibit{Possession bank by season ending year}{\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+End & Games & Trusted & Possessions & Trusted-pos.\\ \midrule
+2015 & 1230 & 1035 & 233878 & 196442\\
+2016 & 1230 & 1046 & 238228 & 202462\\
+2017 & 1230 & 1010 & 240126 & 196872\\
+2018 & 1230 & 1016 & 241730 & 199408\\
+2019 & 1230 & 1025 & 248939 & 207032\\
+2020 & 1059 & 873 & 214925 & 177101\\
+2021 & 1080 & 872 & 216576 & 174634\\
+2022 & 1230 & 982 & 244120 & 194600\\
+2023 & 1230 & 1019 & 247007 & 204566\\
+2024 & 1230 & 1013 & 245095 & 201702\\
+2025 & 1230 & 1017 & 246037 & 203671\\
+2026 & 1230 & 992 & 247585 & 199636\\
+\bottomrule\end{tabular}\end{center}}
+Games enter through the parent possession reconstruction. The trusted arm excludes games outside its quality rule. Historical input selection is distinct from the fixed post-move outcomes. Preseason features freeze at June 1 of the preceding calendar year. Some offseason actions are evaluated with opening roster information. Public release dates for every historical correction cannot be reconstructed. No independently verified continuous player-location layer is assumed.
+
+\paragraph{Walk-forward algorithm.} For histories full and strict, execute the following procedure separately.
+\begin{enumerate}
+\item For forecast years 2016 through 2026, select preceding-year possessions available before the freeze. Transition only matched player coordinates, update both blocks and store the last evidence clock.
+\item Join available annual states to destination teams, roster deltas and observed matchups. Preserve parent keys. For a player missing state measurements, record the fallback. The strict production panel retains 135 rows without a current state.
+\item For each test season, construct the eligible earlier training set by label close. Fit transformations and residual corrections. Keep the same control for rows without a trained correction. The specialized trials use their own event-date risk sets.
+\item Save forecasts before computing aggregate differences. Evaluate the paired panels, enumerate annual signs, resample seasons and report both the locked contrasts and exploratory diagnostics. The historical selector uses only previously closed forecasts.
+\end{enumerate}
+\paragraph{Measurement boundaries.} The first-lineup analysis sums player contrasts for each side in the observed offensive team's context and averages with possession weights. It evaluates a known deployment. Team comparisons aggregate before/after rate contrasts with the V7 minute allocation. The V8 projected-minute handoff is tested separately. Combining conditional and unconditional quantities without modeling this distinction can create selection bias.
+\section{Reproduction and use}
+Run \texttt{sh veteran/skills\_v8/replay.sh} from a fresh private Databall checkout with frozen parent data. The V8 registration records input hashes and package versions. The DuckDB artifacts table indexes individual Parquet panels. The local archive includes the plan, score tables, source, tests, state summaries and forecasts. Fitted nuisance models are regenerated by the replay. The library uses \texttt{papers/evidence8.py} for exhibits and \texttt{papers/build.py} for standalone sources. Manuscript preparation used AI assistance, deterministic tables and the local PaperOrchestra PDF reader \cite{orchestra}. A reviewer must check sources and authorship before dissemination.
+
+\paragraph{Use boundaries.} All seasons have been seen during research. Repeated players, shared training sets, correlated packages and later roster changes reduce independence. Results measure the archived information set, which may be more complete than an actual front office's contemporaneous data. A team choosing who to acquire observes additional private information. These reports do not support individual medical conclusions or binding personnel decisions. Retain incumbent forecasts and register any prospective trial before its first forecast.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{cervone} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{dml} V. Chernozhukov et al. Double/Debiased Machine Learning for Treatment and Causal Parameters. \arx{1608.00060}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cqr} Y. Romano, E. Patterson and E. Candes. Conformalized Quantile Regression. \arx{1905.03222}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}\end{document}

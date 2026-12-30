@@ -1,0 +1,217 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{44}{Transfer across basketball simulators}{Databall Research Foundations XV --- Domain-Invariant Basketball Intelligence and Zero-Shot Generalization}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+On 1,200 unseen synthetic possessions the locked estimator recovered 563 complete paths (46.92\%) with 3.150 feet RMSE. It improved on the prior cold policy (6.451 feet, 7.58\%) but missed both requirements. A simpler randomized model reached 2.997 feet and 52.67\%. With three prior possessions a behavioral model reached 2.916 feet and 57.33\%. These secondary estimates motivate replication. We keep the original decision unchanged.
+\end{abstract}
+\section{The decision}
+Can a missing player be reconstructed well enough to justify carrying this estimator forward to a new synthetic environment? A possession has ten players, one ball and forty samples at five hertz. We erase one player for the entire window. The estimator sees all remaining tracks, including future samples within that window. This is offline reconstruction. Separate experiments supply three previous possessions with matching roster indices.
+
+Let $d_{it}=\|\hat p_{it}-p_{it}\|_2$ in feet. For $n$ equal-length plays, the two requirements are
+\[
+ R=\sqrt{\frac{1}{40n}\sum_{it}d_{it}^2}<3,\qquad
+ H=\frac1n\sum_i {\bf1}\{\max_t d_{it}\le5\}>0.50.
+\]
+The first is the quadratic risk of a uniformly sampled player instant, rooted to restore distance units. Its optimal unconstrained point prediction is the conditional mean by completing the square. The second rewards an entire path inside a tube. With 39 exact estimates and one six-foot miss, $R=0.949$ for that play and $H=0$. Two equally likely routes can make their mean an implausible path. Neither the ball nor the other nine players uniquely identifies a missed cut.
+
+\exhibit{Cold inference. Distance in feet and whole plays in percent}{{\small\begin{tabular}{lrrrrrrr}\toprule Panel & N & Prior & New & ADE & FDE & PriorPct & NewPct\\\midrule
+original & 1200 & 2.497 & 2.674 & 1.981 & 2.173 & 55.17 & 50.33\\
+follow & 1200 & 2.482 & 2.645 & 1.962 & 2.135 & 55.50 & 49.75\\
+transfer & 600 & 5.258 & 1.867 & 1.567 & 1.620 & 16.83 & 88.33\\
+hard & 400 & 6.533 & 7.141 & 4.975 & 10.785 & 1.75 & 0.75\\
+zone & 300 & 7.082 & 4.690 & 3.277 & 1.468 & 6.33 & 16.67\\
+C & 1200 & 6.451 & 3.150 & 2.696 & 3.816 & 7.58 & 46.92\\
+\bottomrule\end{tabular}}}
+
+Prior uses Sprint 14 without history. ADE and FDE average distance over all ticks and the last tick respectively. Original, follow and hard use A. Transfer and zone use B. Only C is new.
+
+\clearpage
+\section{What changed between environments}
+\textbf{Sampling.} We use the source queries from Study 043 \cite{prior}. There are 4,200 A and 1,800 B training examples plus 600 A and 400 B validation examples. A lacks linked support. All 20,000 recorded source windows, including histories, had distinct hashes across the nine panels. Another 36,000 randomized training views passed exact overlap, bounds, regeneration and 24 feet per second speed checks. This test does not exclude similar motion, shared simulator code, or exposure through earlier research. No exclusions were made for poor predictions. No historical season, real athlete, acquisition, image or provider record contributes to the estimand.
+
+\textbf{A new process.} Each of 1,200 seeds starting at 9150000 fixes a roster and four consecutive plays. A randomized permutation balances targets exactly across ten slots. Seeded play generation and masking, the score contract and a byte digest were sealed before development. No holdout feature supplied normalization, model selection or retrieval entries. The same researcher wrote the simulator and estimator. Procedural separation cannot establish external independence.
+
+For normalized time $u=t/39$, offensive targets follow quadratic curves
+\[
+ b(u)=(1-u)^2b_0+2u(1-u)b_1+u^2b_2.
+\]
+One teammate screens near the initiator's start while another cuts toward the rim. The five defenders extrapolate assigned opponents using player-specific lags between 0.19 and 0.48 seconds, shade toward the basket and help toward the handler. A Bernoulli draw may swap assignments at tick 17. The desired velocity combines tracking error and local repulsion. Euclidean projection limits speed to a personal 12--19 feet per second and each velocity change to 5.6 feet per second before boundary handling. Integration uses a 0.2 second step. Boundary clipping can reset a velocity component. The ball interpolates from release toward a moving receiver over six ticks. This planar approximation omits pass height, rebounds and turnovers.
+
+\textbf{Source augmentation.} On alternating epochs we resample time at 77--100 percent of nominal pace, stretch coordinates around midcourt, perturb individual paths with sinusoidal displacements and blend defenders toward a rotating neighbor or a trap. Width and pace proxy coaching choices. Player displacement proxies skill variation. The second epoch also perturbs observed coordinates with Gaussian noise of standard deviation 0.18 feet. The training view clips court boundaries and can exceed the prior diagnostic speed. These are transformations of trajectories, not a validated model of coaching behavior.
+
+\clearpage
+\section{Learning from incomplete possessions}
+Erase the target before forming relative positions, velocities, sorted opponent distances, elapsed time and ball offsets. The shared temporal network \cite{temporal} embeds 20 channels per opponent into 24 dimensions. Four residual convolutions of width three and dilations 1, 2, 4 and 8 share weights across opponents. A readout sees the token and its time and entity averages. For candidate opponent $j$ the head emits a displacement $b_j$ and logit $a_j$. In canonical coordinates the prediction at each tick is
+\[
+ \hat p=\sum_{j=1}^5\frac{e^{a_j}}{\sum_l e^{a_l}}(p_j+5b_j).
+\]
+The weights sum to one but the offsets allow movement beyond the convex hull. For each play the reconstruction loss is mean squared distance plus twice the mean of the four largest distances plus $3\sigma(2(\max_t d_t-5))$. This heuristic balances average and tail risk. Its weights absorb the units of each component.
+
+\textbf{Invariance.} Let $z$ be the pooled representation, $z'$ its view after adding feature noise with standard deviation 0.02, and $S_g$ the sample covariance in source $g$. With normalized dot product $c$, minimize
+\[
+ L_{\rm rec}+.35\,\mathbb E_i\log\frac{\sum_j\exp(c(z_i,z'_j)/.08)}
+ {\exp(c(z_i,z'_i)/.08)}
+ +.15\,\frac{\|S_A-S_B\|_F^2}{24^2}-.6 L_{\rm domain}.
+\]
+A two-class linear head minimizes domain cross entropy. Its input $2\,{\rm stopgrad}(z)-z$ preserves values and reverses the encoder gradient. Covariance penalties align second moments only. A separate ridge probe trained on even validation rows predicts domain on odd rows. Balanced accuracy near 50 percent would indicate weak linear discrimination. Entropic rank is $\exp(-\sum p_k\log p_k)$ for normalized singular values of centered features. Rank near one signals concentration. Neither high rank nor low probe accuracy establishes useful basketball information, so we score reconstruction too.
+
+\exhibit{Validation summaries averaged over three seeds}{{\small\begin{tabular}{lrrrr}\toprule Model & Probe pct & Rank & SD & RMSE\\\midrule
+base & 99.750 & 5.737 & 1.164 & 2.674\\
+B & 99.750 & 6.325 & 1.055 & 2.667\\
+AB & 99.889 & 6.426 & 1.031 & 3.259\\
+\bottomrule\end{tabular}}}
+
+Each arm starts from the same seed-matched Study 042 checkpoint. AdamW uses four epochs, learning rate 0.001, batches up to 128 and gradient norm clipping at one. We average predictions across 17, 27 and 41 before scoring.
+
+\clearpage
+\section{Context, physical constraints and routing}
+\textbf{Episodic inference.} Earlier windows supply mean and dispersion of movement, team width, individual speed, ball proximity, transverse preference and matchup-distance moments for each opponent. A learned $8\to16\to24$ map adds a support embedding to temporal tokens. Subtracting the map at zero guarantees neutral missing support. Random support and identity dropout expose the model to missing information. This is amortized support-to-query prediction. A separate one-step SGD diagnostic uses only the first 64 B validation histories with learning rate 0.00005. It changes a disposable copy. No gradient step occurs on a test domain.
+
+\textbf{Inverse problem.} Start at the AB prediction $p$. Minimize a sum over ticks of the following terms in feet per sample, where $[x]_+=\max(0,x)$, $r$ is distance to the closest opponent and $b$ is the ball.
+\begin{align*}
+ J(z)={}&\|z-p\|^2+.55[\|\Delta z\|-3.5]_+^2
+ +.28[\|\Delta^2z\|-1]_+^2\\
+ &+.6\sum_{j\ {\rm visible}}[2.5-\|z-p_j\|]_+^2
+ +.2[r-5]_+^2+1.8 I\min(8,\|z-b\|)^2 .
+\end{align*}
+Here $I$ flags an absent attacker, a ball more than four feet from visible players and a ball step under 3.6 feet. Nine gradient steps of size 0.085 precede speed projection and court clipping. Short-range repulsion, reachability and defender proximity are soft priors. A pass or a zone can invalidate them. The zero placeholder at the origin also contributes to repulsion near that corner.
+
+\textbf{Routing.} Fit on 750 validation queries with the remaining 250 reserved for interval scaling. Twelve standardized observable descriptors summarize side, motion, ball proximity and expert disagreement. For each expert estimate risk as mean squared distance plus nine times whole-play failure plus 0.25, averaged over 36 nearest neighbors. Weight by risk to power $-2.5$ and renormalize. Beyond the source 97th percentile neighborhood radius, use 75 percent temporal prediction and 25 percent mixture. Distance search costs $O(12n_{\rm ref})$ per play. Covariate similarity need not imply similar conditional dynamics.
+
+\clearpage
+\section{Component comparisons}
+\exhibit{Same masked queries within each column pair. Pct measures continuity}{{\small\begin{tabular}{lrrrrrr}\toprule Menu & A ft & A pct & B ft & B pct & C ft & C pct\\\midrule
+prior & 2.497 & 55.17 & 5.258 & 16.83 & 6.451 & 7.58\\
+extended & 2.194 & 68.17 & 7.806 & 5.67 & 8.463 & 3.33\\
+adapted & 4.002 & 12.17 & 1.690 & 90.17 & 3.742 & 34.83\\
+geo & 2.504 & 55.17 & 3.959 & 24.00 & 4.971 & 9.50\\
+diffusion & 11.388 & 0.00 & 5.416 & 1.00 & 8.502 & 0.17\\
+physical & 3.681 & 19.92 & 2.377 & 73.50 & 2.999 & 51.75\\
+base & 3.039 & 29.92 & 2.035 & 83.17 & 3.454 & 37.33\\
+A & 3.666 & 18.42 & 2.431 & 72.00 & 2.997 & 52.67\\
+B & 3.031 & 31.42 & 2.024 & 84.00 & 3.503 & 36.42\\
+C & 3.245 & 25.75 & 2.175 & 81.67 & 3.190 & 44.25\\
+D & 3.236 & 26.83 & 2.087 & 84.33 & 3.139 & 45.83\\
+E & 3.245 & 25.75 & 2.175 & 81.67 & 3.190 & 44.25\\
+F & 2.445 & 55.75 & 1.766 & 89.33 & 3.447 & 38.17\\
+AB & 3.750 & 18.42 & 2.513 & 71.33 & 3.028 & 51.17\\
+ABC & 3.701 & 18.83 & 2.518 & 70.83 & 3.052 & 50.50\\
+ABCD & 3.688 & 19.50 & 2.458 & 73.00 & 3.030 & 51.00\\
+ABCDE & 3.678 & 19.08 & 2.474 & 72.33 & 3.042 & 50.83\\
+ABCDEF & 2.674 & 50.33 & 1.867 & 88.33 & 3.150 & 46.92\\
+BCDEF & 2.566 & 51.17 & 1.826 & 89.17 & 3.359 & 41.17\\
+ACDEF & 2.660 & 50.00 & 1.859 & 87.50 & 3.134 & 46.67\\
+ABDEF & 2.631 & 52.17 & 1.835 & 88.33 & 3.169 & 46.25\\
+ABCEF & 2.632 & 51.92 & 1.853 & 87.83 & 3.180 & 45.92\\
+ABCDF & 2.631 & 52.17 & 1.835 & 88.33 & 3.169 & 46.25\\
+\bottomrule\end{tabular}}}
+
+A denotes randomized training and B the representation losses. C adds a support network using team context, D the physical estimate, E the persistent signature and F the risk router with frozen experts. The base is a matched temporal refit on both sources. With F absent the active predictions receive equal weights. With no history C and E reduce to the same learned prediction. Including both counts it twice. D and the support network retain their AB training dependencies when a menu removes A or B. These are conditional menu comparisons, so a removal cannot identify the total effect of a training ingredient.
+
+Replaying saved predictions reproduces the 2.497 feet and 55.17\% primary result, then 2.195 feet and 66.50\% for the extended model on follow. On transfer the archived A-only result was 5.216 feet and 16.17\%. Adaptation achieved 1.646 feet and 90.50\%. The unlinked prior used in the table includes a small adapted component. It is distinct from both archived B comparisons.
+
+The frozen controls include Sprint 14 geometry, its extended fit, B adaptation and conditional diffusion. The earlier dated offline video systems target different observations and have no matched synthetic inputs. We retain their records without treating their published scores as paired evidence.
+
+\clearpage
+\section{History and identity}
+\exhibit{Frozen inference with support. Pct measures whole-play success}{{\small\begin{tabular}{lrrrrrr}\toprule Estimate & Transfer ft & Pct & Zone ft & Pct & C ft & Pct\\\midrule
+ABCDEF & 1.867 & 88.33 & 4.690 & 16.67 & 3.150 & 46.92\\
+team & 2.582 & 69.17 & 4.522 & 16.33 & 3.066 & 49.92\\
+signature & 2.446 & 76.67 & 3.891 & 21.00 & 2.916 & 57.33\\
+historyABCDF & 1.834 & 88.17 & 4.688 & 16.67 & 3.168 & 46.50\\
+historyABDEF & 1.831 & 88.50 & 4.667 & 16.33 & 3.154 & 47.08\\
+historyABCDEF & 1.863 & 88.33 & 4.663 & 16.67 & 3.135 & 47.42\\
+\bottomrule\end{tabular}}}
+
+Team and signature are direct support-network estimates. The history rows use the router. ABCDF omits individual context and ABDEF omits the separate team branch. The support pool contains the same roster in different plays. A new evaluation seed supplies a previously unseen roster.
+
+\exhibit{B validation RMSE by support intervention and maximum permutation drift}{{\small\begin{tabular}{lrrrrr}\toprule Seed & True & Shuffled & Empty & One step & Max drift\\\midrule
+17 & 2.498 & 3.951 & 2.612 & 2.497 & 0.000015\\
+27 & 2.724 & 4.636 & 2.835 & 2.723 & 0.000015\\
+41 & 2.581 & 3.831 & 2.647 & 2.581 & 0.000015\\
+\bottomrule\end{tabular}}}
+
+Shuffling moves all three histories to the next query. The permutation test relabels both rosters and their histories consistently. Small coordinate drift tests index equivariance. A stable estimate under relabeling can still ignore the supplied history.
+
+\exhibit{Two absent teammates, 120 plays per source}{{\small\begin{tabular}{lrrrrrrrr}\toprule Panel & Mode & ft & Whole & PI ft & IDF1 & Switch & Close N & ID close\\\midrule
+original & cold & 14.007 & 0.00 & 14.01 & 38.6 & 4 & 49 & 40.6\\
+transfer & cold & 13.262 & 0.00 & 13.26 & 37.2 & 0 & 6 & 58.1\\
+transfer & linked & 8.156 & 0.00 & 8.14 & 55.7 & 7 & 6 & 47.5\\
+\bottomrule\end{tabular}}}
+
+Both tracks are erased before inference. The second unknown is filled with the eight visible players' centroid for each prediction. PI chooses the better fixed pairing per play. Frame matching maximizes five-foot matches and then minimizes clipped distance. IDF1 is the fraction of valid assignments recoverable with a fixed identity permutation per play. Switch counts sum consecutive valid assignment changes. Close cases pass within five feet at least once, a proxy for crossings. This diagnostic uses AB or the signature expert directly. Neither clears five feet. On B, linked inference reduces error from 13.262 to 8.156 feet. This contrast also changes the expert, so a direct history effect cannot be inferred. No paired play passes every tick. Only six B plays enter the close subset. Exchangeable missing teammates make labeled recovery especially difficult.
+
+\clearpage
+\section{Uncertainty and decision}
+\exhibit{Matched change from the cold prior. Negative feet and positive points favor XV}{{\small\begin{tabular}{lrrrr}\toprule Panel & Lower ft & Upper ft & Lower pp & Upper pp\\\midrule
+original & 0.145 & 0.211 & -7.000 & -2.667\\
+follow & 0.133 & 0.194 & -7.835 & -3.667\\
+transfer & -3.590 & -3.197 & 67.667 & 75.167\\
+hard & 0.473 & 0.755 & -2.250 & 0.250\\
+zone & -2.636 & -2.149 & 6.333 & 14.333\\
+C & -3.423 & -3.179 & 36.500 & 42.250\\
+\bottomrule\end{tabular}}}
+
+Resample whole possessions in pairs 10,000 times with replacement, recomputing each root after averaging squared losses. Percentile limits describe generator draws conditional on the fitted ensemble. They omit variation from simulator design and checkpoint selection. At 1,200 independent plays a worst-case binomial standard error is 1.44 percentage points. A normal approximation gives roughly four points for 80 percent power against a fixed 50 percent reference at two-sided 5 percent size. The joint threshold is the primary decision. The other comparisons are exploratory without familywise claims.
+
+\exhibit{Percentages except first miss in seconds, radius in feet and total seconds}{{\small\begin{tabular}{lrrrrrrrr}\toprule Panel & Hit & Whole & Viol. & First & Radius & Cover & Fallback & Sec\\\midrule
+original & 93.43 & 50.33 & 0.60 & 6.47 & 7.9 & 86.3 & 13.0 & 14.1\\
+follow & 93.48 & 49.75 & 0.60 & 6.47 & 7.8 & 84.8 & 13.5 & 17.9\\
+transfer & 98.81 & 88.33 & 0.00 & 7.58 & 6.1 & 95.0 & 3.5 & 14.3\\
+hard & 61.61 & 0.75 & 0.74 & 4.50 & 10.8 & 33.8 & 22.5 & 6.6\\
+zone & 77.24 & 16.67 & 0.18 & 3.72 & 7.4 & 36.0 & 7.3 & 8.7\\
+C & 91.60 & 46.92 & 0.01 & 5.27 & 7.5 & 82.2 & 39.8 & 63.4\\
+\bottomrule\end{tabular}}}
+
+First miss uses eight seconds for a perfect play. Violations count samples outside the court or above 18.01 feet per second. Hit measures point accuracy within five feet. Multiply one plus mean distance from the base by the 91st percentile of validation maximum error divided by this scale. Cover measures whole trajectories in the resulting tube, aiming near 90 percent. Fallback reports how often the source-distance safeguard fired. Seconds include all model paths and use cached inputs on familiar panels.
+
+On C the primary 95\% intervals are 3.088--3.213 feet and 44.17--49.75\%. Relative to the prior, RMSE fell 51.2\%. Relative to original A, error rose 0.476 feet and continuity fell 3.42 points. Offense reached 33.00\% versus 60.83\% for defense. The calibration tube undercovered and the final router lost 3.92 points versus ABCDE.
+
+\textbf{Exploratory follow-up.} The randomized model alone and the standalone physical projection (2.999 feet, 51.75\%) crossed both thresholds narrowly. Post hoc episode intervals for both straddle both cutoffs. With history, the signature model's corresponding intervals were 2.850--2.983 feet and 54.58--60.17\%. These intervals omit selection across multiple arms. Freeze these three candidates for a new test. Do not promote the ensemble.
+
+\clearpage
+\section{Reading the reconstructed paths}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.68\linewidth]{forest.pdf}\\[6pt]
+\includegraphics[width=.68\linewidth]{diagnostic.pdf}
+\caption{Top, unseen generator. Bottom, familiar generator. Each shows the first reserved query after 4.4 seconds. The red segment links the estimated player to the hidden location. The court scale is identical.}
+\end{figure}
+\clearpage
+\section{Reproducibility and limits}
+The exploratory register records the plan, sealed input digest, locked checkpoints, usage ledger and validation results. The first seed finished all five fits in a serial process. Its redundant next pass was interrupted after parallel workers took over seeds 27 and 41. The films show the first play followed by the largest miss for each panel. The latter is intentionally selected for diagnosis. These examples do not estimate failure frequency.
+
+The most important failure is retained domain information. A linear probe recognizes the training source in over 99\% of held-out validation rows despite covariance and adversarial penalties. The 24-dimensional representation retains several active directions. A rank check alone would have missed the problem. The probe indirectly distinguishes styles and cannot attribute differences to tactics alone.
+
+On zone possessions the constrained estimate reduces RMSE from 4.390 to 4.355 feet while increasing average acceleration from 9.31 to 10.27 feet per second squared. On hard plays the full system succeeds on three of 400. This misses the 30\% broken-play goal. On original the ensemble misses both the two-foot and 75\% objectives. The protected thresholds are unchanged.
+
+The novelty here is a controlled test of transport across simulated basketball policies. No video recognition, real basketball forecasting or deployment decision follows. The used holdout must be treated as development evidence in future iterations. Seek an independently authored fourth environment before making another prospective claim.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Databall. Research Foundations XIV. Study 043, local exploratory working paper, 2026.
+\bibitem{temporal} Databall. Research Foundations XIII. Study 042, local exploratory working paper, 2026.
+\end{thebibliography}
+\end{document}

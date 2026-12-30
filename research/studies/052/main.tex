@@ -1,0 +1,170 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{52}{Conditional switching and player identity}{Databall Research Foundations XXIII --- Generative Basketball Intelligence, Conditional Defensive Branching and Persistent Player Recovery}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+The integrated model recovered 291 of 1,200 unseen synthetic pairs throughout eight seconds. It placed 77,383 of 96,000 original-name points within five feet. None of 233 rotation plays survived. The simpler fixed counterpart recovered 318 pairs. Single-player continuity reached 49.17 percent, but single-player error increased. Sampling more paths improved hindsight coverage while failing to produce reliable whole-play estimates. Retain the controls.
+\end{abstract}
+
+\section{Decision and matched estimates}
+When a defender leaves a cutter, should a reconstruction follow a new opponent? We test selective branching, shared defensive mass and free movement against the equivariant single-player reference \cite{xix}, persistent identity control \cite{xxi} and switching model \cite{xxii}. Rescoring exposed J recovered XXII at 45.08 percent single continuity, 76.77 percent pair point accuracy, 22.75 percent pair continuity and 26.92 percent fixed continuity. Pair rotations had zero successes. J is now development data.
+
+\exhibit{Sealed K. First four rows are single, last three are pairs}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Feet & Named & Whole & Rotate & IDF1 & Time & Fast\\\midrule
+s19 & 6.265 & 77.86 & 41.83 & 0.00 & -- & 4.56 & 0.33\\
+s21 & 6.222 & 75.27 & 26.83 & 0.00 & -- & 3.94 & 3.04\\
+s22 & 6.254 & 81.23 & 45.42 & 0.00 & -- & 4.87 & 0.00\\
+s23 & 6.467 & 81.03 & 49.17 & 0.43 & -- & 5.00 & 0.00\\
+21game & 6.981 & 80.11 & 25.08 & 0.00 & 79.53 & 3.48 & 3.19\\
+22game & 6.442 & 80.32 & 23.17 & 0.00 & 79.74 & 3.43 & 0.00\\
+full & 6.440 & 80.61 & 24.25 & 0.00 & 79.97 & 3.46 & 0.00\\
+\bottomrule\end{tabular}}}
+
+All rows have 1,200 queries. Single rows have no history and use only the geometric and tactical components. XIX has no matched pair system. The last three rows use identical support and preceding frames. Feet is RMSE. Named, whole, rotation continuity, IDF1 and fast steps are percentages. Fast means more than 3.14 feet per tick. Time is mean seconds to first failure with eight seconds assigned to success.
+
+\clearpage
+\section{A. What makes the test hard?}
+Each of 1,200 independently seeded rosters plays five support possessions and one query on a 94 by 50 foot court. Earlier plays share identities, home positions, speed limits and initial defensive roles. Each play samples independent waypoints and staggered movement times. A temporary screen interrupts the cuts. Defenders feint before a switch, a double team, three successive changes in responsibility, temporary help or abandonment. Some changes move nominal assignments much faster than the defender can move. The ball changes hands on a schedule. There are no pass trajectories, visual detector errors or fully realistic collisions.
+
+The simulator regenerated the same arrays twice. All 7,200 plays were distinct. We sealed the generator, mapping, masks, seeding and scoring before fitting. Hide one or two same-team names for 40 consecutive samples at five Hz. The single case takes the first ordered name of the pair. A prelude gives eight preceding observations. Game also gives the earlier five plays. Zero hidden positions before feature extraction. Do not realign names after prediction.
+
+For point error $e_{ti}=\|\hat x_{ti}-x_{ti}\|_2$ in feet, average $1[e_{ti}\le5]$ to score names. Whole recovery is $1[\max_{ti}e_{ti}\le5]$. One six-foot miss among 80 otherwise correct points yields 98.75 percent named and zero whole. Root mean squared error pools squared radial errors. IDF1 first matches valid detections per tick and then finds the single best label correspondence over a possession. This separate diagnostic can excuse a persistent name reversal.
+
+\section{B. Event and participant learning}
+Fill the hidden slots with static estimates from study 051. A 32-unit recurrent model consumes 45 sorted distances in four groups including 25 cross-team distances, five nearest per defender, five nearest per attacker and ten ball distances. A seven-way head predicts normal movement, switch, trap, rotation, help, abandonment and recovery. The dominant label each tick defines the event segments. J labels come from changes relative to initial assignments. We add 100 development probes by redirecting visible helpers to the paint and preserving their null labels. No K labels train the model.
+
+For each defender and attacker, concatenate the team state with distance, first difference, two relative distances and two distances to the ball. A shared hidden layer with 24 units gives a score. A team-level null logit adds a sixth alternative. Minimize weighted event cross entropy plus assignment cross entropy with AdamW at 0.009 over 14 epochs. Normal frames receive weight 0.4. All other labels have weight one.
+
+\section{C--D. Branching and responsibility}
+The joint path bank retains the fixed and adaptive counterparts from study 051. Write $p_{tj}$ for the probability of event $j$ and $U_{tda}$ for defender $d$'s responsibility for attacker $a$ or null. Each defender row sums to one. Multiple rows may support one attacker and each row may split its mass. This graph permits soft many-to-many responsibility. The underlying geometric path bank still enumerates distinct counterpart pairs.
+
+The switch weight $g_t=(p_{t1}+p_{t3})(1-v_t)$ discounts rotation when responsibility is ambiguous. Here $v_t$ is the larger of maximum null mass and the excess above one of the largest attacker column sum, clipped to $[0,1]$. For example, switch plus rotation probability 0.8 and an overloaded column of mass 1.5 gives $g_t=0.4$ in the absence of larger null mass. Interpolate a persistent path and dynamic path with this weight. This implements event marginalization at the trajectory output, an approximation to integrating a transition kernel inside the smoother. Null mass also increases the contribution of unconstrained generation. Report switch alarms on raw exchange probability above one half, separately from the continuous gate.
+
+\section{E. Generating joint paths}
+Represent two paths by eight pairs of two-dimensional knots at ticks 4, 9 through 39. Subtract the last observed positions, orient the long axis by opposition location and divide by 20 feet. A condition vector $c$ includes static geometry, ball movement, opponent centroid, tactical probabilities, player signatures, team and starting positions. Decoders jointly emit 32 numbers. They can depart from all opponent tracks. The condition still carries prior estimates.
+
+For the variational path, sample $z=\mu+\exp(\ell/2)\epsilon$ from the diagonal approximate posterior on 12 latent coordinates. Penalize mean squared reconstruction and $0.003\,\mathrm{mean}(\mu^2+\exp\ell-1-\ell)$, twice the mean per-coordinate Gaussian divergence times the stated weight. Clamp log variance to $[-6,4]$. For flow matching, sample standard normal noise $n$ and uniform time $u$. The straight path $x_u=(1-u)n+ux$ has derivative $x-n$. Regress the conditional velocity on this derivative with squared loss and integrate forward in eight Euler steps. Both use two 96-unit SiLU layers. Fit for 68 epochs by AdamW at 0.003.
+
+Interpolate knots from the preceding positions, cap steps at 3.13 feet and clip to the court. The primary experimental rule averages zero-noise outputs across architectures and seeds. Cap the displacement from the gated prediction at nine feet, then weight by $0.025+0.15(p_{t4}+p_{t5})+0.10v_t$. Reapply the step cap. This deliberately conservative weight bounds adverse displacement but limits recovery of severely wrong assignments. No sampled trajectory is selected using its true error.
+
+\section{F. Memory and timing}
+Average speed, acceleration magnitude, position, ball proximity and nearest opposition distance by play, taking derivatives within each play. For each hidden name select the opponent minimizing mean support distance capped at 14 feet plus 0.42 times prelude cost. Use a rim offset and a velocity correction for a persistent anchor. The generator learns from the signature features. Hard counterpart selection remains heuristic. Repeated roles can make this easier than a roster with real tactical changes.
+
+The full decoder sees all observed query frames. The causal and five-tick versions omit the future-dependent generator, restrict geometric backward messages and run the team recurrence forward. Perturbing later observations must preserve eligible earlier predictions. The lag comparison changes both available information and generator access. It does not isolate the effect of smoothing alone.
+\clearpage
+\section{The defense recognized participants more often than events}
+Macro F1 was 0.327 across seven team states. The table reports tick-level precision and recall. The breakdown proxy did not transfer. Normal frames dominate 50.58 percent overall accuracy. Multiclass Brier loss was 0.617 and ten-bin top-label calibration error was 0.080.
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}\toprule
+ & Normal & Switch & Trap & Rotate & Help & Lost & Return\\\midrule
+Precision & .711&.244&.243&.559&.197&.000&.320\\
+Recall & .709&.039&.366&.719&.165&.000&.579\\\bottomrule
+\end{tabular}
+\end{center}
+Of 3,600 state changes, 46.83 percent had a detection within two ticks. Of 5,076 alarms, 39.48 percent were near a transition. The raw exchange alarm had 1,098 false-positive and 4,863 missed switch-or-rotation ticks. This is a frame diagnostic. Multiple alarms can credit one transition.
+
+The six-way participant task predicts the responsible attacker or null for each defender. Accuracy reached 82.62 percent and macro F1 reached 0.717. Brier loss was 0.251 and calibration error 0.019. Null recall reached only 5.5 percent. Of 7,046 assignment changes, 64.99 percent were near a predicted change, with 20,387 alarms. Soft attacker mass exceeded 1.1 somewhere in 55.24 percent of frames. That statistic measures concentration, not true double-team accuracy.
+
+\exhibit{Two-player ablations}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Feet & Named & Whole & Rotate & IDF1 & Time & Fast\\\midrule
+fixed & 6.898 & 80.44 & 26.50 & 0.00 & 79.91 & 3.53 & 0.00\\
+unconditional & 7.062 & 77.15 & 20.33 & 0.00 & 76.78 & 3.28 & 0.00\\
+BC & 6.458 & 80.05 & 22.83 & 0.00 & 79.43 & 3.37 & 0.00\\
+BCD & 6.612 & 80.38 & 25.33 & 0.00 & 79.80 & 3.48 & 0.00\\
+D & 6.812 & 77.40 & 20.25 & 0.00 & 76.85 & 3.26 & 0.00\\
+E & 6.804 & 80.51 & 26.50 & 0.00 & 79.95 & 3.53 & 0.00\\
+F & 6.878 & 80.59 & 26.33 & 0.00 & 80.02 & 3.55 & 0.00\\
+noB & 6.491 & 79.11 & 21.83 & 0.00 & 78.45 & 3.38 & 0.00\\
+noC & 6.717 & 80.68 & 26.25 & 0.00 & 80.09 & 3.54 & 0.00\\
+noD & 6.339 & 80.24 & 22.42 & 0.00 & 79.58 & 3.38 & 0.00\\
+noE & 6.579 & 80.54 & 25.17 & 0.00 & 79.93 & 3.50 & 0.00\\
+noF & 6.479 & 80.47 & 24.75 & 0.00 & 79.81 & 3.46 & 0.00\\
+full & 6.440 & 80.61 & 24.25 & 0.00 & 79.97 & 3.46 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Unconditional uses XXII switching. BC gates it by the learned event, BCD adds the defensive veto. D uses the veto alone. E adds generation to fixed matching and F uses support affinity alone. The removal rows suppress the indicated mechanism. NoB substitutes a constant half gate and retains conditioning features. NoF removes the historical anchor but retains history inside the generator. These are mechanism probes rather than independent retrainings. Removing switching gained 24 whole pairs. Removing generation gained eleven.
+
+\clearpage
+\section{Information and candidate coverage}
+\exhibit{History, corruption and timing}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Feet & Named & Whole & Rotate & IDF1 & Time & Fast\\\midrule
+21cold & 16.782 & 40.50 & 11.83 & 0.00 & 79.08 & 1.63 & 3.21\\
+22cold & 12.491 & 17.18 & 0.00 & 0.00 & 24.04 & 0.07 & 0.00\\
+23cold & 12.604 & 16.22 & 0.00 & 0.00 & 21.96 & 0.07 & 0.00\\
+21pre & 6.939 & 80.35 & 25.50 & 0.00 & 79.76 & 3.52 & 3.20\\
+22pre & 7.062 & 77.15 & 20.33 & 0.00 & 76.78 & 3.28 & 0.00\\
+23pre & 6.612 & 80.38 & 25.33 & 0.00 & 79.80 & 3.48 & 0.00\\
+three & 6.440 & 80.61 & 24.25 & 0.00 & 79.97 & 3.46 & 0.00\\
+full & 6.440 & 80.61 & 24.25 & 0.00 & 79.97 & 3.46 & 0.00\\
+swap & 7.406 & 71.43 & 4.25 & 0.00 & 70.31 & 2.26 & 0.00\\
+shuffled & 18.193 & 23.23 & 2.25 & 0.00 & 35.69 & 0.27 & 0.00\\
+reset & 6.612 & 80.38 & 25.33 & 0.00 & 79.80 & 3.48 & 0.00\\
+lag0 & 6.645 & 80.39 & 24.67 & 0.00 & 79.77 & 3.49 & 0.00\\
+lag5 & 6.572 & 80.44 & 24.42 & 0.00 & 79.82 & 3.47 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Cold omits support and prelude. Pre uses preceding observations. Three restricts support to three plays. Reset invalidates the history when any roster name changes and reverts to the prelude rule. Shuffled assigns another roster's support. Swap reverses the two prelude identities. Lag0 and lag5 are causal and one second delayed. The full system has no access to the true hidden positions. The large shuffled-history loss shows the cost of a bad identity join. Before naming a player, check the roster and recent identity evidence.
+
+\exhibit{Free trajectory samples, separate from the integrated rule}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Named & Whole & Best & All & Gap & Spread & Energy\\\midrule
+vae8 & 48.19 & 0.00 & 56.90 & 0.00 & 8.71 & 5.57 & 5.89\\
+vae32 & 48.95 & 0.00 & 61.52 & 0.08 & 12.56 & 5.57 & 5.87\\
+vae64 & 49.40 & 0.00 & 63.40 & 0.08 & 14.00 & 5.58 & 5.87\\
+flow8 & 38.57 & 0.00 & 47.34 & 0.00 & 8.77 & 8.63 & 5.65\\
+flow32 & 41.70 & 0.00 & 53.63 & 0.00 & 11.93 & 8.65 & 5.63\\
+flow64 & 42.54 & 0.00 & 56.39 & 0.00 & 13.85 & 8.64 & 5.64\\
+\bottomrule\end{tabular}}}
+
+The first five numeric columns are percentages. Select the sample closest to the sample mean in trajectory distance. Named and Whole score this path. Best and All give the best achievable named score and whole success with hindsight. Gap is named regret. Distance is RMS Euclidean separation across times and names in feet. Spread estimates mean distance between adjacent independent draws. Energy subtracts half this spread from mean distance to truth. Samples alternate seeds, so this is a finite ensemble diagnostic rather than an exact population score.
+
+Across 153,600 pair hypotheses, all coordinates stayed in bounds and steps below 3.14 feet. At 64 draws the variational model offered a complete path for only one query in hindsight and flow offered none. Both selected zero. Higher spread alone did not resolve the missing movement. The 90th percentile of maximum point error for the integrated rule was 26.29 feet.
+
+\section{Uncertainty and decision}
+Resample complete rosters 5,000 times using seed 41. Define each difference as XXIII minus the matched control. Four prespecified comparisons use Bonferroni percentile bounds at 0.625 and 99.375 percent. Approximate 80 percent detectable shifts use 3.34 paired standard errors. All entries below are percentage points.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Contrast & Difference & Interval & Detectable\\\midrule
+Named vs XXI & 0.50 & [0.21, 0.85] &0.44\\
+Named vs XXII & 0.29 & [$-0.24$, 0.83] &0.71\\
+Whole vs XXI & $-0.83$ & [$-2.15$, 0.42] &1.71\\
+Whole vs XXII & 1.08 & [$-0.67$, 2.83] &2.31\\\bottomrule
+\end{tabular}
+\end{center}
+No comparison met the two-point margin and positive lower bound. Other contrasts are descriptive. Of 226 switches, 244 traps, 233 rotations, 245 help plays and 252 breakdowns, complete pairs numbered 67, 71, 0, 79 and 74. The fixed rule recovered 68, 77, 0, 89 and 84. All six targets must hold simultaneously. Only permutation tolerance passed. We missed 90 percent named and IDF1, 65 percent whole and 50 percent rotation. RMSE missed 2.5 feet.
+
+\section{Reproduction and limits}
+Fit on the first 950 exposed J rosters with seeds 17, 27 and 41. The final 250 were reserved for diagnostics, of which the initial 60 were used for a pipeline check. Lock the software and weights, then run the K benchmark once. CPU scoring took 62.96 seconds elapsed. We reconciled 31 prediction arrays against saved targets and verified probability mass and sample support. Across 1,000 same-team index permutations, maximum drift was 0.0000041 feet. Causal and lagged perturbation tests passed. A film path and numeric serialization error were fixed using stored predictions.
+
+The test measures generalization between designed synthetic environments. Simulator-specific roles, known teams, dense preceding observations and fixed rosters simplify the problem. Results cannot establish real broadcast accuracy, causality or suitability for player evaluation. Case data stay private. No official gate, provider data, deployment or publication was involved. Next compare known event timing against known extra position anchors on fresh rosters before buying more compute.
+
+\begin{thebibliography}{9}
+\bibitem{xix} Databall, Foundations XIX, local study 048, 2026.
+\bibitem{xxi} Databall, Foundations XXI, local study 050, 2026.
+\bibitem{xxii} Databall, Foundations XXII, local study 051, 2026.
+\end{thebibliography}
+\clearpage\appendix\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.65\linewidth]{forest.pdf}\\[4pt]
+\includegraphics[width=.65\linewidth]{diagnostic.pdf}
+\caption{Largest named improvement over XXII and first rotation, each at 4.4 seconds. The films also show the largest loss and second rotation. Rings identify estimates and lines connect them to truth. These selected examples illustrate errors.}
+\end{figure}
+\end{document}

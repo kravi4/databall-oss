@@ -1,0 +1,246 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{42}{Continuous possession recovery}{Databall Research Foundations XIII --- Temporal Basketball Intelligence and Continuous Possession Recovery}{Exploratory}
+\begin{abstract}
+Can a missing player's full path stay within five feet of truth for eight seconds? On 1,200 held-out synthetic possessions, the integrated model improved on the temporal specialist's continuity rate, moving from 16.56\% to 30.50\%. Its root mean squared error increased from 3.546 to 4.277 feet. The method helped more when defensive relationships broke down. A later ensemble reached 2.861 feet and 43.08\% continuous success on fresh draws from the same families. We separate the frozen comparison from two subsequent synthetic experiments, quantify uncertainty and show how identity ambiguity limits joint reconstruction.
+\end{abstract}
+\section{Decision and prior evidence}
+A missed defensive rotation can spoil an entire analysis of a screen. A reliable trajectory therefore needs both low mean error and controlled excursions. We would consider replacing the temporal specialist if the complete six-part system achieved RMSE below three feet and strictly more than 40\% continuous success. Neither condition held on the primary population. No result here authorizes NBA use.
+
+Study 041 \cite{previous} established a temporal estimator over five visible opponents. Its learned mixture predicts their offsets to an unseen player. We replayed the integrated model on the original 1,200 cases (5.686 feet, 2.53\%) and the specialist on a separate 1,200 (3.597 feet, 15.61\%). Saved predictions agreed within the programmed floating-point tolerance. Study 040 \cite{role} motivates testing correspondence explicitly. We add a geometric role estimate, a joint library of trajectories and an evaluation of event timing. These are observational predictions within a simulator.
+
+\section{F · Synthetic population}
+A court spans $94\times50$ feet. Ten players move at most 18 feet per second with bounded acceleration. Each accepted play supplies 40 ticks spaced 0.2 seconds apart. The simulated ball follows carriers and linear passes. Speeds, initial jitter and identities vary. The rejection step removes collisions below 1.5 feet, court exits and large ball displacements. Rejection changes the population, especially on unfamiliar actions. We preserve attempts rather than extrapolate to rejected paths.
+
+\clearpage
+\begin{center}
+\begin{tabular}{lrr}\toprule Source & Accepted & Rejected draws\\\midrule
+Ordinary development &7200&13443\\
+Difficult development &1800&1482\\
+Auxiliary rotations &3600&7209\\
+Validation &1200&5961\\
+Primary &1200&6904\\
+Difficult test &600&818\\\bottomrule
+\end{tabular}
+\end{center}
+Ordinary training varies transition, switch and cut flags within styles 0--4. Validation uses style 5. Both test populations use style 6, which includes an extra late cut and defensive rotation. The screen flag stays on. The challenge adds a fake, weak coupling to three opponents, and a brief unexpected reassignment. Independent random three-player rotations augment the retrieval library after development diagnostics. Families share mechanics and early movements. This is a shift in combinations, not an unseen sport.
+
+For each seed, rank only the difficult training examples by the frozen specialist's worst error. Exchange the last 1,200 ordinary training rows for the worst 1,200 of 1,800. Hold the training size at 7,200. Auxiliary library cases serve as reference paths. Exclude the query itself in development searches. The primary and adverse samples begin at 5,800,000 and 5,900,000. We checked exact track hashes across the 15,600 plays. Near duplicates across templates remain possible. Season, transaction and mechanism analyses have no support in synthetic windows.
+
+\section{A · When should a defender be trusted?}
+Mask before computing any observation. Infer the horizontal orientation and transition offset from initial ball location. Compare both lateral reflections against five nominal positions and their defensive offsets. Minimize squared distance over $5!$ mappings on each side, ignoring erased slots. This strong geometric prior is specific to the initial arrangement. It can fail on an inbound or unstructured transition.
+
+Let $b_t$ be the frozen temporal estimate, $o_t$ the initial opponent's current location and $a_t$ the training mean for the inferred role, clock and transition group. Regress the indicators of being within five feet of truth for $o$ and $a$ on displacement, velocity, acceleration, ball motion and disagreement. Apply a softmax to the two scores. Their weighted location, differences and motion become residual features. The mean prior does not require continued defensive contact. Reliability scores are predictive weights rather than verified assignments.
+
+\clearpage
+\section{B · Joint paths and ambiguous identities}
+Align each library path with the initial roles. On every fourth tick compute
+\[
+ d_k=\sum_{t,j}m_{tj}\|x_{tj}-L_{ktj}\|^2,\quad
+ w_k\propto\exp(-d_k/300-0.15c_k).
+\]
+Here $m$ indicates visibility, $L_k$ is a candidate play and $c_k$ counts candidate intersections within 1.5 feet of visible players across the window. Restrict normalization to twelve nearest plays before the collision penalty. The scale 300 has units of square feet. Subtract the smallest distance before exponentiation. The library search uses masked matrix products with cost linear in library length per query. Each branch shares one play across all hidden players. The single-player head uses the mean, dispersion and motion of these branches.
+
+With several disappearances select the branch closest to the weighted mean. This minimizes expected squared path loss among branches by expanding the square and dropping the shared variance term. For $k$ completely erased teammates there are $k!$ equally plausible labels under exchangeability. Draw an ordering for each seed. This preserves coherent motion but incurs large labeled errors. Ground truth never chooses a branch. The joint decoder is evaluated separately because the specialist requires nine visible players.
+
+\section{C · Protecting the worst tick}
+For each role solve $(Z^\top Z+100I)B=Z^\top(Y-b)$ for a two-axis correction. Clip feature entries to $[-3,3]$ and each correction to eight feet. The base head uses clock, temporal estimate and its velocity. For C, refine the ridge estimate with one shuffled Adam pass, batches of 192 and step size 0.028. With $e_t=\|\hat y_t-y_t\|$ and ordered errors from largest to smallest, use
+\[
+ \overline{e^2}+0.65\left[0.5\log\sum_t \exp(2e_t)
+ +\tfrac14\sum_{j=1}^4e_{(j)}\right]+3\sigma((e_{(1)}-5)/0.65)+0.2P .
+\]
+The first tail term is between the maximum and the maximum plus $0.5\log40$. The second estimates upper-decile risk. $P$ sums mean squared excess step length over 3.6 feet and mean squared shortfall in opponent separation below 1.5 feet. The optimization uses numeric feet, with coefficients absorbing differences in units. Smoothing follows refinement. Three partial objectives isolate the smooth maximum, tail and sigmoid contributions with the physics term retained.
+
+\clearpage\section{D · Tactical changes}
+A multivariate ridge model predicts six overlapping scripted states from ball, clock and aligned visible displacements, including offline context within four ticks. With emissions $u_t$ clipped to the unit interval, infer soft state $h_t$ recursively as
+\[
+ h_0=u_0,\quad h_t=\operatorname{clip}_{[0,1]}(0.6u_t+0.4h_{t-1}T).
+\]
+Fit $T$ by ridge regression from adjacent development labels. The penalties are 40 for emissions and one for transitions. Feed levels, three-tick changes and opponent-distance interactions to the regression. Labels are available for fitting and scoring only. Mismatch here denotes a change from original assignment. The screen label is a scheduled interval, not measured contact.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Script & Accuracy & True starts & Matched & Lag (s)\\\midrule
+Screen &89.1\%&1200&1175&0.204\\
+Trap &73.5\%&1200&1083&0.341\\
+Rotation &78.7\%&1366&1142&0.314\\
+Cut &88.3\%&600&507&0.155\\
+Mismatch &74.4\%&1200&926&0.379\\
+Breakdown &92.8\%&352&27&0.148\\\bottomrule
+\end{tabular}
+\end{center}
+Average across three seeds and round counts. Choose thresholds by frame F1 on the first 600 validation plays. Match starts greedily to the nearest unused onset within five ticks. Absolute lag conditions on matching. Breakdown frame accuracy conceals poor recall. The model calls 139 starts and matches only 27. Even for screens it calls roughly 1,585 starts.
+
+\section{E · Uncertainty and revision}
+The offline residual head uses local curvature, longer differences and deviations from the temporal mean. Smooth toward adjacent estimates with weight clipped between 0.10 and 0.75 based on correction size. Split the first validation half by median risk (disagreement plus neighbor dispersion). In each bin minimize MSE plus five times the failed-path rate across ABCDEF, ABCDE and the specialist. Both bins chose ABCDE for every seed.
+
+For probability scoring, recenter each neighbor on the full prediction with half its deviation from the branch mean. A single branch choice spans the trajectory. Add independent Gaussian noise with axis scale $s$ equal to 0.65 plus 0.45 times neighbor dispersion and 0.25 times absolute specialist disagreement, capped at twelve feet. This approximation ignores residual dependence conditional on branch.
+
+\clearpage\section{Evaluation contract}
+From the other 600 validation cases take the 541st smallest maximum absolute coordinate error divided by $s$. Multiply that factor by $s$ for a nominal 90\% simultaneous band around the point estimate. Distribution shift removes an exchangeability guarantee. Score the Gaussian mixture by negative log density divided by 80 coordinates and the energy score by twenty sampled pairs:
+\[
+ \mathrm{ES}=\mathbb E\,d(X,y)-\tfrac12\mathbb E\,d(X,X'),\qquad
+ d(X,y)^2=\tfrac1{40}\sum_t\|X_t-y_t\|^2.
+\]
+The primary scores were 2.795 feet and 2.131 nats per coordinate for energy and log loss respectively. Simultaneous coverage reached 84.33\% at 15.31 feet mean width. The difficult sample yielded 4.321 feet, 2.810 nats, 60.00\% and 17.70 feet. These intervals undercovered both groups.
+
+For a play with hidden set $H$ define $M=|H|^{-1}\sum_{it\in H} e_{it}^2$. RMSE takes the square root after averaging $M$ over cases and seeds. ADE averages distance and FDE averages last hidden error per missing player. Hit counts points at most five feet away. Whole requires $\max_H e_{it}\le5$. For example, one six-foot miss among 39 perfect points yields RMSE $6/\sqrt{40}=0.949$ feet, 97.5\% hit and zero whole success. Viol. counts hidden points outside court or over the speed bound with 0.01 tolerance. First measures seconds until failure, censored at the window length. Tables give distances in feet and rates in percent.
+
+Each window erases one slot for all forty ticks, balanced across ten labels. Seeds 17, 27 and 41 share cases. The two frozen comparators and architecture-specific refits receive identical test inputs. The refitted integrated model retains its first 5,000 cases and 96 update steps per seed after assignment fitting. The temporal refit uses all 7,200 for six epochs. These are native recipes on a shared pool, with unequal compute. The residual heads share frozen temporal estimates. The base includes a learned correction. Single letters add one treatment, prefixes are cumulative, and five-letter rows omit one treatment. Lower distance and violation rates are better. Later first errors are better.
+
+Resample 1,200 possession blocks 10,000 times retaining the seed cluster. Intervals describe variation across synthetic draws conditional on fitted weights and family mix. A binomial proportion at this size has a worst-case standard error near 1.44 percentage points under independence. We make no familywise discovery claims across exploratory comparisons.
+
+\clearpage\section{Primary experiment}
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+Temporal & 3.546 & 2.632 & 2.928 & 86.45 & 16.56 & 3.65 & 5.05\\
+nearest & 8.290 & 4.968 & 10.068 & 77.90 & 28.25 & 0.00 & 5.46\\
+base & 3.706 & 2.719 & 3.683 & 84.74 & 16.25 & 3.41 & 5.12\\
+A & 4.043 & 2.859 & 4.336 & 82.34 & 17.33 & 3.45 & 5.25\\
+B & 3.807 & 2.654 & 3.946 & 86.46 & 35.86 & 1.30 & 6.07\\
+C & 3.733 & 2.744 & 3.703 & 84.66 & 16.39 & 3.33 & 5.13\\
+D & 3.716 & 2.749 & 4.089 & 84.31 & 14.53 & 3.33 & 5.16\\
+E & 3.568 & 2.669 & 3.564 & 85.67 & 23.44 & 1.30 & 5.36\\
+AB & 3.710 & 2.607 & 4.070 & 85.86 & 34.28 & 1.46 & 6.06\\
+ABC & 3.842 & 2.699 & 4.318 & 85.25 & 35.03 & 1.33 & 6.10\\
+ABCD & 3.818 & 2.702 & 4.550 & 85.27 & 32.36 & 1.33 & 6.07\\
+ABCDE & 3.789 & 2.725 & 4.478 & 85.82 & 35.42 & 0.50 & 6.11\\
+F & 4.066 & 3.011 & 4.323 & 81.72 & 13.47 & 2.40 & 4.97\\
+All six & 4.277 & 3.045 & 5.377 & 82.37 & 30.50 & 0.41 & 6.03\\
+BCDEF & 4.141 & 2.972 & 4.675 & 83.38 & 36.33 & 0.37 & 6.07\\
+ACDEF & 4.305 & 3.157 & 5.839 & 78.54 & 12.64 & 1.13 & 5.31\\
+ABDEF & 4.393 & 3.145 & 5.553 & 81.37 & 28.06 & 0.33 & 5.94\\
+ABCEF & 4.422 & 3.109 & 5.416 & 82.13 & 32.03 & 0.37 & 6.02\\
+ABCDF & 4.347 & 3.070 & 5.577 & 81.99 & 28.36 & 0.92 & 5.97\\
+ABDEFmax & 4.288 & 3.047 & 5.410 & 82.15 & 29.72 & 0.41 & 6.01\\
+ABDEFtail & 4.304 & 3.063 & 5.472 & 82.00 & 29.25 & 0.38 & 6.00\\
+ABDEFsoft & 4.305 & 3.071 & 5.426 & 82.06 & 29.42 & 0.37 & 5.99\\
+route & 3.789 & 2.725 & 4.478 & 85.82 & 35.42 & 0.50 & 6.11\\
+Sprint 12 & 5.615 & 4.274 & 4.612 & 69.37 & 2.39 & 5.02 & 2.34\\
+Refit 12 & 5.679 & 4.340 & 4.677 & 69.31 & 2.31 & 5.58 & 2.42\\
+Refit T & 3.476 & 2.582 & 2.776 & 86.92 & 17.39 & 3.21 & 5.09\\
+center & 28.445 & 27.217 & 31.913 & 0.84 & 0.00 & 0.00 & 0.01\\
+\bottomrule\end{tabular}}\end{center}
+The full head raised continuity by 13.94 percentage points relative to the frozen temporal specialist (paired 95\% interval 11.08 to 16.75), while RMSE increased by 0.731 feet (0.604 to 0.851). Compared with the frozen integrated model, error fell by 1.338 feet. Of 1,200 possessions, 419 passed for at least one fit and 308 for all three. The routed model reached 35.42\% at 3.789 feet. Both objectives remained open.
+
+\clearpage\section{Adverse experiment}
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+Temporal & 8.745 & 6.071 & 13.284 & 58.69 & 0.06 & 3.93 & 4.26\\
+nearest & 6.776 & 4.811 & 8.654 & 70.73 & 20.17 & 0.00 & 4.94\\
+base & 8.444 & 5.865 & 12.974 & 59.16 & 0.06 & 3.88 & 4.29\\
+A & 7.954 & 5.504 & 12.194 & 60.01 & 0.11 & 3.11 & 4.36\\
+B & 6.905 & 4.836 & 10.420 & 65.84 & 5.67 & 1.76 & 4.77\\
+C & 8.436 & 5.870 & 12.959 & 59.15 & 0.06 & 3.83 & 4.29\\
+D & 8.397 & 5.820 & 12.965 & 59.25 & 0.06 & 3.98 & 4.29\\
+E & 8.450 & 5.879 & 13.003 & 59.35 & 0.06 & 2.15 & 4.34\\
+AB & 6.920 & 4.816 & 10.454 & 65.62 & 5.50 & 1.40 & 4.79\\
+ABC & 6.837 & 4.778 & 10.287 & 66.15 & 6.78 & 1.36 & 4.83\\
+ABCD & 6.856 & 4.798 & 10.366 & 65.41 & 4.17 & 1.41 & 4.78\\
+ABCDE & 6.886 & 4.837 & 10.419 & 65.43 & 4.72 & 0.74 & 4.80\\
+F & 7.200 & 5.217 & 11.722 & 60.16 & 0.00 & 2.72 & 4.33\\
+All six & 6.386 & 4.478 & 9.801 & 69.20 & 13.11 & 0.69 & 5.11\\
+BCDEF & 6.441 & 4.549 & 9.798 & 68.67 & 11.94 & 0.91 & 5.06\\
+ACDEF & 7.054 & 4.816 & 11.568 & 66.64 & 4.17 & 1.11 & 4.81\\
+ABDEF & 6.307 & 4.429 & 9.708 & 69.87 & 13.17 & 0.72 & 5.14\\
+ABCEF & 6.519 & 4.575 & 9.850 & 68.62 & 12.83 & 0.70 & 5.06\\
+ABCDF & 6.368 & 4.454 & 9.747 & 69.31 & 12.50 & 1.19 & 5.11\\
+ABDEFmax & 6.383 & 4.466 & 9.836 & 69.22 & 13.33 & 0.73 & 5.14\\
+ABDEFtail & 6.376 & 4.457 & 9.847 & 69.39 & 13.06 & 0.70 & 5.15\\
+ABDEFsoft & 6.373 & 4.459 & 9.794 & 69.35 & 13.33 & 0.71 & 5.15\\
+route & 6.886 & 4.837 & 10.419 & 65.43 & 4.72 & 0.74 & 4.80\\
+Sprint 12 & 8.743 & 6.726 & 10.590 & 51.23 & 0.00 & 5.71 & 2.05\\
+Refit 12 & 8.885 & 6.840 & 10.692 & 51.15 & 0.00 & 6.09 & 2.08\\
+Refit T & 8.875 & 6.166 & 13.434 & 58.42 & 0.06 & 3.54 & 4.26\\
+center & 27.360 & 26.213 & 30.421 & 0.93 & 0.00 & 0.00 & 0.01\\
+\bottomrule\end{tabular}}\end{center}
+Under weaker defensive coupling the mined head reduced RMSE to 6.386 feet from 8.745 for the specialist. Removing mining cost 0.500 feet and 8.39 percentage points of continuity here. The same treatment harmed ordinary recovery. The router missed this reversal. A deployment rule would have to recognize when defender information fails.
+
+\clearpage\section{B and E · Joint and returning players}
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+same1 & 9.200 & 5.647 & 11.585 & 72.03 & 19.17 & 0.00 & 4.55\\
+same2 & 16.277 & 12.384 & 15.618 & 39.19 & 1.53 & 0.00 & 1.72\\
+mixed2 & 9.588 & 5.953 & 11.981 & 71.31 & 3.33 & 0.00 & 3.43\\
+same3 & 18.084 & 14.648 & 16.882 & 27.54 & 0.14 & 0.00 & 0.43\\
+mixed3 & 14.479 & 10.416 & 14.608 & 48.28 & 0.00 & 0.00 & 1.23\\
+same4 & 19.430 & 16.199 & 18.394 & 21.75 & 0.00 & 0.00 & 0.09\\
+mixed4 & 16.328 & 12.471 & 15.658 & 38.17 & 0.00 & 0.00 & 0.54\\
+same5 & 19.630 & 16.583 & 18.368 & 19.05 & 0.00 & 0.00 & 0.02\\
+mixed5 & 17.683 & 14.037 & 16.820 & 30.92 & 0.00 & 0.00 & 0.13\\
+causal & 6.866 & 4.084 & 9.594 & 77.80 & 25.42 & 3.30 & 3.72\\
+offline & 6.415 & 4.163 & 8.481 & 79.50 & 29.58 & 1.35 & 3.78\\
+\bottomrule\end{tabular}}\end{center}
+These are the first 240 primary cases. Same denotes one team, mixed alternates sides, and digits count absent players. These rows use the joint library alone. The labeled estimate is a coherent representative with randomized identity for erased teammates. A zero violation rate can coexist with attribution failure.
+
+For the interior gap at ticks 8 through 31, match known initial roles on every third visible tick. The causal stream recomputes the library mean using only the available prefix. The offline stream includes return observations. Both use the same unpenalized distance weights here. Censoring occurs at 4.8 seconds. The offline result improved whole success but increased ADE. Masked target perturbation preserved offline estimates. Changing future frames preserved the tested causal prefix. Across 72 complete absences the largest prediction difference after roster permutation was below 0.000008 feet.
+\renewcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.64\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\plot{forest}{First primary window, 4.4 seconds. Red rings identify predictions. Segments connect estimates with truth solely for visualization.}
+
+\clearpage\section{Recovery experiment after the primary miss}
+\renewcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\plot{diagnostic}{First weak-coupling case, 4.4 seconds. A movement toward help can make the early defender relationship misleading.}
+
+We froze a follow-up after seeing aggregate misses. Generate 3,600 development variants with a randomized wing cut and three-player reassignment (19,780 rejected draws). Combine with 1,200 ordinary training plays. Starting from each specialist, run three AdamW epochs at 0.0015 with batches of 128 and coordinate MSE plus 0.75 times mean worst-decile distance. Compute a library mean $u$ after adding the new variants. Limit its pull on the adapted estimate $a$ by
+\[
+ c=a+0.65(u-a)\min(1,3/\|u-a\|).
+\]
+Use a unit multiplier at zero, then smooth with weights $(1,2,1)/4$ and replicated edges. The maximum adjustment before smoothing is 1.95 feet. Evaluate 1,200 new style 6 cases starting at 8,100,000 (6,842 rejects).
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+Sprint 12 & 5.642 & 4.281 & 4.682 & 69.27 & 2.00 & 4.88 & 2.34\\
+Temporal & 3.642 & 2.670 & 3.048 & 85.96 & 14.92 & 3.84 & 4.99\\
+full & 4.390 & 3.113 & 5.569 & 81.66 & 28.89 & 0.43 & 5.97\\
+adapt & 3.267 & 2.487 & 2.504 & 88.75 & 22.44 & 3.48 & 5.28\\
+blend & 3.015 & 2.392 & 2.530 & 91.45 & 36.28 & 0.89 & 5.96\\
+\bottomrule\end{tabular}}\end{center}
+The blend improved on the temporal control by 0.627 feet and 21.36 percentage points. At 3.015 feet and 36.28\% it missed both targets. No original test case entered training.
+
+\clearpage\section{Final exploratory ensemble}
+After that miss, freeze one last experiment. Average the three adapted estimates across both lateral orientations, undoing each reflection. Apply the bounded correction and smoothing. When the offense is missing, substitute the ball position if all visible attackers are over 0.02 feet from it, ball second difference exceeds 0.005 feet and estimated distance to the ball is below six feet. Edge replication is used at endpoints. This is a simulator-specific carrier proxy. It assumes unusually precise ball observations.
+
+We sampled 1,200 fresh windows starting at 8,900,000 (7,402 rejects). Across all experiments we checked 237,600 track hashes over 21,600 accepted plays. This panel averages predictions before scoring. Blend averages individually corrected seed estimates. Aug averages reflected predictions before correction. Smooth applies the bounded correction and filter to Aug. Final adds the carrier proxy.
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+Sprint 12 & 5.611 & 4.208 & 4.485 & 69.65 & 2.17 & 4.92 & 2.38\\
+Temporal & 3.542 & 2.571 & 2.905 & 86.92 & 17.58 & 3.15 & 5.14\\
+blend & 2.939 & 2.318 & 2.442 & 92.40 & 41.25 & 0.71 & 6.13\\
+aug & 3.120 & 2.317 & 2.360 & 90.00 & 26.92 & 2.75 & 5.50\\
+smooth & 2.938 & 2.322 & 2.431 & 92.43 & 41.67 & 0.70 & 6.13\\
+final & 2.861 & 2.160 & 2.184 & 92.63 & 43.08 & 1.05 & 6.17\\
+\bottomrule\end{tabular}}\end{center}
+The final estimate passed 517 windows. Its RMSE was 2.861 feet (pointwise 95\% bootstrap interval 2.786 to 2.938), with 43.08\% continuity (40.25 to 45.92\%). The paired reduction against the temporal ensemble was 0.681 feet (0.624 to 0.738), and continuity rose by 25.50 percentage points (22.50 to 28.50). The carrier rule changed 3,807 points. Even before substitution, Smooth achieved 2.938 feet and 41.67\%. Substitution increased the violation rate from 0.70\% to 1.05\%.
+
+\clearpage\section{Decision and reproducibility}
+\subsection{What the ball cue changes}
+Smoothing alone passed 500 of 1,200 windows. The carrier rule gained 17 net successes. It can put the missing player exactly on a simulated ball during a dribble, which a practical optical sensor would rarely observe. For a possession-level decision, prefer the smoother until a separately measured ball signal supports the extra rule. It already cleared both exploratory point targets with fewer speed and boundary violations.
+
+\subsection{Limits on comparison}
+The three evaluation panels answer different questions. The first averages per-seed losses. The final one scores averaged predictions, which can cancel opposite errors. The paired ensemble comparison uses the same pooling convention for each control. The upper tail remains important even when mean distance falls. On the final draw 683 paths failed the strict criterion. A model should retain ambiguity when a second teammate disappears rather than attach a confident name to a sampled trajectory.
+
+\subsection{Next independent test}
+Retain the ensemble as an exploratory candidate for complete single-slot disappearance. The six-part primary system missed both goals. Repeated exposure to this simulator family makes the later trials exploratory even with fresh seeds. Next freeze a different play generator, decouple ball and body, and evaluate multi-player recovery with identity anchors. No provider data, spending or external release was involved. Simulated identity uncertainty must not be interpreted as evidence about real individuals.
+
+The Sprint 13 register lists commands, exact checks and costs on local Apple M2 Max CPU. Full evaluation took 24.57 wall seconds including both panels and all controls after feature caching. The last test took 25.05 seconds including generation. These are batch measurements, not live latency benchmarks.
+\begin{thebibliography}{9}
+\bibitem{previous} Databall. Dynamic defensive intelligence and robust basketball world models. Study 041. Local working paper.
+\bibitem{role} Databall. Relational basketball world models. Study 040. Local working paper.
+\end{thebibliography}
+\end{document}

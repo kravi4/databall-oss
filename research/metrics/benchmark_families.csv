@@ -1,0 +1,12 @@
+condition,question,holdout,primary,safety,scope
+box,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+advanced,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+adjusted,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+incumbent,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+structured only,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+no spatial,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+no history,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+no counterexample search,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+no uncertainty,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+full,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed
+expert,same blinded questions,connected game-series-creator component,verified recall at matched coverage,zero fabricated citations,proposed

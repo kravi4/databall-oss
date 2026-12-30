@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{53}{The value of seeing both players}{Databall Research Foundations XXIV --- Basketball Observability, Information Requirements and Continuous Possession Recovery}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+With both names and positions known at the start, one further sighting of both players every second recovered 1,131 of 1,200 synthetic possessions offline. Seven additional sightings were enough on point estimates, but rotation recovery was uncertain. Identity swaps at ten percent of observation times reduced one-second recovery from 94.25 to 42.00 percent. We recommend measuring reliable observation gaps before increasing generator capacity. These results describe a controlled simulation, not broadcast accuracy.
+\end{abstract}
+\section{A. The decision and population}
+How much position evidence must a video extractor deliver for an analyst to trust both names throughout eight seconds? On exposed K the frozen XXIII replay reproduced 49.17 percent single continuity, 80.61 percent pair named accuracy, 24.25 percent pair continuity and zero complete pair rotations. We preserve the prior controls \cite{xxi,xxii,xxiii}.
+
+Simulator L independently samples 1,200 rosters from seeds 524000 through 525199. Each provides five earlier plays and one query. Home positions, speed limits and initial matchups persist. Players accelerate along staggered cuts. Screens, feints, double teams, successive changes of responsibility, help and breakdowns disturb geometrical matching. Targets and actual defenders can diverge because speed and inertia constrain pursuit. The ball switches handlers on a schedule. All 7,200 plays regenerated identically and had distinct arrays. There was no attrition.
+
+\exhibit{Frozen pair controls on the same 40 five-Hz ticks}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Common\\\midrule
+XXI & 29.33 & 79.11 & 8.30 & 0.00 & 78.98 & 29.33\\
+XXII & 28.33 & 80.23 & 7.38 & 0.00 & 79.81 & 28.25\\
+XXIII & 30.33 & 80.01 & 7.59 & 0.00 & 79.55 & 30.08\\
+\bottomrule\end{tabular}}}
+
+Each control sees the same eight earlier observations and five support plays. Freeze the two missing names from the same team for the entire query. The control grid takes odd ticks at 10 Hz. To compare at all ticks we linearly fill intermediate frames and repeat the last estimate. Common denotes whole success on the 64 timestamps outside the entire half-second acquisition grid, using these expanded predictions.
+
+\clearpage
+\section{D. Observation budget}
+For each name and tick let $e=\|\hat x-x\|_2$ in feet. Whole requires every unrevealed point of both original names within five feet. Named averages point hits. Feet reports pooled radial RMSE. Rotation restricts whole success to 233 successive rotations. IDF1 chooses the higher valid-match count at each frame, breaking ties by capped squared distance, then maximizes consistent counts over two global permutations. The primary metrics forbid relabeling. Rates are percentages.
+
+\exhibit{Uniform additional pair observations, excluding revealed ticks}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Common\\\midrule
+u1 & 0.00 & 41.04 & 7.95 & 0.00 & 40.48 & 0.00\\
+u2 & 0.00 & 47.85 & 6.78 & 0.00 & 47.20 & 0.00\\
+u3 & 1.75 & 74.54 & 4.51 & 0.00 & 73.87 & 1.75\\
+u4 & 16.83 & 90.96 & 3.10 & 12.45 & 90.46 & 16.92\\
+u5 & 28.83 & 94.93 & 2.45 & 18.03 & 94.53 & 29.17\\
+u6 & 49.17 & 97.53 & 1.92 & 31.76 & 97.19 & 50.33\\
+u7 & 69.58 & 98.99 & 1.60 & 52.36 & 98.76 & 70.17\\
+u8 & 94.25 & 99.90 & 1.16 & 82.40 & 99.73 & 94.92\\
+u9 & 94.33 & 99.90 & 1.06 & 82.83 & 99.71 & 95.25\\
+u10 & 93.50 & 99.90 & 1.06 & 84.98 & 99.74 & 94.92\\
+u11 & 96.00 & 99.94 & 0.94 & 86.27 & 99.81 & 96.33\\
+u12 & 96.00 & 99.94 & 0.85 & 88.41 & 99.81 & 96.83\\
+u13 & 96.92 & 99.96 & 0.78 & 87.98 & 99.86 & 97.33\\
+u14 & 97.17 & 99.96 & 0.73 & 95.71 & 99.91 & 98.17\\
+u15 & 97.83 & 99.97 & 0.59 & 91.85 & 99.88 & 98.08\\
+u16 & 100.00 & 100.00 & 0.37 & 100.00 & 99.97 & 100.00\\
+\bottomrule\end{tabular}}}
+
+At budget $m$, observe both positions at time zero and at half-second ticks $\mathrm{round}(16j/m)$ for $j=1,\ldots,m$, using ties to even. Thus seven involves both one and one-and-a-half second gaps. Eight gives exactly one second. The eight-fix arm evaluates 172,800 hidden player points. For a gap from $s$ to $u$, linear interpolation minimizes integrated squared velocity subject to fixed endpoints by Cauchy--Schwarz. The estimate at $t$ is
+\[
+ \hat x_t=x_s+(x_u-x_s)(t-s)/(u-s).
+\]
+For example, moving from 10 to 18 feet yields 14 halfway through. An out-and-back detour may instead place the player at 20, failing the whole possession on one six-foot miss. Four observations pass the named threshold but only 202 entire possessions survive. Rounding makes successive grids nonnested. Additional observations do not mathematically guarantee improvement.
+
+\clearpage
+\section{B and C. How much do perfect labels buy?}
+\exhibit{Geometric and tactical probes at ten Hz without position fixes}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Common\\\midrule
+XXIII & 30.08 & 79.94 & 7.59 & 0.00 & 79.49 & 30.08\\
+static & 32.08 & 79.85 & 8.03 & 0.00 & 79.47 & 32.08\\
+dynamic & 25.25 & 78.01 & 7.87 & 0.00 & 77.58 & 25.25\\
+estimated & 21.50 & 79.44 & 8.03 & 0.00 & 79.03 & 22.67\\
+links & 28.58 & 82.45 & 7.06 & 0.00 & 82.16 & 28.58\\
+class & 31.00 & 80.18 & 7.45 & 0.00 & 79.76 & 31.17\\
+time & 25.25 & 79.73 & 7.35 & 0.00 & 79.29 & 25.25\\
+actor & 26.42 & 80.40 & 7.77 & 0.00 & 80.00 & 26.50\\
+timed & 31.00 & 81.13 & 7.15 & 0.00 & 80.71 & 31.00\\
+joint & 31.17 & 80.69 & 7.69 & 0.00 & 80.30 & 31.17\\
+shift & 31.83 & 81.30 & 7.00 & 0.00 & 80.88 & 32.08\\
+wrong & 26.83 & 78.89 & 8.05 & 0.00 & 78.49 & 26.83\\
+missing & 31.67 & 80.52 & 7.62 & 0.00 & 80.13 & 31.67\\
+both & 28.58 & 82.33 & 7.08 & 0.00 & 82.03 & 28.58\\
+\bottomrule\end{tabular}}}
+
+Static retains a counterpart. Dynamic allows changes under the prior path bank. Estimated and links use the same geometric decoder with predicted and true responsibilities. For an erased defender, take the visible attacker's location and shift up to 2.9 feet toward the rim. For an erased attacker, average assigned defenders and shift away. If no assignment exists, use XXIII. Multiple defenders can share a player. Only role indices cross the oracle boundary. No target coordinates enter that graph. Estimated labels originate on the coarser grid, which can also contribute to the gap.
+
+On common ticks true assignments gained 5.92 percentage points over inferred ones, paired 95 percent interval [4.42, 7.50]. This is the value of the substitution under one decoder. Neither recovered a complete rotation. Role changes occur before actual defenders can cross the court.
+
+Class supplies event presence across the window. Time switches to the dynamic path inside any annotated interval. Actor uses the per-name activity mask. Timed weights switches and rotations by 0.85 and screen, cut or recovery by 0.15. Joint additionally restricts weights to active names. Recovery flags all defenders. Actor masks convey activity times and are not pure identity-only instruments. Shift delays labels by half a second. Wrong exchanges switch and trap, rotation and help. Missing drops every other roster's labels. Both uses true links during events and joint elsewhere.
+
+Joint lost 0.92 points against static on common ticks, interval $[-1.50,-0.33]$. In screen, cut, switch, trap, rotation, help, breakdown and recovery order, isolated time gates recovered 385, 328, 383, 351, 385, 356, 366 and 303 plays. Removing each channel from timed recovered 372, 373, 374, 372, 372, 372, 372 and 383. Zero coefficients and overlapping intervals explain some ties. The gates are diagnostics, not optimal uses of knowledge.
+
+\clearpage
+\section{D continued. Scheduling and measurement errors}
+\exhibit{Whole recovery on identical 64-tick targets by budget}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Fixes & Uniform & Risk & Event & Random & Noise & Swap & Repair\\\midrule
+2 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00\\
+4 & 16.92 & 14.75 & 16.00 & 1.08 & 12.17 & 11.67 & 11.83\\
+6 & 50.33 & 40.42 & 44.92 & 10.25 & 46.00 & 29.58 & 33.67\\
+7 & 70.17 & 71.17 & 75.92 & 19.92 & 62.08 & 35.33 & 49.75\\
+8 & 94.92 & 92.00 & 92.83 & 32.83 & 87.58 & 42.25 & 65.83\\
+10 & 94.92 & 94.75 & 97.50 & 60.42 & 86.42 & 34.92 & 67.25\\
+12 & 96.83 & 98.08 & 99.42 & 82.75 & 93.50 & 27.92 & 72.75\\
+16 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 & 21.67 & 79.67\\
+\bottomrule\end{tabular}}}
+
+Each policy gets the same count including the terminal sighting. Random draws other slots without replacement. Risk scores five-tick blocks by mean static versus dynamic disagreement divided by eight feet and clipped at one. Event uses inferred probability of abnormal play. Starting from both endpoints, greedily add the tick maximizing distance to a chosen tick times one plus score. These schedules require offline evidence and cannot be treated as live acquisition policies. Event and risk first meet all targets at seven additional sightings. Random needs eleven.
+
+Noise adds independent one-foot standard deviation per axis at each new sighting, leaving the starting observation exact. At eight fixes it loses 7.33 points on common ticks, interval $[-9.00,-5.67]$. On the full hidden panel it still recovers 86.67 percent. The swap experiment exchanges names independently with probability 0.1 per paired fix. Neither the swapped nor repaired sequence clears all thresholds at any tested count. At eight, repair improves whole recovery to 65.67 percent but RMSE is 8.45 feet and rotation recovery only 45.92 percent. Do not infer combined error robustness from separate interventions.
+
+\section{E. Returns and timing}
+Retrospective identity repair minimizes summed squared travel over the two possible permutations of each sighting. For state $j$ use
+\[
+ V_t(j)=\min_i\{V_{t-1}(i)+\|X_t^j-X_{t-1}^i\|_F^2\}.
+\]
+Backtrack from the cheapest terminal state. Complexity is linear in observation count for a pair. Crossings can defeat this cost. Guided bridges add interpolated anchor residuals to XXIII. They first pass at ten. Correcting the combined oracle path the same way never passes, consistent with abrupt changes in the prior.
+
+\clearpage
+\exhibit{Endpoint, latency and camera tests on all hidden points}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Common\\\midrule
+initial & 0.00 & 21.14 & 17.90 & 0.00 & 21.50 & 0.00\\
+last & 0.00 & 22.77 & 16.22 & 0.00 & 22.92 & 0.00\\
+u1 & 0.00 & 41.04 & 7.95 & 0.00 & 40.48 & 0.00\\
+live4 & 0.00 & 45.35 & 7.71 & 0.00 & 44.99 & 0.00\\
+lag4 & 0.00 & 67.41 & 5.41 & 0.00 & 66.98 & 0.00\\
+u4 & 16.83 & 90.96 & 3.10 & 12.45 & 90.46 & 16.92\\
+live8 & 0.00 & 76.56 & 4.31 & 0.00 & 76.01 & 0.00\\
+lag8 & 46.58 & 99.00 & 1.72 & 33.05 & 98.67 & 46.75\\
+u8 & 94.25 & 99.90 & 1.16 & 82.40 & 99.73 & 94.92\\
+live16 & 41.58 & 97.81 & 2.21 & 31.33 & 97.30 & 41.58\\
+lag16 & 100.00 & 100.00 & 0.37 & 100.00 & 99.97 & 100.00\\
+u16 & 100.00 & 100.00 & 0.37 & 100.00 & 99.97 & 100.00\\
+camera & 6.25 & 64.92 & 7.50 & 6.44 & 64.62 & 6.58\\
+\bottomrule\end{tabular}}}
+
+Initial and last hold a single position forward or backward. The first uniform arm connects both endpoints. Live holds the latest observation. Lag interpolates only if the next sighting is at most five ticks ahead. Perturbing future fixes preserved earlier predictions outside that allowance. Live never passes. Lag first passes at 14 fixes, with 77.00 percent whole and 59.23 percent rotation success. This is a limitation of a hold baseline, not an impossibility result for prediction.
+
+A simulated camera follows the ball with a capped pan. The crop extends 20 feet horizontally and 22 vertically from its center. Nearby players aligned within 1.7 horizontal feet and six vertical feet can block a sighting. Count a half-second slot only if both names are visible. Assume a known start, interpolate between sightings and hold after the last. This yielded 5.59 fixes on average, 70 queries with none and just 75 complete plays. The camera is a proxy. Pixel detection, actual camera cuts, asynchronous sightings and player recognition require separate validation.
+
+\section{F. Conditional uncertainty}
+Use a Brownian prior per axis with diffusion $D$ equal to mean squared K coordinate increments divided by 0.2 seconds. Conditioning a Gaussian increment at $t$ on the total increment at $T$ subtracts $(Dt)^2/(DT)$ from $Dt$. The resulting bridge variance is $v=Dt(T-t)/T$. Simulate 128 residual paths for each of 24 rosters by subtracting the linear endpoint trend from Gaussian walks. At one-second spacing the analytic and simulated mean variances are 1.310 and 1.307 square feet per axis. The observed residual mean square is 0.610.
+
+The marginal differential entropy in bits relative to feet is $\log_2(2\pi e v)/2$. Averaged on common ticks it falls from 2.628 to 2.196 bits per axis when increasing four to eight fixes. This 0.432-bit difference estimates conditional information under the specified prior for a randomly selected timestamp, not joint trajectory entropy. Nominal 90 percent radial regions cover 81.65 and 96.41 percent respectively. The prior is miscalibrated.
+
+\clearpage
+\section{Ambiguity, uncertainty and decision}
+A separate controlled example holds all observable inputs and endpoints fixed and varies one hidden ordinate as $25\pm6\sin^2(\pi t/80)$ feet. The two equally likely detours differ by 12 feet at midpoint. No single estimate can be within five feet of both. The midpoint sign carries one bit of uncertainty and a noiseless midpoint sighting resolves it. Ten thousand conditional draws gave variance 36 square feet. This example proves ambiguity in a constructed family only.
+
+Resample entire rosters with replacement 5,000 times, preserving pairs across arms. For each uniform count take the smallest of the margins over 0.65 whole, 0.90 named, 0.50 rotation, 0.90 IDF1 and $(2.5-\mathrm{RMSE})/2.5$. Require positive margins. As a sensitivity check take the lower $0.05/16$ quantile of the bootstrap minimum. This approximates simultaneous one-sided protection across budgets. It is not an exact guarantee, particularly near perfect samples. Auxiliary contrasts use descriptive 95 percent intervals.
+
+Seven fixes yield 835 complete plays and 122 complete rotations. The rotation interval [46.09, 58.85] percent straddles the cutoff. Eight yield 1,131 plays [92.92, 95.50] percent and 192 rotations [77.37, 87.11] percent. The adjusted minimum margin rises from $-0.066$ to $0.096$. The paired common-tick gain over XXIII is 64.83 points [62.08, 67.58]. Inputs differ intentionally. A rough 80 percent power threshold at two-sided five percent is 2.8 paired standard errors, approximately four points for this contrast.
+
+\subsection{Verification and next test}
+We reconciled 211 saved panels, checked hidden-only scoring and locked inputs before a single L run. Seeds 17, 27 and 41 govern irregular selection, noise and swaps, with budget offsets. A clock import collision was fixed during smoke testing. A scalar serialization failure was repaired on saved results without repeating evaluation. Local CPU scoring took 27.84 seconds. No training, NBA data, publication or deployment occurred. Measure reliable identity and observation gaps on authorized video before relying on this synthetic threshold for any basketball decision.
+
+\begin{thebibliography}{9}
+\bibitem{xxi} Databall. Foundations XXI, local study 050, 2026.
+\bibitem{xxii} Databall. Foundations XXII, local study 051, 2026.
+\bibitem{xxiii} Databall. Foundations XXIII, local study 052, 2026.
+\end{thebibliography}
+\clearpage\appendix\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.65\linewidth]{forest.pdf}\\[4pt]
+\includegraphics[width=.65\linewidth]{diagnostic.pdf}
+\caption{At 4.5 seconds, the largest common-target improvement in named hits from two-second to one-second fixes and the first rotation. Films also show the smallest change and second rotation. Lines point from estimated to true positions.}
+\end{figure}
+\end{document}

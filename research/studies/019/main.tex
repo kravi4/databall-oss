@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{19}{Broadcast reconstruction}{Can a tracker preserve player identity across a basketball possession?}{V21 / exploratory}
+\begin{abstract}
+On 84 broadcast clips, a two-state reassignment model changes thousands of player estimates but retains just five of 80 continuous player spans, exactly those retained by the incumbent. The full model loses 2,603 correct positions. Within changed cases, 2,800 correct observations become incorrect and 117 improve. A retrospective smoother gains 167 hits over the incumbent without adding a single held span. Nearest-opponent disagreement rises from 43.86 to 49.80 percent on shared frames. We retain the incumbent for research and withhold tactical recommendations. Repeated use of seven games and missing independent visual annotations restrict the scope of the conclusions.
+\end{abstract}
+\section{Basketball decision and contribution}
+A weak-side defender tags a roller and returns to a shooter. A tracker can draw a plausible movement path and still attribute the tag to the wrong defender. Even a short break in identity can change the sequence an analyst sees. The decision here is whether to advance historical reconstruction for an independent scouting trial. The intended population includes half-court possessions and transitions with a range of camera layouts. The estimand on the available material is the fraction of preexisting player spans held without error. We quantify the gap between frame accuracy and continuity, isolate component contributions and evaluate nearest-opponent errors on a shared panel.
+
+We reproduce study 014 in a fresh environment before adding models. Its 41 settings included segmentation, camera, identity, phase and motion variants. Correctness in V20 was 32,594 of 68,670 targets. The synthetic recovery gate achieved 1,234 of 1,356 accepted cases under a simulated mask, yet 18 of 54 evaluated fills on broadcasts. This motivates estimating recovery reliability on real observed gaps. We also examine the limitations of such supervision.
+
+\section{Related work and provenance}
+CourtNet motivates reconstructing tactical information from broadcasts \cite{court}. KaliCalib provides a reference problem for basketball registration \cite{kali}. SportsMOT and ByteTrack motivate separating detection from association \cite{sports,byte}. Missing trajectories have also been studied through derivative-based imputation \cite{impute}. SkillCorner publishes ACB tracking examples \cite{skill}. Their population and perspective would require an explicit transfer test. No new third-party performance is claimed. The design reuses archived box and mask products from the previous experiment, including YOLO11-derived supervision \cite{ultra}. A model prediction cannot establish inter-reviewer agreement.
+
+\subsection{Sample and information boundary}
+The local schedule and broadcast catalog covers seasons ending 2015 through 2026. The SportVU catalog yielded 632 nonempty entries passing checksum checks, with 473 matching listings. Four empty entries were excluded. Streaming 666 archived Game Pulse tracking files yielded 19,440,900 nonempty records agreeing with the per-game manifest. Of those games, 660 match a video listing. Listings alone establish neither readable media nor permission for a particular use. Eight prior motion games remain separate from the seven development broadcasts. No unseen paired test broadcast was verified.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Source & Games & Clips & Targets & Windows & Spans\\\midrule
+SportVU 2015--16 &1&12&10,615&4&33\\
+Game Pulse 2025--26 &6&72&58,055&8&47\\
+Pooled &7&84&68,670&12&80\\\bottomrule
+\end{tabular}
+\end{center}
+White-box development spans five games with eligible windows. The 84 clips cover 1,680 seconds and 50,393 archived native-frame measurement records. V20 used 924 teacher images and matched 2,357 masks. We inherit those products. V21 uses no new human annotations. The 721 tasks retain their strata, sampling probabilities and checksums. The old seven shoe and twelve court labels are provisional. Missing players may be systematically different from visible players. In particular, source, season and game are confounded.
+
+Training uses three held-out groups, one per regular-season broadcast and one for the Finals series. For each held-out group, estimate weights on the remaining two. Repeated players, prior experimentation and shared upstream measurements limit external validity. This is offline interpolation across domains. A held-out older game may use later training data, so the design supplies no historical forecast. The unit of earlier acquisition studies is incompatible with this endpoint. There are no identification assumptions here that permit causal trade or coaching conclusions.
+
+\section{Measurement and estimation}
+Let $X_t,V_t\in\R^{10\times2}$ be floor locations and velocities in feet and feet per second. Frame time is in seconds. The hidden state also includes camera, visibility, ball and assignment. An ideal posterior would condition on images, identity cues and permissible roster context, integrate over assignment alternatives, and propagate common camera error. We implement a sequence of estimators on archived measurements. Conditional errors can remain correlated. A plausible point estimate cannot identify an unobserved path.
+
+At five hertz we evaluate the prediction two steps earlier than target index $t$ using the same clock as study 014. On player span $p$ define
+\[
+ e_{it}=\|\hat x_{i,t-2}-x_{it}\|_2,\qquad
+ H_{ip}=\ind\{|\{K_{i,t-2}:t\in p\}|=1\}
+ \prod_{t\in p}\ind\{e_{it}\leq5\}.
+\]
+The token $K$ restarts at a cut, gap or displacement above seven feet between steps. Team and jersey must agree. Absence and undefined indices incur infinite error for the hit test. The primary statistic is $\sum H_{ip}/80$. Tokens here are reconstructed by a continuity rule. A token maintained by an erroneous but smooth swap could still evade a location test when players are close. Precision counts all issued observations on scored frames, including unmatched identities. Recall divides hits by all targets. Finite paired errors are reported separately. We retain 1,210 early targets without a preceding output in the full denominator.
+
+\subsection{A. Review protocol}
+Reviewers use independent sessions, blinded imagery and a common entity slot. Capture the relevant left and right feet, contact status, identity evidence, landmarks and event times with visibility and uncertainty. Keep assisted labels separate. For annotation $y_{jr}=z_j+b_r+\epsilon_{jr}$ from reviewer $r$ on item $j$, constrain $\sum b_r=0$. With independent errors of known variance, least squares gives $\hat z_j=\sum_r w_r(y_{jr}-b_r)/\sum_r w_r$ for $w_r=\sigma_r^{-2}$. Pixel labels 500 and 506 with standard deviations two and four yield 501.2. A robust balanced-panel solver and synthetic tests verify this computation. Shared reviewer bias remains unidentified. No empirical human agreement estimate is available.
+
+\subsection{B. Native phase}
+We map a uniform frame-index clock to presentation timestamps with piecewise linear interpolation of robust knot estimates. For adjacent slopes $b_k$ we minimize soft absolute penalties on time residuals scaled by 20 ms, $(b_k-1)/0.02$ and $(b_{k+1}-b_k)/0.01$. Bound slopes to $[0.94,1.06]$, then move the position by central velocity times the residual phase limited to 40 ms. Ignore speeds over 28 ft/s for this update and avoid velocity differences across cuts. This identifies sampling jitter only. With velocity $v$, delay variance $\sigma_t^2$ contributes approximately $vv^\top\sigma_t^2$. A 250 ms bias at 20 ft/s consumes the full tolerance. Among 82 event checks, just 16 have one candidate. Their median absolute discrepancy is 350 ms and the 95th percentile is 5.74 seconds. False matches and uncertain provider alignment prevent a physical synchronization claim.
+
+\subsection{C. Court adjustment}
+For a point on the floor, the ideal projective map from court to image is $K[r_1,r_2,T]$, with intrinsics $K$, rotation columns $r_j$ and translation $T$. We start from its archived inverse. For translation evidence $m_t$ and strength $w_t$ fit a two-dimensional path minimizing
+\[
+ \sum_t w_t\rho_{.6}(\|c_t-m_t\|)+.15\sum_t\|c_t\|^2+
+ 1.7\sum_{t:\mathrm{same\ shot}}\|c_t-c_{t-1}\|^2 .
+\]
+Here the robust penalty is quadratic near zero with a linear tail. Four banded reweighting steps give a correction, shrunk by 0.42. In an exploratory alternative, nine image probes are transported by inverse inter-frame warps. Fit their floor corrections jointly to camera priors and motion differences using five sparse reweighting steps. Recover homographies by normalized direct linear transformation. There were 7,692 retained links. The raw, primary and probe-based errors on twelve provisional landmarks averaged 1.856, 1.864 and 1.872 feet. This planar optimization cannot separate focal length, distortion and camera height. A projected foot and a ball in flight require different observation models.
+
+\subsection{D. Grounding}
+Match projected box contacts within 2.5 feet one-to-one. Build a feature vector from mask displacement, confidence, proposal support, location, scene density and local movement. Regress optical residuals on these features using ridge penalty 30 and five robust iterations with residual weights $\min(1,1/\|r\|)$. Clip each predicted correction to 0.8 feet and multiply by 0.65. Training targets require mask support and incumbent error at most four feet. This deliberately selected local correction problem cannot teach recovery after a gross identity failure. The 24,617 eligible residuals are optical proxies. Group-specific test distances change from 1.648 to 1.676, 2.060 to 2.012 and 1.728 to 1.712 feet. Inference cannot see the four-foot selection label.
+
+\subsection{E. Joint identity hypotheses}
+For each team and sample consider maintaining the incumbent or applying the most supported pairwise transposition. The inherited assignment combines appearance and jersey evidence. For candidate pair $(i,j)$ add confidence for each reciprocal vote and subtract it for a conflicting vote. Admit positive support $s$ and set swap cost $1.05-1.6s$. Between samples add 0.6 times the sum of squared three-foot scaled displacements capped at nine per player, plus 0.8 per mapping change. With local cost $c_t$ and transition cost $d_t$ solve
+\[
+ D_t(k)=c_t(k)+\min_{\ell}\{D_{t-1}(\ell)+d_t(\ell,k)\}.
+\]
+Backtrack per camera segment. This is a restricted two-state dynamic program. Positive support need not imply two independent concurring votes. Neither a jersey score nor a smooth path proves that the alternate assignment is correct. With $K$ alternatives and $N$ players the transition cost scales as $O(TK^2N)$.
+
+\subsection{F. Recovery and smoothing}
+Fit logistic heads for incumbent correctness and for a linear bridge being within five feet. Penalize the squared parameter norm and use Newton updates on training folds alone. The baseline head has 59,683 labeled observations. For gaps between observed endpoints separated by up to eight steps, use duration, implied speed, endpoint confidence and quality, crowding and camera support. The three gap test folds have 109, 184 and 446 labeled candidates. Brier scores are 0.070, 0.051 and 0.231 against training-prevalence scores of 0.075, 0.073 and 0.259. Calibration shifts with domain.
+
+For visible runs, minimize $\|x-y\|^2+0.36\|\Delta^2x\|^2$ using a pentadiagonal solve. Remove acceleration penalties across gaps, cuts or jumps of at least seven feet. Require bridge probability at least 0.55, endpoint speed below 25 ft/s, roster feasibility, separation above 1.25 feet and unchanged endpoints. Of 867 candidate positions, one was issued and none matched a scored reference identity. The gate's actual accepted precision is therefore unknown. The strict variant retains scores at least 0.35. These scores are proxies for pre-correction reliability.
+
+\section{Results}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Model & Starts & Held & Hits & Issued & Recall (\%) & Precision (\%)\\\midrule
+V14 & 23 & 5 & 30423 & 61288 & 44.30 & 49.64\\
+V15 & 24 & 5 & 30948 & 62209 & 45.07 & 49.75\\
+V16 & 23 & 5 & 30911 & 62337 & 45.01 & 49.59\\
+V17 & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V18 & 25 & 5 & 33038 & 66080 & 48.11 & 50.00\\
+V19 & 27 & 5 & 32951 & 66116 & 47.98 & 49.84\\
+V20 & 27 & 5 & 32594 & 64140 & 47.46 & 50.82\\
+B & 27 & 5 & 32680 & 64080 & 47.59 & 51.00\\
+C & 26 & 5 & 32741 & 64080 & 47.68 & 51.09\\
+D & 25 & 5 & 32655 & 64080 & 47.55 & 50.96\\
+E & 25 & 5 & 30009 & 64080 & 43.70 & 46.83\\
+F & 25 & 5 & 32716 & 64081 & 47.64 & 51.05\\
+BCF & 28 & 5 & 32771 & 64081 & 47.72 & 51.14\\
+BCDF & 27 & 5 & 32751 & 64081 & 47.69 & 51.11\\
+V21 & 27 & 5 & 30070 & 64081 & 43.79 & 46.92\\
+STRICT & 18 & 1 & 25651 & 50734 & 37.35 & 50.56\\
+\bottomrule\end{tabular}
+\end{center}
+All 32 factorial settings hold five spans. The complete candidate holds zero of 33 SportVU and five of 47 Game Pulse spans. There is one eligible all-player window and zero successes. Of 75 first breaks, 52 concern position, 20 absence and three boundaries. Dropping the historical offset and using the same indices produces only two held spans. This is a sensitivity check, not verified physical time.
+
+\plot{forest}{Mean marginal hit contribution over component orderings, with minimum and maximum marginal changes. Panels have different scales. Identity harms every tested coalition.}
+\plot{diagnostic}{Overlapping windows held at each duration. The near coincidence of V17 and BCF illustrates why frame gains need not extend complete possession coverage.}
+
+Against the same stack without E, among 4,325 scored reassigned observations, 2,800 correct estimates become incorrect and 117 reverse that transition. Smoothing can also change adjacent positions. The factorial average contribution of E is $-2672.3$ hits. B, C, D and F contribute $5.70$, $53.28$, $-21.05$ and $31.37$ respectively. Average contributions use every ordering and sum to the observed change. This decomposition is conditional on the tested implementation.
+
+\subsection{Exploratory controls and oracles}
+A constant velocity filter on B and C uses per-axis transition $F_{11}=F_{22}=1,F_{12}=0.2,F_{21}=0$. For step $h=0.2$, process covariance is $48[(h^3/3,h^2/2),(h^2/2,h)]$ in row notation. Measurement variance is two square feet. Filter each uninterrupted token and smooth backward with gain $P_t F^\top(FP_tF^\top+Q)^{-1}$. Filtering yields 32,673 hits and smoothing 32,840. Full-model filtering and smoothing yield 30,005 and 30,154 hits. Each holds five spans. These are retrospective experiments. On 59,683 paired estimates the smoother increases root mean squared error from 19.605 to 19.629 feet despite its threshold gain. The full model reaches 20.422 feet, signed change $+0.816$ feet and relative gain $1-L_{21}/L_{17}=-4.16\%$. Unit-weight loss is $\sqrt{\sum_i w_i e_i^2/\sum_i w_i}$ for $w_i=1$ on common support.
+
+Reference-chosen clip lag recovers ten spans. Per-frame identity repair with the same token gives five, relinking eight and joint lag plus relinking 17. Separately excusing missing observations gives 11 and excusing off-target positions gives 19. These interventions use privileged labels. The true camera, visibility and independent anatomical contact oracles remain unidentified. A reset-at-boundary filter gives six holds with either estimated or privileged initialization. We exclude it from continuous comparisons.
+
+\subsection{Basketball consequences and calibration}
+On 2,073 ten-name frames shared by six models, nearest-opponent disagreement for the away team is 43.86 percent for V17, 44.16 for V20 and 49.80 for V21. The V20-only historical support of 2,095 frames gave 44.34 percent. Mean absolute nearest-distance error rises from 3.28 to 3.43 feet versus V17. Mean error across all pairs rises from 6.55 to 7.23 feet. Away-team hull area error declines from 109.84 to 107.72 square feet. A label swap can preserve the hull. For unit direction $u$ between players, distance variance is approximately $u^\top(\Sigma_i+\Sigma_j-\Sigma_{ij}-\Sigma_{ji})u$. A shared translation cancels. This explains why aggregate spacing can conceal name errors. The inherited ball baseline hits 1,586 of 7,215 targets. We withhold decisions on switch intent, screens, passing windows and off-ball creation.
+
+A descriptive calibration using other broadcast groups by source, speed and proposal support gives Brier loss 0.233 and log loss 0.656. Nominal 90 percent radii cover 91.86 percent with a mean radius of 48.33 feet. Such width is impractical for defender attribution. These descriptive bins reuse development outcomes and cannot guarantee deployment coverage.
+
+\section{Inference, limitations and decision}
+The original 80 spans contribute a Kish effective count of 3.18 games under unequal game weights. The two-sided sign-flip minimum for five independent nonzero game differences is 0.0625. Series dependence may further reduce information. All paired primary differences are zero. Ten thousand paired resamples by game and by window produce degenerate zero intervals. All 31 Holm-adjusted factorial probabilities are one. This does not establish equivalence. Planning with game standard deviation 0.10 or 0.15 and a five-point margin requires about 32 or 71 independent games for 80 percent power under a normal approximation.
+
+The frozen rule requires at least nine holds, at most 0.5 percentage points of precision loss, no source deterioration and independent improvement. Precision falls by 4.06 points and no independent replication is available. Retain V17 for research. Prioritize blinded time, player and contact adjudication before retraining the assignment model. Freeze future series before inspection.
+
+\section*{Technical appendix and ethics}
+Sequence processing uses approximately 17.21 summed seconds for the cached component stage on 1,680 seconds of input, excluding training, output writing and scoring. Prior native extraction took 384.83 worker seconds. Extrapolating the first figure alone to two hours gives roughly 74 seconds per game. No all-season throughput guarantee follows. The bundle retains private numerical records and excludes source footage. Processing rights require separate review. Model errors could misattribute defensive responsibility to individual athletes. No valuation change or public release follows from this work.
+
+\begin{thebibliography}{9}
+\bibitem{court} CourtNet. From Basketball Broadcast to Tactic Recognition. \arx{2612.25695}.
+\bibitem{kali} CEA LIST. \href{https://github.com/CEA-LIST/KaliCalib}{KaliCalib}.
+\bibitem{sports} SportsMOT. A Large Multi-Object Tracking Dataset in Multiple Sports Scenes. \arx{2304.05170}.
+\bibitem{byte} \href{https://github.com/FoundationVision/ByteTrack}{ByteTrack implementation}.
+\bibitem{impute} Trajectory Imputation in Multi-Agent Sports with Derivative-Accumulating Self-Ensemble. \arx{2408.10878}.
+\bibitem{skill} SkillCorner. \href{https://github.com/SkillCorner/opendata-basketball}{Open basketball data}.
+\bibitem{ultra} Ultralytics. \href{https://github.com/ultralytics/ultralytics}{Model repository}.
+\end{thebibliography}
+\end{document}

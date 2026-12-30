@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{35}{Possession survival}{Where continuous NBA tracking breaks}{V25}
+\begin{abstract}
+We tested initialization, timing, court projection, identity continuity and basketball recovery in 84 cached broadcast clips. Five of 80 named player spans survived, unchanged from V17 through V24. V25 improved first observations from 28 to 29 versus V24 while losing 107 correct positions. A separate native experiment improved agreement with an existing detector from 0.698 to 0.869 F1. In a held matchup, image registration markedly reduced the median transfer error of visible landmarks. Neither experiment establishes absolute player position. We reject advancement and identify the minimum paired evidence needed for a new test.
+\end{abstract}
+
+\section{Basketball decision and sampling}
+Suppose a defender follows the ball handler through a screen and then exchanges assignments. A tracker that follows the correct shape but exchanges the names can reverse the interpretation of the play. Our decision is whether to replace the offline V17 control for this type of analysis. We require uninterrupted identity and five-foot accuracy, and reserve production decisions for new paired games.
+
+The schedule audit spans seasons ending 2015--2026. Of 1,298 nonempty optical entries, 632 are SportVU and 666 Game Pulse. The latter have 19,440,900 records. Listings intersect 1,133 games. Seven games supplied 50,393 archived native measurement records and 84 usable clips. There are 12 strict windows. Only two seasons supply these pairs. The single SportVU game, one regular-season Pulse game and a Finals series form the three historical training holdouts. Related games cannot count as fully independent replications. No new full paired video was located. An isolated V24 replay matched nine reference tables.
+
+Separate evidence includes one unpaired local video, 250 object images and 172 court images from Koppolu \cite{box,court}. We retain the V24 split by matchup. The player images comprise 170 training, 32 calibration and 48 test frames. The court split is 120, 20 and 32. Repeated frames within games and possible training overlap with upstream detectors preclude population claims. The 853 pending tasks yielded no new human judgments. We distinguish external labels from cached visual proposals, optical proxies and simulated measurements.
+
+\section{Measurement model}
+At broadcast time $\tau$, a camera $C$ projects player floor position $X_i$ and ball position $B$ at physical time $g(\tau)$. With name assignment $A$ and visibility $V$, a useful posterior is proportional to
+\[
+p(Y\mid X,B,C,g,A,V)\,p(X,B\mid L,E)\,p(A,V\mid L,X,C)\,p(C,g),
+\]
+where $Y$ denotes video measurements, $L$ the available lineup and $E$ events. Our estimator approximates individual factors in stages. Motion and appearance share pixels and cannot be treated as independent confirmations. For fixed identity the local error linearizes as
+\[
+ \delta X=J_u\delta u+J_C\delta C+v\delta t+\epsilon,\qquad
+ \Sigma_X\simeq J\Sigma J^\top .
+\]
+The stacked Jacobian $J$ includes velocity $v$ and the identity block for motion residual $\epsilon$. Cross-covariances matter. At 18 feet per second, 300 ms costs 5.4 feet before any court error. Competing names require discrete hypotheses. We did not estimate a fully calibrated joint posterior.
+
+\subsection{A. Entry and backward propagation}
+For a missing lineup name, match a same-side anonymous detection to uninterrupted anchors up to five steps away on each side. Remove duplicates within 1.5 feet of existing estimates. With detector score $q$, distance $d$ in feet and offset $h$ in samples, minimize the worst anchor cost $d/(1.6+1.55h)+0.3(1-q)$ under one-to-one assignment. Require cost below one and a competing-name gap above 0.25. At $q=0.9,h=1,d=2$, cost is 0.665. Future anchors make this an offline method. The assignment step is cubic in the larger candidate set.
+
+The cache extends to minus 30 seconds, sparsely. We propagated the initial homography backward through consecutive camera links, matching player detections within five feet. Two seconds of connected transforms existed for 63 clips, yet missing boxes broke all named chains before one second. The supplemental boundary exercise issued 323 names and recovered 185 correct positions among 1,210 targets. It produced no new complete span. A name inferred backward from the first visible frame is not an independent observation of earlier identity.
+
+\subsection{B. Physical registration}
+The frozen timing arm applies a same-shot median of five cached phase estimates plus a robust velocity offset learned in other groups, bounded to 120 ms. For an auxiliary fit $g(\tau)=a\tau+b$, minimize a soft absolute residual with scale 50 ms, $0.95\le a\le1.05$ and weak regularization toward unit slope. Synthetic tests used 100 trials per drift and dropout setting with withheld anchors and injected outliers. With unit rate and no random dropout, median error was 12 ms. Real clocks stop and repeat. On 533 withheld OCR readings, choosing a local running or flat fit gave mean interval error 2.90 seconds versus 2.33 for nearest. Only 16 of 82 physical event candidates had unique timing checks, with median absolute discrepancy 350 ms. The synthetic result cannot justify sub-frame synchronization.
+
+\subsection{C. Court and grounding}
+For floor points $p\sim H[X,Y,1]^\top$, use the 94 by 50 foot convention \cite{nba}. Cached inverse projections receive bounded group-held camera and foot corrections when conditioning permits. At 0.12 feet per pixel an eight-pixel error contributes 0.96 feet. Existing masks and ankles are imperfect contact proxies. Across twelve provisional points the median landmark discrepancy rose from 0.875 to 0.998 feet. This small diagnostic does not validate the camera.
+
+We also fit relative image homographies from corners tracked in both directions, requiring round-trip discrepancy below 1.5 pixels, robust consensus at three pixels and at least 15 inliers. On 155 common visible landmarks across 16 successive image pairs in the held matchup, median normalized transfer error fell from 0.0714 with a stationary image to 0.00215 with flow. Source landmark coordinates were supplied for this transfer test. This demonstrates relative registration only. Four noncollinear points with verified physical coordinates would still be needed for a direct planar fit. We lack a verified mapping of all 48 landmark IDs and independent human shoe-contact labels.
+
+\subsection{D. Identity}
+A local repair searches same-team reciprocal exchanges lasting up to 15 frames. Require more than seven feet of summed distance saving at each boundary, both new links shorter than four feet and continuous lineup and segment eligibility. Rank proposals by total saving minus 0.25 per sample. Accept disjoint proposals only. No exchange passed. A synthetic exchange was recovered and a cut prohibited it. Under a four-to-one penalty for a destructive edit, a calibrated probability must exceed $4/5$. The motion score is not such a probability.
+
+An exploratory five-way softmax combines first, last, mean, maximum, variation and frequency of OCR evidence with subsampled votes and appearance similarity to other cached tracklets bearing the candidate name. Fit negative log likelihood plus half the squared coefficient norm by BFGS on the other two groups. Optical targets are the closest teammate at a track midpoint within three feet and separated by two feet from the runner-up. This selects easier cases. Existing gallery names can propagate incumbent bias. We obtained 198/652 correct versus 129/652 for pooled OCR counting abstentions as misses. The middle group fell from 10/52 to 7/52. No digit transcript or independently labeled re-identification benchmark was available.
+
+\subsection{E. Basketball}
+For same-shot gaps bounded by observations no more than five steps apart and average displacement at most ten feet per step, linearly interpolate the planar ball. Hits rose from 1,586 to 2,552 on 7,215 labels, identical to the previous short-gap diagnostic. No ball trajectory is allowed to assign an unobserved player.
+
+We also fit a conditional flight model. For camera eye $e$, floor-ray intersection $r$ and height $z$, the planar ray point is $r+(e_{xy}-r)z/e_z$. Over short windows assume constant horizontal velocity and $z(t)=z_0+v_zt-16.087t^2$ in feet. Substitution yields a linear design $M$ for six unknown initial positions and velocities. With weights $W$ and prior precision $R$, solve
+\[
+ (M^\top WM+R)\hat b=M^\top Wy+Rb_0.
+\]
+The inverse normal matrix is conditional model uncertainty. With eight-foot release and 22 feet per second vertical velocity, height after half a second is 14.98 feet. A synthetic trajectory passed recovery. Of 339 in-bounds fitted hypotheses, 294 had planar comparisons and only 43 were within five feet. Residual and height-uncertainty gating retained 15 comparisons with two hits. Flight assumptions fail during possession and bounce. No true height was available here.
+
+\section{Primary benchmark}
+At 5 Hz compare reference $t$ to estimate $j=t-2$. Count the first two unavailable indices as misses. A span passes only when the same token and correct name persist within five feet at every required step. Missing samples, cuts and jumps over seven feet break continuity. Recall divides by 68,670 targets. Precision divides by all issued names on eligible frames. For example 23 correct of 24 is 95.8\% recall and a failed span.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Arm&Entry&Held&Hits&Issued&Recall \%&Precision \%\\\midrule
+V14 & 23 & 5 & 30423 & 61288 & 44.30 & 49.64\\
+V15 & 24 & 5 & 30948 & 62209 & 45.07 & 49.75\\
+V16 & 23 & 5 & 30911 & 62337 & 45.01 & 49.59\\
+V17 & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V18 & 25 & 5 & 33038 & 66080 & 48.11 & 50.00\\
+V19 & 27 & 5 & 32951 & 66116 & 47.98 & 49.84\\
+V20 & 27 & 5 & 32594 & 64140 & 47.46 & 50.82\\
+V21 & 27 & 5 & 30070 & 64081 & 43.79 & 46.92\\
+BCRTS & 27 & 5 & 32840 & 64080 & 47.82 & 51.25\\
+V22 & 28 & 5 & 32905 & 64093 & 47.92 & 51.34\\
+TDCG & 28 & 5 & 32909 & 64080 & 47.92 & 51.36\\
+V23 & 28 & 5 & 32408 & 64080 & 47.19 & 50.57\\
+V24 & 28 & 5 & 32909 & 64080 & 47.92 & 51.36\\
+A & 25 & 5 & 32699 & 64157 & 47.62 & 50.97\\
+B & 25 & 5 & 32699 & 64080 & 47.62 & 51.03\\
+C & 29 & 5 & 32778 & 64080 & 47.73 & 51.15\\
+D & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+E & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V25 & 29 & 5 & 32802 & 64157 & 47.77 & 51.13\\
+\bottomrule\end{tabular}
+\end{center}
+
+SportVU held 0/33 with 5,058 hits out of 10,615. Pulse held 5/47 with 27,744 out of 58,055. The sole eligible ten-player opportunity failed. Fifty-one spans failed immediately. Across first failures, 52 were positional, 20 missing and three boundary losses. On 59,683 common predictions RMSE was 19.71 feet versus 19.61 for V17. On its own matched observations V25 had Brier loss 0.245 and 92.8\% coverage for nominal 90\% regions, with mean reported radius about 49 feet. Such breadth limits tactical use.
+
+We averaged incremental hits over 120 component orders. A added 26, B added 12 and C added 91. D and E added zero. Timing ranged from minus two to plus 26 depending on companion arms. E changes only the ball. The components sum to 129 additional hits versus V17. The selected development gate requires nine spans, precision within half a point, no provider loss, positive identity utility, independent visual evidence and valid tokens. Strong advancement requires 16 spans.
+
+\begin{verbatim}
+Hold out a broadcast group. Fit residuals elsewhere.
+For each clip, compute and seal all component subsets.
+Score fixed-clock trajectories and first failures.
+Use independent diagnostics only after scoring.
+\end{verbatim}
+
+Five games contributed strict spans, with Kish effective count 3.18. Both game and window bootstrap contrasts against V17 remained zero across 10,000 draws. This is not evidence of equivalence. The smallest two-sided exact probability with five nonzero signs is 0.0625. The primary Holm-adjusted probability across 31 contrasts was one. At assumed game SD 0.10 a normal approximation needs about 32 independent games to detect five percentage points at 80\% power before attrition.
+
+\plot{forest}{Native proxy agreement, new center heads, average historical contributions and separate ACB perturbations.}
+\section{Native experiments and falsification}
+Two new models predict ball, number-region and box-base centers using pooled binary targets and a focal loss with positive term $-(1-p)^2\log p$ and negative term $-0.002p^2\log(1-p)$. We trained 22 epochs at $224\times128$ and explored 30 epochs at $448\times320$ with a different input stem. AdamW used learning rate 0.003. Calibrate peak thresholds separately and match within 0.04 normalized image distance. Ball hits were zero and three of 47 respectively. Higher-resolution number-region F1 was 0.502. Neither run justifies replacing the existing square detector. Its previous box IoU benchmark uses a different loss.
+
+On the same 901 native frames, square detection every sixth frame with checked flow took 172.4 seconds versus 113.2 for wide every twelfth. Flow-only frames common to both matched 617 versus 487 of 749 reference detections. This conflates model and frequency. A two-hour game would take roughly 11.5 local hours at the observed throughput, excluding downstream processing.
+
+\plot{diagnostic}{Historical operating points, optical proxy identity, simulated clock recovery and empirical selective error.}
+\section{Decision and limitations}
+Retrospective lag minus three produced seven spans. Privileged clip timing yielded eleven, identity relinking eight, their combination seventeen and perfect off-target correction nineteen. Removing the first second from scoring yielded six. These are diagnostics, unavailable as prospective predictions. Independent camera, visibility and ball-height oracles remain unidentified.
+
+On 1,520 ACB screens \cite{sc}, nearest-defender agreement was 94.1\% and unchanged under a shared translation. Two feet per-axis independent noise reduced agreement to 85.7\%. Drawing player residuals independently from V25 reduced it to 51.9\%. The latter destroys real dependence. Neither simulation establishes switching intent. NBA nearest-opponent agreement was 56.1\% on 2,073 complete matched frames.
+
+Reject V25. Retain V17. Prioritize paired pre-roll, externally labeled contact times and physical court orientation, then test gallery retrieval on unseen lineups. The native and cached experiments lack a common validated replay. No causal roster or tactical claim follows.
+\begin{thebibliography}{9}
+\bibitem{box}\href{https://huggingface.co/datasets/koppolusameer/basketball-coco-player-detection}{Koppolu, basketball detection export}.
+\bibitem{court}\href{https://huggingface.co/datasets/koppolusameer/basketball-keypoint-detection-yolov8}{Koppolu, basketball court landmarks}.
+\bibitem{nba}\href{https://official.nba.com/rule-no-1-court-dimensions-equipment/}{NBA Rule No. 1, court dimensions and equipment}.
+\bibitem{sc}\href{https://github.com/SkillCorner/opendata-basketball}{SkillCorner open basketball data}.
+\end{thebibliography}
+\end{document}

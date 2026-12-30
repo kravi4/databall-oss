@@ -1,0 +1,308 @@
+[
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "ball_screen"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "off_ball_screen"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "ghost"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "slip"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "rescreen"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "handoff"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "pick_roll"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "pick_pop"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "Spain"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "release or separation",
+  "falsifier": "distinguish ghost vs contact, branch on cut vs pop",
+  "required_roles": "handler screener defenders",
+  "start": "approach to path or handoff",
+  "status": "proposed interval",
+  "type": "empty_corner"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "cut"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "back_cut"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "flare"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "pin_down"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "stagger"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "short_roll"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "drive_kick"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "catch, stop or new action",
+  "falsifier": "retain failed attempts, code stacked screens separately",
+  "required_roles": "mover passer helper",
+  "start": "departure from stationary lane or initiation",
+  "status": "proposed interval",
+  "type": "relocation"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "switch"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "pre_switch"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "scram"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "drop"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "hedge"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "show"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "trap"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "blitz"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "tag"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "stunt"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "closeout"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "x_out"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "help_recover"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "zone"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "transition_match"
+ },
+ {
+  "confidence": "uncalibrated until independent review",
+  "end": "recovery, new assignment or terminal outcome",
+  "falsifier": "verify role exchange and duration, separate short show from sustained trap",
+  "required_roles": "primary secondary threat",
+  "start": "cue or first assignment change",
+  "status": "proposed interval",
+  "type": "breakdown"
+ }
+]

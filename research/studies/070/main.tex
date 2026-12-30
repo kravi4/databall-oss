@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{70}{Ten-player continuity}{Databall Research Foundations XXXV --- Full-Game Readiness and Ten-Player Possession Recovery}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+Can a tracker that recovers two selected names throughout a possession also recover the other eight? On 1,200 previously exposed synthetic possessions the integrated Sprint 34 model passed 937 two-name tests and 455 ten-name tests. Its predecessor passed 310 ten-name tests. Removing the joint revision yielded 468 successes. The stricter endpoint changes the ordering of the two Sprint 34 variants. We also checked metadata for a San Antonio at Philadelphia broadcast. No game frames or provider coordinates were processed. Real-world transfer remains unmeasured.
+\end{abstract}
+\section{Decision and contribution}
+The intended use is reconstructing a complete defensive rotation. If the weak-side defender disappears behind a screen, correct tracks for the two players near the ball cannot establish the timing of help. We therefore retain the original pair test as a checksum and require all ten original names for the primary test. This is a retrospective expansion of the evaluation of Study 067 \cite{u}. The candidate set and outputs were fixed before the expanded score. The same examples informed earlier research decisions. No simulator was newly withheld.
+
+\exhibit{All 1,200 U windows. Rates in percent, errors in feet.}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Model & complete & whole & pair & named & long & rmse & ade & fde\\\midrule
+Sprint33 & 310 & 25.83 & 70.33 & 98.28 & 15.08 & 1.48 & 0.82 & 1.17\\
+BCD & 468 & 39.00 & 77.75 & 98.82 & 24.95 & 1.20 & 0.59 & 0.94\\
+Full & 455 & 37.92 & 78.08 & 98.77 & 24.02 & 1.23 & 0.60 & 0.95\\
+\bottomrule\end{tabular}}}\par\medskip
+The complete column counts windows. Whole and pair use ten and two players respectively. Long requires at least one of ten to be invisible for at least 25 consecutive frames. This yields 537 cases, a different denominator from Study 067. A difference of 145 windows favors Full over Sprint33. A difference of thirteen favors BCD over Full. We retain both for future study. Neither result supports deployment. A real game will have unequal possession durations, different jerseys, changing lineups and broadcast interruptions.
+
+\clearpage
+\section{WM00. What was verified}
+The game identifier 0022500888 links a March 3, 2026 schedule record to a 720p H.264 object. Its stored generation, 2,453,804,655 bytes and MD5 agree with the generation-pinned receipt. The receipt SHA-256 agrees with the previous inventory. Content was not rehashed. The nominal duration is 6,651.186 seconds and average cadence approximately 59.94 frames per second. Average cadence cannot establish actual presentation timestamps or end-to-end coverage. The catalog reports 26,026 Game Pulse frames across periods one to four. The catalog digest and revision identify the intended reference. Neither completeness nor synchronization has been measured.
+
+The game has 494 indexed events, 213 scheduled possessions and twelve prior clips. Only one clip includes a previous strict window. None of the scheduled possessions is cleared for processing. We reserved 213 accounting slots with blank IDs and scores. They are placeholders until the official possession join is permitted. The inventory lists eight disagreements at lineup edges requiring review. No outcome is imputed from these counts.
+
+\subsection{Information boundary}
+A previous acquisition review had no verified grant. The owner confirmed no new records. Full-game footage and reference permissions, a qualified independent WM00-G review and explicit scope are outstanding. An earlier proposal covered two short windows in other games. This retrospective game remains development material. A provider comparison would require separate custody of reference coordinates and locked predictions before release to the scorer.
+
+This is a measurement study of a single requested game and an existing synthetic panel. Historical seasons, acquisition outcomes and transaction-level covariates have no role. We make no claims about NBA athletes. The real denominator is zero scored out of 213 pending, and no real accuracy or transfer difference is defined.
+
+\clearpage
+\section{WM06 and WM07. Preparing observation and clock contracts}
+The native input check accepts an integer presentation timestamp, a three-channel byte image, an observed state and ten distinct tokens for live play. It preserves the original image. Annotated advertisements, replays, stoppages, cuts and substitutions leave the live stream. These are typed inputs. The fixture supplies the annotations. We have no measured recognition accuracy for live broadcasts.
+
+The synthetic reader recognizes five symbols per team with simulator-specific appearance and color assumptions. Court fitting uses a 480 by 288 image and the offline decoder consumes 201 frames at 25 Hz. Native work requires separately validated player detections, jersey-to-roster evidence, edit labels, landmark geometry, ball observations and a timestamp-aware conversion. Letterboxing alone cannot solve that domain shift. Real substitutions must change the active roster independently of the tracking answers.
+
+\subsection{Timing rule}
+Split at edits, non-live intervals, roster changes, period boundaries, nondecreasing countdown clocks or presentation gaps above 100 milliseconds. The countdown must be fine-grained. Rounded scoreboard readings need an upstream running-clock estimate. Within a segment let $(t_i,s_i)$ be increasing presentation and physical times in seconds. Interpolate by
+\[
+ a(t)=s_i+(t-t_i)\frac{s_{i+1}-s_i}{t_{i+1}-t_i}.
+\]
+Require slopes within two percent of unity, disjoint check anchors within 20 milliseconds and a unique ordered match for each scoring tick. Reject extrapolation. Both tolerances are provisional. Raw video frames must first be reduced to scoring ticks. Neither provider index nor game clock substitutes for elapsed time. The half-turn $(94-x,50-y)$ is its own inverse on a court measured in feet. Correct orientation still requires a separate observed anchor.
+
+Five test groups cover these contracts and scoring. A 60 millisecond shift failed, as did reuse of anchors. A simulated 213-slot ledger with one excluded case and one lost span yielded 211 successes. That arithmetic tests accounting only. No possession was generated from historical coordinates.
+
+\clearpage
+\section{WM08. Estimands and algorithm}
+Study 066 introduced the preceding path selector \cite{t}. We verified archived input and forecast hashes, retained every U window and scored the same ten slots for Sprint33, BCD and Full. BCD combines initialization, reacquisition and crop refinement. Full adds joint revision and a predictive disk. Each window has 40 interleaved ticks at five samples per second. The simulator advances on a 50 Hz clock. The acquired even ticks and the scored odd ticks never coincide. Offline paths use later visual evidence. No network was refitted.
+
+For window $i$, name $a$ and tick $t$, let $d_{iat}=\|p_{iat}-y_{iat}\|_2$ in feet. A missing prediction is a miss. Write
+\[
+ W_i=\prod_{a=1}^{10}\prod_{t=1}^{40}\mathbf{1}\{d_{iat}\le5\}.
+\]
+The paired version restricts the first product to the original two names. Thus every ten-player success must be a pair success. One six-foot error by a third player can yield 399 of 400 named hits, perfect pair continuity and zero ten-player continuity. Under an illustrative independent constant hit probability of .99 the chance of 400 hits is only $.99^{400}\approx.018$. Our errors cluster. Use empirical windows directly.
+
+Average displacement error averages distances. Final error averages distances at the last tick. Radial RMSE takes the square root after averaging squared distances. All synthetic player forecasts are finite. For variable-length future possessions combine every eligible span by logical conjunction. Exclude only prespecified independent support failures. Retain missing predictions in hit denominators and report distance support separately.
+
+For diagnostic IDF1 only, build weights counting within-five-foot ticks between each predicted and true path. Maximize their sum by subset dynamic programming. Assign the next row to each unused column, retaining the best score per subset. With complete equal supports the optimum divided by 400 gives the identity F score. Complexity after weight construction is $O(P2^P)$ for $P=10$. A permanent name swap scored perfect reassigned IDF1 while failing the fixed-name test. No assignment feeds the primary score.
+
+\clearpage
+\section{Precision, adverse results and next test}
+\exhibit{Secondary diagnostics. Rates in percent and ball RMSE in feet.}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Model & idf1 & drift & coverage & ball support & ball rmse & cpu\\\midrule
+Sprint33 & 98.29 & 2.64 & 80.43 & 91.55 & 1.16 & 0.34\\
+BCD & 98.83 & 0.75 & -- & 91.55 & 1.04 & 0.29\\
+Full & 98.77 & 0.75 & 87.30 & 91.55 & 1.04 & 0.30\\
+\bottomrule\end{tabular}}}\par\medskip
+Drift counts acquired frames whose worst mapped player exceeds three feet. Coverage is the fraction of true points inside nominal 90 percent disks. BCD lacks a saved radius. Ball columns give finite support and planar RMSE of the last acquired visual detection mapped with the corresponding camera. That observation precedes the target by 20 milliseconds. Both revised arms share it. Missing ball detections remain missing. This is neither a continuous ball trajectory nor a measure of height. CPU seconds cover cached array scoring for each arm. They exclude the original extraction, shared preparation and verification.
+
+\subsection{Paired changes}
+Use 5,000 common resamples of 1,200 windows with replacement, seed 35. For each draw average the paired differences in $W_i$. The 1.25 and 98.75 percentiles adjust for the two planned contrasts. Full repaired 165 Sprint33 failures and lost 20 successes, a gain of 12.08 percentage points with adjusted interval 9.75 to 14.46. The 185 discordant observations give an approximate standard error of 1.08 points using the variance of the paired differences. The improvement exceeds the two-point practical margin. These intervals describe resampling this simulator under an independent-seed approximation. They omit generator and selection uncertainty.
+
+Against BCD, Full repaired seven and lost twenty, a change of $-1.08$ points with adjusted interval $[-2.08,-0.17]$. The point difference falls short of a two-point improvement for either candidate. Joint revision also reduced long success. The first implementation failed to serialize a NumPy scalar and the first illustration used incompatible coordinate types. Both failures are retained in the run ledger. Corrections changed neither the forecasts nor the endpoint.
+
+\subsection{Next decision}
+Freeze BCD and Full for an independently specified follow-up. Compare first-second identity failures and extended occlusions. Require at least 24 net additional complete windows per 1,200 for a two-point gain. Before extending to 360 other historical candidates, recheck archive overlap, grants, independent splits, clock support and feed-specific quality. One game cannot support between-game uncertainty.
+
+\clearpage
+\appendix
+\section{A synchronized synthetic example}
+\begin{center}
+\includegraphics[width=.79\linewidth]{forest.pdf}\\[9pt]
+\includegraphics[width=.96\linewidth]{diagnostic.pdf}
+\end{center}
+Window zero was fixed before scoring. The upper left is a synthetic rendering at a withheld tick for illustration. The other panels use the reference and two saved reconstructions. The white dot marks the reference ball or last finite observation at the preceding acquired tick if available. Counts below show the first second with a miss. Each row including passes totals 1,200.
+
+Run \texttt{bash foundation/sprint35/reproduce.sh} from a disposable matching checkout. The evidence index links private inputs by digest, tests, build logs and usage. Use the pinned receipt for offline replay.
+\begin{thebibliography}{9}
+\bibitem{t} Databall. Study 066. Learned trajectory selection on T. Internal working paper.
+\bibitem{u} Databall. Study 067. Geometric camera intelligence and visual recovery on U. Internal working paper.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,389 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\renewcommand{\exhibit}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\textbf{#1}\par#2\end{minipage}\par}
+\study{12}{Possession and roster simulation}{Roster changes and possession forecasts under a fixed basketball opportunity budget}{V9 / 4S}
+\begin{abstract}
+We compare a structural feature correction with a regularized adjusted plus-minus forecast for 743 roster changes. Strict outcome RMSE falls from 4.91294 to 4.89815, a 0.301 percent reduction with a paired difference interval of $[-0.04183,0.00833]$. Every simulated regulation roster satisfies its allocation budget. Yet a conditional replay given observed possession counts and personnel has mean annual team scoring RMSE 12.448 against 11.510 for a lagged league baseline. We isolate three different sources of evidence, covering arithmetic feasibility, event prediction and downstream roster prediction.
+\end{abstract}
+\section{The displaced possession}
+A player who takes 15 shots cannot contribute all those attempts on top of a fixed team total. His arrival changes who finishes plays and which combinations spend time together. A model can get this bookkeeping right without knowing what a defense will do. Our falsifiable prediction is that changes in expected possession outcomes improve a strong pre-move team forecast. Conditional replay separately asks whether the mechanism reproduces observed scoring.
+
+The state abstraction follows the possession-value motivation of \cite{epv}. We lack validated continuous geometry throughout the archive. We average within active units by an order-invariant rule related to set aggregation \cite{sets}. The particular method used to construct feasible units can still depend on the input ordering.
+\section{Information set and historical design}
+We use season ending years throughout. The 2015--2026 regular season archive has 14,439 games and 2,864,246 possessions. The inherited strict history retains 11,900 games and 2,358,126 possessions. This is a sensitivity restriction based on record quality. It can change the mix of teams and players. The counts in the wider schedule ledger include other games. We use the regular season ledger for these denominators.
+
+The first three years supply development history. A point forecast belongs to one of nine test seasons beginning in 2018. The first year copies the reference where there is no eligible residual history. A distribution forecast requires prior point errors and starts in 2019. Reusing previously studied seasons limits inference even when the software passes every clock assertion. No season is claimed as a new prospective replication.
+
+\subsection{Frozen policy}
+Let $c_i$ be the decision time, $l_i$ the release time of the complete outcome and $s_i$ the season. For fold $s$ define
+\[
+ c_s=\min_{i:s_i=s} c_i,\qquad
+ T_s=\{j:s_j<s,\ l_j<c_s\}.
+\]
+A June 1 freeze after the prior regular season supplies lagged profiles. For each aligned case we retain the archived reference and its original exposure. We verify the parent release digests and reconstruct its 72 primary losses. The older V1--V4 columns are matched historical refits where labeled as such. V5 uses its ensemble in the primary table. A separate comparator selects from the available older predictions using losses in $T_s$ alone. Choosing the minimum on the final table would use the answer twice.
+
+\subsection{Point prediction bridge}
+Let $b_i$ be the archived forecast, $X$ the available historical columns centered and scaled on eligible training rows with tails truncated at four standard deviations, and $W$ their diagonal exposure matrix normalized to mean one. Missing standardized coordinates contribute zero. Exclude constant columns and those with fewer than 30 measurements. The correction is
+\[
+ \widehat\beta=(X^\top WX+|T_s^*|I)^{-1}X^\top W(y-b),
+ \qquad \hat y_i=b_i+x_i^\top\widehat\beta .
+\]
+Here $T_s^*$ denotes the eligible subset with usable inputs and no release flag. Retain the reference on unsupported rows. Apply the inherited nonnegative bounds on production targets. There is no fitted intercept in this bridge. The identity penalty makes the normal matrix positive definite even for collinear measures. Complexity for $p$ columns and $n$ records is $O(np^2+p^3)$ plus input construction. These point experiments use a separate estimator from the probabilistic experiments.
+
+\subsection{Inference with few seasons}
+For matched predictions define $D=L(\hat y)-L(b)$ with lower values favorable. For point targets,
+\[
+ L(f)=\sqrt{\frac{\sum_i w_i(y_i-f_i)^2}{\sum_i w_i}}.
+\]
+For distributions use mean CRPS. In a paired season bootstrap, sample season multiplicities $m_s$ and replace $w_i$ by $m_{s_i}w_i$ in both losses. Report percentile limits from 10,000 draws. Resampling means of annual RMSEs would answer a different question. The two-sided test uses equal-season contrasts $d_s$ and
+\[
+ p=2^{-S}\sum_{\epsilon\in\{-1,1\}^S}
+ \ind\{|\epsilon^\top d|\geq|\mathbf1^\top d|\}.
+\]
+Exact enumeration eliminates sampling error in this calculation. Exchangeability of signs is an assumption. Training sets overlap, careers persist and annual shocks may be dependent. Alternative one-way cluster bootstraps use 5,000 draws and leave these weaknesses partially unresolved. A package here is a team and move date. A narrow conditional interval cannot quantify confounding or retrospective specification search.
+
+\exhibit{Prespecified historical decisions. Limits describe candidate minus reference.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+target & n & base & score & low & high & holm3\\ \midrule
+relocation & 1675 & 5.72563 & 5.72906 & -0.00766 & 0.01382 & 1.00000\\
+surplus m & 938 & 2.88941 & 2.88833 & -0.04130 & 0.03626 & 1.00000\\
+net rating & 743 & 4.91294 & 4.89815 & -0.04183 & 0.00833 & 0.49219\\
+\bottomrule\end{tabular}\end{center}}
+We require a relative loss reduction of at least 0.5 percent, both limits below zero, Holm rejection at 0.05 across the three focused tests and a phase-specific safeguard. No row passes. Eight nonzero season differences give a minimum two-sided probability of $2/256$. With seven the floor is $2/128$. The separate 81-comparison family has first cutoff $0.05/81$, below either floor. We retain its effect sizes for planning only.
+\section{Feasible deployment}
+Given prior projected minutes $m^0$ and eligible indices $E$, solve
+\[
+ \min_m\tfrac12\|m-m^0\|^2,\quad
+ \sum_i m_i=240,\quad 0\le m_i\le48,\quad m_i=0\ (i\notin E).
+\]
+A multiplier $\nu$ gives $m_i=[m_i^0-\nu]_0^{48}$ on $E$. The sum is monotone and continuous. At least five eligible players are necessary. Bisection gives allocation error under $10^{-6}$ minutes in the tested packages. Positive pre- and post-move support are determined separately.
+
+\subsection{Constructing actual five-player sets}
+Place consecutive intervals of length $m_i$ on $[0,240)$. At time $t\in[0,48)$ sample the occupants of $t+48j$ for $j=0,\ldots,4$. No positive-length interval can contain two such points because $m_i\le48$. Integration over $t$ reproduces each minute allocation. Enumerate breakpoints of cumulative lengths modulo 48. Within a cell the selected unit is constant. This gives a finite decomposition without enumerating all $\binom{n}{5}$ possibilities.
+
+For illustration, six players at 40 minutes each occupy 240 minutes, and one player sits during each eight-minute cell. A different ordering can change who shares the court for nonuniform allocations. The construction proves feasibility only. It does not recover a coach's intended closing unit.
+
+\subsection{A terminal opportunity measure}
+Let $A$ be attempts, $F$ free throws, $T$ turnovers and $M$ minutes. Use $u_i=(A_i+.44F_i+T_i+40)/(M_i+100)$. For lineup $L$ of duration $d_L$, define
+\[
+ w_i=\sum_{L\ni i}\frac{d_L}{48}\frac{u_i}{\sum_{j\in L}u_j},\quad
+ R=\tfrac12\sum_i|w_i^1-w_i^0|.
+\]
+Shares sum to one. $R$ is the minimum mass that must be reassigned between two categorical distributions. For a returning set $K$, $\sum_{i\in K}(w_i^1-w_i^0)$ captures net displacement. It can be near zero when large increases offset decreases. It is a projected opportunity change and cannot identify assisted creation or a causal externality.
+
+In strict scenarios the average reallocated mass is .13336. Net retained-player share changes by $-.00410$. Mean package-level absolute minute error is 5.915. The aggregate share result alone conceals considerable reallocation. The actor export retains the signed changes. Changes in the pregame residual model use the simpler normalized product $m_i u_i$, while scenario analysis constructs explicit units.
+\section{An absorbing shot cycle}
+Let $t$ be turnover probability, $f$ free-throw branch probability conditional on no turnover, $s$ three-point share, $p_2,p_3,p_F$ accuracy, and $c$ continuation conditional on a missed field goal. Define
+\begin{align*}
+ a&=(1-t)(1-f),\\
+ r&=a[2(1-s)p_2+3sp_3]+2(1-t)fp_F,\\
+ q&=ac[(1-s)(1-p_2)+s(1-p_3)].
+\end{align*}
+The branch tree is turnover, two independent free throws or a field attempt. A missed field attempt either absorbs with zero points or restarts. We neglect and-ones, technical throws, end-of-quarter truncation and free-throw offensive rebounds. For actor weights $w$, expected reward satisfies
+\[
+ V=w^\top r+(w^\top q)V,\qquad
+ V=\frac{w^\top r}{1-w^\top q}.
+\]
+The process redraws the actor after continuation. In matrix form $Q=qw^\top$, $N=(I-Q)^{-1}=I+qw^\top/(1-w^\top q)$. The nonzero eigenvalue is $w^\top q\le.4$, bounding expected visits at $5/3$. For fixed starting distribution an infinitesimal change gives $dv=N(dQ)v+N\,dr$. When the starting distribution changes, include $dw^\top v$ as well.
+
+\subsection{Regularization and modeling choices}
+Estimate two-point conversion by adding 26 makes in 50 pseudo-attempts, three-point conversion by 35 in 100, free throws by 38 in 50 and long-shot share by 9 in 25. Turnover and free-throw intensities use
+\[
+ t=\frac{T+7}{A+T+.44F+50},\qquad
+ f=\frac{.44F+5}{A+.44F+50}.
+\]
+Continuation uses .23 plus the lagged repeat-shot adjustment per 100, clipped to $.10$--$.40$. This heuristic is intentionally testable. The residual bridge uses the weighted player-level ratio $r_i/(1-q_i)$, concentration $\sum w_i^2$, three-point mix, continuation and projected defensive contribution. The simulation uses a ratio of weighted means. Nonlinearity makes these quantities unequal in general.
+
+For a hypothetical unit with $(t,f,s,p_2,p_3,p_F,c)=(.15,.1,.4,.5,.36,.8,.24)$, immediate points are $.92548$ and repeat probability is about .102. Expected value is approximately 1.031. A tiny continuation error changes $V$ by roughly $V\,dq/(1-q)$. Higher continuation cannot repair a scoring shortfall without changing predicted repeat events.
+
+\section{Paired counterfactual computation}
+For each before and after roster, use the same uniforms for actor selection, turnover, branch, shot distance class, makes and continuation. Start with 2,048 paired cycles. Add batches up to 8,192 if the standard error exceeds .03 points per possession. Fail if any simulated path remains live after 16 cycles. No such failure occurred. Conditional on profiles and allocated shares, the Monte Carlo estimator satisfies
+\[
+ \widehat{\mathrm{SE}}=\sqrt{(s_1^2+s_0^2-2s_{10})/B}.
+\]
+We test the paired variance identity and synthetic recovery. Matching uniforms reduces variance but the covariance depends on actor ordering. The resulting difference variance is a coupling choice. Observational data cannot reveal the joint distribution of two unplayed alternatives.
+
+Mean strict Monte Carlo error is .00798 points per possession. The average analytic change is $-.00035$ and sampled change $-.00051$. The largest simulation standard error across both histories is .01708. At 100 possessions the mean numerical uncertainty is substantial relative to small roster effects. Use the analytic expectation for this simplified model. Resolve smaller margins before attempting individual deal rankings. Complexity is $O(BK\log n)$ for $K$ cycles with binary search through cumulative shares, plus roster construction.
+
+\section{Conditional game validation}
+We condition on actual offensive and defensive fives and the observed number of possessions. Unknown players take prior profile means. Aggregate expected points by team and game and independently by game and ten-player cell. Defensive response adds lagged opponent point coefficients in possession units. It cannot learn a contingent trap or switch. The league benchmark uses last season's points per possession multiplied by the same count.
+\plot{diagnostic}{Annual team-score RMSE with the same realized exposure for every model.}
+\exhibit{Team games. Last columns compare marginal observed and predicted totals.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & n & anchor rmse & raw rmse & rmse & wasserstein & energy\\ \midrule
+2018 & 2032 & 10.87896 & 11.17676 & 11.42420 & 5.23296 & 1.20246\\
+2019 & 2050 & 11.33592 & 11.64526 & 12.07860 & 5.50820 & 1.26735\\
+2020 & 1746 & 11.30481 & 11.58326 & 12.14259 & 4.78256 & 1.08436\\
+2021 & 1744 & 11.64714 & 12.20024 & 12.57493 & 6.25038 & 1.50360\\
+2022 & 1964 & 11.58192 & 11.68879 & 12.15095 & 5.81688 & 1.31617\\
+2023 & 2038 & 11.31605 & 12.46228 & 12.71994 & 6.49711 & 1.61226\\
+2024 & 2026 & 11.83719 & 12.36139 & 12.80239 & 6.24081 & 1.47404\\
+2025 & 2034 & 11.81120 & 12.00201 & 12.59174 & 5.90069 & 1.36486\\
+2026 & 1984 & 11.87803 & 13.09699 & 13.54431 & 6.84177 & 1.64125\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Game and lineup cells. Cell counts vary with substitution frequency.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & n & anchor rmse & raw rmse & rmse & wasserstein & energy\\ \midrule
+2018 & 50937 & 2.30925 & 2.31241 & 2.32148 & 0.67387 & 0.37134\\
+2019 & 52670 & 2.30987 & 2.31306 & 2.32620 & 0.67270 & 0.36625\\
+2020 & 46649 & 2.30815 & 2.31188 & 2.32993 & 0.67667 & 0.38045\\
+2021 & 43453 & 2.39153 & 2.39954 & 2.40958 & 0.72626 & 0.37049\\
+2022 & 49811 & 2.34794 & 2.34915 & 2.36003 & 0.71138 & 0.38427\\
+2023 & 51769 & 2.36594 & 2.38671 & 2.39460 & 0.75860 & 0.37566\\
+2024 & 50735 & 2.38302 & 2.39621 & 2.40559 & 0.73775 & 0.37749\\
+2025 & 52323 & 2.36911 & 2.37096 & 2.38311 & 0.72605 & 0.37938\\
+2026 & 54627 & 2.29922 & 2.32208 & 2.33093 & 0.76730 & 0.38899\\
+\bottomrule\end{tabular}\end{center}}
+Here $W_1=\int|F-G|$ and the energy distance is the square root of $2\E|X-Y|-\E|X-X'|-\E|Y-Y'|$. These compare the distributions of observed totals and conditional means. Conditional means naturally have less variance. These distances are descriptive and cannot substitute for proper scores on predictive distributions.
+
+The raw estimator has mean annual strict RMSE 12.024. Adding defense increases it to 12.448. The corresponding league value is 11.510. For ten-player cells the values are 2.351, 2.362 and 2.343. A failed conditional replay is a strong warning against using the same mechanism with additional deployment uncertainty.
+\exhibit{Event frequencies and expected branch counts per possession.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & turnover & pred to & three & pred three & ft & pred ft\\ \midrule
+2018 & 0.14412 & 0.13871 & 0.28613 & 0.27973 & 0.11522 & 0.10050\\
+2019 & 0.13851 & 0.13925 & 0.30434 & 0.29917 & 0.11891 & 0.09581\\
+2020 & 0.14296 & 0.13452 & 0.32269 & 0.31593 & 0.11906 & 0.09794\\
+2021 & 0.13718 & 0.13924 & 0.33342 & 0.32708 & 0.11362 & 0.09758\\
+2022 & 0.13808 & 0.13310 & 0.34023 & 0.34744 & 0.11504 & 0.09430\\
+2023 & 0.14048 & 0.13349 & 0.32633 & 0.34087 & 0.12494 & 0.09586\\
+2024 & 0.13626 & 0.13342 & 0.33689 & 0.33559 & 0.11529 & 0.10114\\
+2025 & 0.14224 & 0.13163 & 0.35698 & 0.34890 & 0.11430 & 0.09368\\
+2026 & 0.14356 & 0.13666 & 0.34891 & 0.36327 & 0.12229 & 0.09256\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Scoring and continuation diagnostics.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+season & possessions & actual & expected & repeat & pred repeat\\ \midrule
+2018 & 199408 & 1.08196 & 1.05568 & 0.08621 & 0.10857\\
+2019 & 207032 & 1.09825 & 1.06778 & 0.08820 & 0.10785\\
+2020 & 177101 & 1.09986 & 1.07524 & 0.08628 & 0.10865\\
+2021 & 174634 & 1.11717 & 1.07281 & 0.08596 & 0.10792\\
+2022 & 194600 & 1.11293 & 1.08751 & 0.09040 & 0.10871\\
+2023 & 204566 & 1.14082 & 1.08745 & 0.08937 & 0.10826\\
+2024 & 201702 & 1.14441 & 1.10480 & 0.09085 & 0.10533\\
+2025 & 203671 & 1.13644 & 1.10297 & 0.09365 & 0.10707\\
+2026 & 199636 & 1.14873 & 1.09465 & 0.09665 & 0.10793\\
+\bottomrule\end{tabular}\end{center}}
+In 2026 the predicted 1.095 points per possession trails the observed 1.149. Predicted repeat count exceeds the observed repeat indicator. A count can exceed one while an indicator cannot. The comparison is a model check with a definition mismatch. Free-throw branch counts and possession flags have a similar distinction. Reconcile possession endings and special scoring before interpreting gaps as player talent.
+
+\section{Observed unit changes and creation proxies}
+Order offensive possessions by source row within team-game. For consecutive observations define $D=1$ if the sorted five changes. Censor the final observation. Let $a$ count consecutive appearances of the same unit, capped at 20, and pool overtime with fourth periods. For period $k$ predict
+\[
+ \hat h(a,k)=\frac{\sum_{a,k}D+50\bar D}{n_{a,k}+50}
+\]
+from the preceding season. A survival curve conditional on a fixed future period path is $\prod_{j=1}^t(1-\hat h(j,k_j))$. This estimates changes between observed offensive possessions. A substitution and reversal between observations is invisible.
+\exhibit{Conditional change hazard. Length is possessions per run. Last two columns are Brier losses.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & n & length & observed & forecast & anchor & score\\ \midrule
+2018 & 197376 & 5.31500 & 0.17979 & 0.18221 & 0.14747 & 0.14572\\
+2019 & 204982 & 5.33189 & 0.17943 & 0.17896 & 0.14723 & 0.14532\\
+2020 & 175355 & 5.12727 & 0.18702 & 0.17725 & 0.15210 & 0.14997\\
+2021 & 172890 & 5.34523 & 0.17888 & 0.18805 & 0.14695 & 0.14491\\
+2022 & 192636 & 5.24641 & 0.18235 & 0.17725 & 0.14911 & 0.14693\\
+2023 & 202528 & 5.28704 & 0.18098 & 0.18191 & 0.14823 & 0.14608\\
+2024 & 199676 & 5.30851 & 0.18014 & 0.17994 & 0.14769 & 0.14554\\
+2025 & 201637 & 5.19052 & 0.18451 & 0.17826 & 0.15049 & 0.14827\\
+2026 & 197652 & 4.89712 & 0.19621 & 0.18149 & 0.15785 & 0.15544\\
+\bottomrule\end{tabular}\end{center}}
+Duration and period improve Brier in all nine years. Even so, in 2026 the forecast .1815 trails the .1962 observed rate. This signal warrants prospective validation with exact substitution clocks. Conditioning on the active unit excludes the question of who replaces whom. Causes such as fouls, injury and tactical adjustments remain pooled.
+
+On recorded assisted makes we assign a co-presence edge from each other offensive player to the shooter. Normalize edge counts within team, season and peer. Four present peers typically receive an edge. These edges characterize shared assisted finishing contexts. They identify no individual passer. We exclude them from value attribution. A directed pass chain requires reliable origin, recipient and timing on unsuccessful possessions as well.
+\section{Roster-level outcome test}
+\plot{forest}{Pre-move net rating correction. Omission sensitivity uses the other seasons.}
+\exhibit{RAPM and structure-only predictions on the strict outcome subset.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+season & n & base & score & delta & omit\\ \midrule
+2018 & 73 & 4.19060 & 4.19060 & 0.00000 & -0.01616\\
+2019 & 91 & 4.79988 & 4.78152 & -0.01835 & -0.01430\\
+2020 & 46 & 5.06447 & 5.03678 & -0.02769 & -0.01391\\
+2021 & 77 & 4.24056 & 4.17249 & -0.06807 & -0.00960\\
+2022 & 126 & 4.84999 & 4.88073 & 0.03073 & -0.02399\\
+2023 & 66 & 4.60426 & 4.53859 & -0.06567 & -0.01020\\
+2024 & 82 & 4.85238 & 4.87461 & 0.02222 & -0.01934\\
+2025 & 85 & 5.57740 & 5.51632 & -0.06108 & -0.00792\\
+2026 & 97 & 5.61012 & 5.61654 & 0.00642 & -0.01855\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Clustering sensitivity for the structure-only model.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+cluster & n & low & high\\ \midrule
+season & 9 & -0.04258 & 0.00814\\
+team id & 30 & -0.03721 & 0.00748\\
+package & 743 & -0.04086 & 0.01103\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Joint forecast by package mechanism.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & n & base & score & low & high\\ \midrule
+offseason & 268 & 4.90810 & 4.86540 & -0.13415 & 0.05334\\
+signing & 293 & 5.08014 & 5.08463 & -0.01002 & 0.02007\\
+trade & 177 & 4.64165 & 4.65844 & -0.07958 & 0.10535\\
+claim & 5 & 4.53044 & 4.64049 & 0.02117 & 0.19747\\
+\bottomrule\end{tabular}\end{center}}
+Five claim packages are insufficient to estimate a stable mechanism effect. Full and strict-history panels use different outcome support. We retain RAPM and require a separate test of the change hazard with planned rotations, game context and complete possession accounting before allowing a tactical interpretation.
+\appendix
+\section{Component audit for the companion point outcome}
+The comparison below uses the integrated 13-column correction. Opportunity uses eight measurements. Structure uses five. Independent keeps participation, minutes and rate. No covariance removes the active cross moment from opportunity. No response retains only the first four opportunity moments. No defense excludes the defensive term from structure. Shuffle permutes training rows within seasons, retaining their marginal distribution. The reference stays attached to the original case.
+\exhibit{Component restrictions and falsification. Probabilities are unadjusted.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+model & score & delta & low & high & p flip\\ \midrule
+opportunity & 4.92192 & 0.00898 & -0.00960 & 0.03067 & 0.44531\\
+structure & 4.89815 & -0.01479 & -0.04183 & 0.00833 & 0.16406\\
+joint & 4.90392 & -0.00902 & -0.04694 & 0.02837 & 0.50781\\
+shuffle & 4.92347 & 0.01053 & -0.00745 & 0.03164 & 0.30469\\
+independent & 4.91688 & 0.00395 & -0.00551 & 0.01325 & 0.42969\\
+no cov & 4.92135 & 0.00841 & -0.01007 & 0.02980 & 0.45312\\
+no response & 4.91804 & 0.00510 & -0.00622 & 0.01672 & 0.39062\\
+no defense & 4.89813 & -0.01481 & -0.03632 & 0.00376 & 0.10938\\
+\bottomrule\end{tabular}\end{center}}
+
+\exhibit{Integrated point forecast against each generation on matched rows.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+scope & base & score & delta & low & high\\ \midrule
+incumbent & 4.91294 & 4.90392 & -0.00902 & -0.04694 & 0.02837\\
+V1 & 4.93197 & 4.90392 & -0.02805 & -0.07034 & 0.01240\\
+V2 & 4.93534 & 4.90392 & -0.03142 & -0.06708 & 0.00322\\
+V3 & 4.92159 & 4.90392 & -0.01768 & -0.05973 & 0.02536\\
+V4 & 4.91332 & 4.90392 & -0.00940 & -0.05402 & 0.03872\\
+V5 & 4.91030 & 4.90392 & -0.00638 & -0.04124 & 0.02896\\
+V6 & 4.94749 & 4.90392 & -0.04358 & -0.10256 & 0.00018\\
+V7 & 4.95166 & 4.90392 & -0.04774 & -0.09909 & -0.00230\\
+V8 & 4.93715 & 4.90392 & -0.03323 & -0.07705 & 0.01117\\
+\bottomrule\end{tabular}\end{center}}
+For squared error, writing $g=\hat y-b$ yields
+\[
+ \mathrm{MSE}(\hat y)-\mathrm{MSE}(b)=\E_w[g^2]-2\E_w[g(y-b)].
+\]
+A signal can be strongly associated with production and fail whenever its correction variance exceeds twice its covariance with the remaining error. The same identity does not extend to coverage.
+
+\exhibit{Signal diagnostics. Entries are changes in RMSE.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+signal & add & alone & drop & permute\\ \midrule
+active & 0.00204 & 0.00161 & -0.00267 & -0.00114\\
+chance & -0.00130 & -0.00301 & -0.00060 & -0.00043\\
+continuation9 & -0.01781 & -0.01330 & 0.01834 & -0.01386\\
+covariance & 0.00132 & 0.00324 & -0.00066 & 0.00377\\
+elasticity & -0.00009 & -0.00044 & 0.00307 & 0.00578\\
+epv9 & -0.00360 & -0.00267 & 0.00271 & 0.00210\\
+feedback & 0.00117 & -0.00380 & -0.00204 & 0.00510\\
+prevention9 & -0.00030 & 0.00255 & -0.00054 & 0.00037\\
+rate & 0.00199 & -0.00110 & -0.00305 & -0.00014\\
+spacing9 & 0.00147 & 0.00008 & -0.00179 & 0.00083\\
+touches9 & 0.00264 & 0.00628 & -0.00408 & 0.00451\\
+usage response & -0.00052 & 0.00056 & 0.00050 & -0.00556\\
+volatility & 0.00309 & -0.00491 & -0.00343 & 0.00255\\
+\bottomrule\end{tabular}\end{center}}
+Add uses a single variable above the incumbent. Alone uses a historical mean with fallback. Drop removes that signal from the joint correction and compares to the intact forecast, so positive entries support retaining it. Permute measures a single shuffled signal against the incumbent. The 468 tests span nine outcomes. Interpret them as a map of redundancy. They cannot identify a unique causal role for a correlated variable.
+\clearpage
+\section{Why total scoring and margin disagree}
+\exhibit{Matched game margins. Pace is observed possessions per team-game, including overtime.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+season & games & pace & baseline & cycle & adjusted\\ \midrule
+2018 & 1016 & 98.13386 & 13.71252 & 13.45646 & 14.34949\\
+2019 & 1025 & 100.99122 & 14.70139 & 14.35137 & 15.59327\\
+2020 & 873 & 101.43242 & 14.15466 & 13.39741 & 14.58705\\
+2021 & 872 & 100.13417 & 15.29232 & 14.81856 & 15.63422\\
+2022 & 982 & 99.08350 & 15.31170 & 14.74349 & 15.41529\\
+2023 & 1019 & 100.37586 & 14.13293 & 13.91985 & 14.77510\\
+2024 & 1013 & 99.55676 & 16.04459 & 15.48264 & 16.50316\\
+2025 & 1017 & 100.13324 & 16.03747 & 15.14930 & 16.22142\\
+2026 & 992 & 100.62298 & 16.59143 & 15.81739 & 16.91403\\
+\bottomrule\end{tabular}\end{center}}
+Pair the two team rows in each game and order them by identifier. Squared margin error is invariant to which team is listed first. These margins use possession-accounted scoring, which may differ from the final box score when there are special awards. The benchmark assigns each side the prior league rate times its observed possessions. If team counts coincide, this gives zero margin.
+
+For paired errors $e_1,e_2$ define $c=(e_1+e_2)/2$ and $d=(e_1-e_2)/2$. Then
+\[
+ \tfrac12(e_1^2+e_2^2)=c^2+d^2,\qquad
+ [(y_1-y_2)-(\hat y_1-\hat y_2)]^2=4d^2 .
+\]
+A common scoring error affects both team losses and cancels in the difference. Raw cycles improve margin RMSE over the conditional league forecast in all nine seasons. The defensive term reverses that result in all nine. In 2026, 16.591 becomes 15.817 with cycles and 16.914 with the added adjustment. This post-hoc outcome should motivate a registered comparison of defense scale, direction and overlap with opponent quality.
+
+The observation is conditional on the future rotation and pace. A model of score difference at the time of a trade must also generate who plays, who faces whom and the realized game length. None of those uncertainties is represented in the margin table. Treating this as a betting or win-probability backtest would overstate its applicability.
+\clearpage
+\section{Diagnosing common scoring drift}
+\exhibit{Adjusted team-point residuals. Spread is population residual standard deviation. Actual and fitted columns are sample standard deviations of team totals and predictions.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & bias & spread & mae & actual & fitted & corr\\ \midrule
+2018 & -2.57880 & 11.12934 & 9.13974 & 12.11138 & 6.49346 & 0.41279\\
+2019 & -3.07711 & 11.68006 & 9.67655 & 12.65464 & 6.84467 & 0.40696\\
+2020 & -2.49735 & 11.88300 & 9.61932 & 12.39609 & 7.01276 & 0.35405\\
+2021 & -4.44168 & 11.76437 & 10.08599 & 12.55782 & 6.41528 & 0.37471\\
+2022 & -2.51866 & 11.88705 & 9.67645 & 12.47637 & 5.99827 & 0.33583\\
+2023 & -5.35717 & 11.53679 & 10.14651 & 11.86976 & 6.46846 & 0.32280\\
+2024 & -3.94319 & 12.18000 & 10.26391 & 12.75885 & 6.19086 & 0.33353\\
+2025 & -3.35174 & 12.13745 & 10.12932 & 12.68113 & 6.37217 & 0.33429\\
+2026 & -5.44177 & 12.40304 & 10.90946 & 12.94089 & 6.85024 & 0.34112\\
+\bottomrule\end{tabular}\end{center}}
+The adjusted forecast understates mean scoring every year. For example in 2026 the mean error is $-5.442$ and its standard deviation is 12.403. Their quadratic combination recovers about 13.544 RMSE. Even removing the true annual intercept after seeing the answers would leave 12.403 of error, above the conditional league benchmark of 11.878. A simple global recalibration cannot explain the full deficit.
+
+The fitted standard deviation is smaller than that of realized scores. Between-team dispersion in a conditional mean omits residual game noise by construction. To assess whether shrinkage is excessive, estimate the descriptive slope
+\[
+ \hat\beta_{\rm cal}=\operatorname{corr}(Y,\hat Y)
+ \frac{\operatorname{sd}(Y)}{\operatorname{sd}(\hat Y)}.
+\]
+For 2026 it is approximately $.341(12.941/6.850)=.645$. Despite the narrower spread, the linear association is too weak to justify amplifying fitted differences. A blanket expansion aimed at matching marginal variance could make prediction worse. A credible successor should estimate game-common and team-differential residuals separately using only prior closed games.
+
+The mechanism makes a specific falsifiable prediction. If special scoring events are the dominant missing component, reconciling residuals to a separate official score ledger should disproportionately reduce common drift in games with those events. If both sides show similar deficits after that reconciliation, revisit free-throw branching and the pace denominator.
+\clearpage
+\section{Numerical precision and shared shocks}
+\exhibit{Annual scenario audit. Mass and net measure opportunity transfer. RMSE compares simulation with the analytic conditional mean.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+season & n & mass & net & mcse & rmse & ratio\\ \midrule
+2018 & 73 & 0.16113 & -0.01113 & 0.00821 & 0.00924 & 0.06674\\
+2019 & 91 & 0.13639 & -0.00695 & 0.00803 & 0.00709 & 0.06157\\
+2020 & 46 & 0.22988 & 0.00353 & 0.00992 & 0.01063 & 0.08553\\
+2021 & 77 & 0.12967 & -0.00645 & 0.00806 & 0.00847 & 0.06176\\
+2022 & 126 & 0.09896 & 0.00077 & 0.00688 & 0.00862 & 0.04814\\
+2023 & 66 & 0.14606 & 0.00039 & 0.00868 & 0.01070 & 0.06912\\
+2024 & 82 & 0.12936 & -0.00532 & 0.00830 & 0.00988 & 0.06302\\
+2025 & 85 & 0.11316 & -0.00789 & 0.00763 & 0.00877 & 0.05639\\
+2026 & 97 & 0.12388 & -0.00291 & 0.00772 & 0.00849 & 0.05608\\
+\bottomrule\end{tabular}\end{center}}
+For each season the last column is
+\[
+ \frac{\sum_j\widehat{\Var}(Y^1_j-Y^0_j)}
+ {\sum_j\{\widehat{\Var}(Y^1_j)+\widehat{\Var}(Y^0_j)\}}.
+\]
+It compares the conditional sampling variance of a paired difference with that of independent draws under the same marginal models. At .056 in 2026 the coupling saves about 94 percent of that variance. The result is a computational property of actor matching and shared uniforms. It cannot validate the assumption that two actual games under different acquisitions would follow similar paths.
+
+The table compares an average standard error with the square root of a mean squared error. Heterogeneity alone can make the second larger than the first. A useful future stopping criterion would compare squared realized Monte Carlo errors to average squared standard errors on a disjoint synthetic suite. At the current simulation scale, a roster shift of .002 points per possession could easily have an uncertain sampled sign. For fixed shares the analytic expectation resolves the numerical issue exactly.
+
+Common draws have another limitation. If all players are interchangeable, a change of ordering leaves the marginal distribution unchanged while altering the actor identities associated with a uniform. The mean value is invariant to relabeling equivalent actors. A player-specific simulated externality may be sensitive to the coupling. This is why we report marginal shares alongside paired outcomes.
+\clearpage
+\section{Direct opportunities and displacement}
+\exhibit{Roster support. Prior and post describe opportunity shares. Absolute is the average absolute share change.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+support & n & before & after & prior & post & absolute\\ \midrule
+enter & 1667 & 0.00000 & 11.71964 & 0.00000 & 0.04723 & 0.04723\\
+exit & 1441 & 13.10650 & 0.00000 & 0.05253 & 0.00000 & 0.05253\\
+retained & 10139 & 15.72478 & 15.66065 & 0.06582 & 0.06552 & 0.00431\\
+\bottomrule\end{tabular}\end{center}}
+Here support means positive projected minutes on the indicated side of the transaction. An exit need not be a formal departure. An existing player can lose all projected minutes. This definition differs from the returning-player benchmark that includes positive prior minutes even when the after allocation falls to zero.
+
+Entrants receive 11.72 projected minutes and .0472 of the terminal opportunity distribution on average. Retained players experience a mean absolute share movement of .00431 against a net average movement of about $-.00030$. The former captures redistribution among incumbents that cancels in the latter. Summing absolute changes across both sides and dividing by two yields the mass statistic in the scenario ledger.
+
+For a simplified lineup with fixed nonnegative incumbent rates $u_i$ and total $U$, adding intensity $v$ and leaving other intensities unchanged rescales each share by $U/(U+v)$. The resulting loss for player $i$ is
+\[
+ \frac{u_i}{U}-\frac{u_i}{U+v}
+ =\frac{u_i v}{U(U+v)}.
+\]
+Summing over incumbents gives $v/(U+v)$ exactly. This conservation identity motivates the measured displacement statistic. In a five-player rotation the weights can instead increase for an incumbent whose projected partners change. Any claim of improved shot quality requires an additional formation model conditional on those partners.
+
+The supplementary analyses used frozen case exports after the historical test. They identify a useful score-margin diagnostic and a failure of the added defensive channel. A prospective validation should preregister the margin baseline, insist on available deployment forecasts and compare to an independently reconciled final score.
+\section{Replication and research use}
+This is a private working paper. All figures and tabulated estimates come from aggregate exports of the local V9 release. The experiment manifest records the plan and release digest. Each exhibit has a corresponding entry in the experimental log. The evidence ledger identifies source files by SHA-256. Case-level forecasts, model objects and outcome records stay in the private results tree. Do not infer health, work ethic or contractual entitlement from recorded absences or estimated opportunities. Historical selection may encode unequal access to playing time.
+
+Rebuild with \texttt{sh veteran/skills\_v9/replay.sh} in a fresh output tree with the pinned inputs. Compare the results with the registered case and fold ledgers. Regenerate exhibits with \texttt{papers/build.py --v9} using the local PaperOrchestra environment. A standalone source bundle requires only its flattened manuscript, two vector graphics and a TeX installation. The build uses PaperOrchestra's local PDF extraction utility \cite{orchestra}. It makes no external writing requests. Automated extraction and hash checks leave scientific review to the reader.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{cqr} Y. Romano, E. Patterson and E. Candès. Conformalized Quantile Regression. \arx{1905.03222}.
+\bibitem{shift} I. Gibbs and E. Candès. Adaptive Conformal Inference Under Distribution Shift. \arx{2106.00170}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}

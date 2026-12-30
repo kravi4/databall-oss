@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{39}{Synthetic basketball trajectories}{Databall Research Foundations X --- Synthetic Basketball Dynamics and Joint Embedding Predictive Architecture}{Exploratory}
+\begin{abstract}
+Can a latent prediction loss help recover a basketball player who disappears from view? We trained nine compact models on simulated possessions. The joint embedding predictive architecture (JEPA) produced 10.471 feet of reconstruction error against 10.469 for a matched supervised model. No method restored every missing point within five feet for a whole possession. Fully absent players accounted for 71.7\% of pooled squared error. The first priority is to identify where a missing player could be, before scaling the network.
+\end{abstract}
+\section{Decision and evidence boundary}
+We test whether to expand a local trajectory model. Our contribution is a paired simulator, controlled corruption protocol and comparison of latent training with identical coordinate supervision. We borrow attention from Vaswani et al.\ \cite{att} and the representation prediction principle from V-JEPA 2 \cite{vj}. The inputs here are synthetic planar coordinates. We use neither their weights nor image tokens. No historical games, outcomes, prior benchmark clips or real identities enter this experiment. The official WM01--03 milestones remain pending. No estimate here measures NBA performance or acquisition value.
+
+The frozen rule requires at least 15\% lower root mean squared error (RMSE) and higher whole-possession continuity against the strongest eligible validation control for the task. The two comparisons are descriptive. There is no confirmatory test family or model promotion. All nine runs used one fixed recipe.
+\section{Generator and exclusions}
+Each independent seed yields eight seconds at 5 Hz with ten ordered player slots and a ball. Positions are feet on a $94\times50$ court. Offense steers toward five distinct landmarks. A scripted screen changes the handler's route and the screener rolls. A switch exchanges two defensive targets. A weak-side cut or transition varies timing. Defenders anticipate assignments using current velocity. Two five-step passes interpolate to the intended receiver. The carrier is undefined in flight. The ball has no height or spin. Screens are intended movements, without a contact or success label.
+
+\clearpage
+\section{Dynamics and observation process}
+For step $h=0.2$ seconds let $C_b(v)=v\min(1,b/(\|v\|+10^{-9}))$. With destination $g_i$, anticipated separation $d_{ij}=p_i-p_j+0.18(v_i-v_j)$ and positive part $[\cdot]_+$, use
+\[
+ u_i=C_{18}\left(2(g_i-p_i)+7\sum_j[4-\|d_{ij}\|]_+
+ \frac{d_{ij}}{\|d_{ij}\|+0.01}\right),\;
+ v'_i=C_{18}(v_i+C_{32h}(u_i-v_i)),\; p'_i=p_i+h v'_i .
+\]
+We reject player pairs below 1.5 feet at sampled times, boundary exits and ball speeds above 70 feet per second. The first two steering designs exhausted the retry limit on a transition. Starting defenders farther ahead with forward velocity resolved the failure. This rejection sampler selects easier paths and cannot rule out between-frame collisions.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Partition & Configurations & Rejected draws & Accepted & Hidden points (repair)\\\midrule
+Training & 4 &121&192&29,730\\
+Validation &2&27&32&4,745\\
+Evaluation &2&55&64&9,870\\\bottomrule
+\end{tabular}
+\end{center}
+Seeds start at 10000, 20000 and 30000. We alternate configurations equally. Test plays combine a switching screen with transition or a weak-side cut. All 3,168 individual trajectories had distinct byte digests. Mirrored tactics and shared generator assumptions remain dependent. No accepted cases were dropped.
+
+For repair combine 3\% point dropout, a scripted moving crop, player proximity below 2.7 feet, an eleven-step gap and one absent player. Exchange two observed identities for four steps and delay one stream by a tick for five. Hidden points are erased before corruption. Newly missing readings join the target mask. Visible corrupted readings remain context and are excluded from the loss at those times. For forecasting reveal 30 clean steps and predict the remaining ten jointly. No future observation is available. Fixed-mask perturbations of hidden points leave inputs unchanged. Mask geometry itself carries information.
+
+\clearpage
+\section{Matched estimators}
+Persistence carries the latest observation. Velocity extrapolates the last two observations over elapsed ticks. Linear interpolation uses both endpoints and extends the closest endpoint outside support. Without history these controls use court center. The filter models each axis as position and velocity with
+\[
+ A=\begin{pmatrix}1&h\\0&1\end{pmatrix},\quad Q=\operatorname{diag}(0.1,5),\quad H=(1,0),\quad R=0.25 .
+\]
+Start at center and zero speed with covariance $\operatorname{diag}(500,100)$. Predict $P^-=APA^T+Q$ and $s^-=As$. On observation $y$, add $P^-H^T(HP^-H^T+R)^{-1}(y-Hs^-)$ to the state and deduct the gain times $HP^-$ from covariance. The backward smoother adds $P_t A^T(P^-_{t+1})^{-1}(s^*_{t+1}-As_t)$ to each filtered state. These Gaussian assumptions are approximations. Neither smoothing nor two-sided interpolation is a forecasting control.
+
+\subsection*{Student and target}
+At each of $40\times11$ slots encode masked coordinates divided by 50, a missing flag and learned slot and time embeddings. Use one spatial and one temporal attention block of width 24, three heads and feedforward width 48. Attention requires $TN^2+NT^2=22,440$ scores per head. The predictor joins the resulting features to an interpolation anchor $b$ and applies a two-layer network with GELU and layer normalization. For an entirely missing slot use the visible frame mean or court center. Forecast anchors reduce to persistence.
+\[
+ z=g_\phi(f_\theta(X_C),b),\quad q=\operatorname{stopgrad}(f_{\bar\theta}(X)),\quad
+ \hat p=b+5Wz+5c,\quad \bar\theta\gets .99\bar\theta+.01\theta .
+\]
+The target sees clean training data only. Observed coordinates replace predictions outside the mask. Minimize half the mean absolute difference of unit-normalized latent vectors plus coordinate MSE scaled by $10^2$ in the denominator, 0.1 times mean absolute velocity error divided by 20 on edges touching gaps, and 0.1 times mean positive excess player speed divided by 18 plus boundary excess divided by 20 inside the same penalty. Supervised removes latent loss. The second ablation removes only the penalty.
+
+\clearpage
+\section{Evaluation on unseen tactical combinations}
+\textbf{Reconstruction}\par\smallskip {\small\begin{tabular}{lrrrrrrr}\toprule Method & RMSE & ADE & FDE & Hit & Whole & Track & Viol.\\\midrule
+hold & 17.455 & 12.116 & 7.049 & 47.0 & 0.0 & 40.3 & 0.0\\
+velocity & 22.307 & 15.016 & 13.914 & 41.5 & 0.0 & 30.4 & 12.7\\
+filter & 21.781 & 14.920 & 13.610 & 43.7 & 0.0 & 33.3 & 13.9\\
+linear & 15.831 & 10.067 & 5.520 & 56.3 & 0.0 & 56.2 & 0.7\\
+smooth & 18.934 & 11.607 & 10.364 & 56.4 & 0.0 & 56.1 & 9.7\\
+JEPA & 10.471 & 6.934 & 4.283 & 57.8 & 0.0 & 56.2 & 7.9\\
+supervised & 10.469 & 6.939 & 4.259 & 57.8 & 0.0 & 56.4 & 8.2\\
+noPhysics & 10.471 & 6.934 & 4.283 & 57.8 & 0.0 & 56.2 & 7.9\\
+\bottomrule\end{tabular}}\par\medskip
+\textbf{Forecast}\par\smallskip {\small\begin{tabular}{lrrrrrrr}\toprule Method & RMSE & ADE & FDE & Hit & Whole & Track & Viol.\\\midrule
+hold & 5.511 & 2.789 & 3.470 & 83.5 & 4.7 & 74.6 & 0.0\\
+velocity & 10.916 & 6.441 & 12.024 & 60.6 & 0.0 & 23.6 & 14.4\\
+filter & 11.194 & 5.854 & 10.816 & 71.6 & 0.0 & 55.1 & 17.1\\
+JEPA & 5.530 & 2.913 & 3.623 & 83.4 & 5.7 & 75.1 & 0.0\\
+supervised & 5.524 & 2.908 & 3.600 & 83.5 & 5.7 & 75.2 & 0.0\\
+noPhysics & 5.530 & 2.913 & 3.623 & 83.4 & 5.7 & 75.1 & 0.0\\
+\bottomrule\end{tabular}}\par\medskip
+For possession $i$ let $U_i$ contain missing entity-times and $d$ denote planar distance error. RMSE is $\sqrt{\operatorname{mean}_i\operatorname{mean}_{U_i}d^2}$. Average displacement error (ADE) averages $d$ instead. Final displacement error (FDE) averages the last hidden point per affected track. All are feet, lower is better. Average over network seeds before the square root. A three-foot lateral and four-foot longitudinal miss counts as a hit at the inclusive five-foot threshold. Whole requires every target to hit, Track every target on one affected entity, averaged across affected entities including the ball. Higher percentages are better. Violations count hidden points outside court or arriving faster than the speed bound. Outgoing transitions to visible readings are excluded. Smaller is better. All methods issue complete predictions.
+
+\subsection*{Paired uncertainty}
+Resample the 64 possession indices jointly across arms 10,000 times, retaining all optimizer seeds within each draw. JEPA minus supervised repair RMSE was $+0.002$ feet (percentile interval $[-0.008,0.013]$). Forecasting 7,040 hidden points gave $+0.019$ feet versus persistence ($[0.003,0.034]$). Relative gains were about $-0.02\%$ and $-0.34\%$. Forecast whole continuity increased by 1.04 percentage points (interval 0 to 3.13). Repair continuity was zero throughout. The bootstrap cannot establish a zero population rate. Intervals condition on these models and scenario mix. With 64 cases one success changes a single seed's rate by 1.56 points. We cannot reliably detect small continuity gains. No probability forecast or calibrated confidence is claimed.
+\clearpage
+\section{Why continuity failed}
+\plot{forest}{Test seed 30000, time 6.6 seconds. Red lines connect estimates to hidden truth. The two learned models share a strong positional shortcut.}
+A post hoc decomposition separates 2,560 points from completely absent players and 7,310 points from partially observed entities. Their respective RMSEs were 17.56 and 5.98 feet. Absent players caused 71.7\% of pooled squared error, a point-weighted diagnostic distinct from the primary possession weighting. Partial players alone scored 5.95 feet. The uncorrected anchor scored 10.47145 feet overall against 10.47095 for JEPA. A comparison to the linear baseline alone would incorrectly credit the network for the fallback to a visible centroid.
+
+When a player never appears, two feasible paths can share the same observations. Under squared loss the optimal point estimate is the conditional mean, since expected squared distance decomposes into conditional variance and squared distance from that mean. This mean can lie between feasible routes. Neither low latent loss nor a plausible animation validates an individual route. Next vary the duration of a visible prefix and compare against the same centroid anchor. Separate ball errors and evaluate multiple hypotheses before enlarging the model.
+\clearpage
+\section{Reproducibility and limitations}
+\plot{diagnostic}{Forecast at the same instant. Predictions extend the prefix ending at 5.8 seconds. Both examples were selected by index.}
+Use AdamW at 0.0003 with default weight decay 0.01, batch 16, gradient clipping at one and four shuffled epochs over 384 paired training examples. Seeds 17, 27 and 41 yielded repair RMSEs of 10.465, 10.451 and 10.497 feet. Forecast errors were 5.535, 5.522 and 5.533. The transition scenario produced 6.88 feet versus 3.72 for the half-court cut. A simple last position can dominate on nearly settled plays.
+
+Each of 96 updates per run required finite nonzero gradients and no teacher gradients. Reloaded student predictions matched exactly on the last minibatch. Final student and teacher channels cleared the variance floor $10^{-5}$ and effective rank floor two. Effective rank is $\exp(-\sum p_j\log p_j)$ for normalized squared singular values of centered activations. A constant tensor failed the variance control. These checks cover the last batch, not all future dynamics. Training took about 2.2 to 2.6 seconds per model on three CPU threads. Across three seeds the JEPA forward passes took 0.059 seconds for repair and 0.122 for forecast, excluding preparation and loading.
+
+\clearpage
+\section*{Technical appendix and decision}
+\begin{enumerate}
+\item Generate seeded possessions twice. Reject invalid geometry, verify velocity and acceleration limits and check exact track uniqueness. Keep previous failures in the run log.
+\item Build masked views before encoding. Score identical target sets for every arm. Test constant-velocity recovery on a straight line and retain missing tracks even if no point was ever observed.
+\item Train with the clean target encoder detached. Save model, optimizer, target, random state and epoch. Select the eligible comparator using only validation RMSE. Reuse all fitted states for held-out evaluation.
+\item Save point predictions, case scores, paired intervals and failure examples. See the Sprint 10 register for commands and versions.
+\end{enumerate}
+Neither task passes the expansion criterion. Keep the simple controls and test a visible start for each player. Measure whether the residual predictor beats its own anchor on a fresh set of tactical families. Do not infer transfer from this generator to professional basketball. It supplies known slot order, scripted intentions and constrained noise. Ball altitude, physical contact, realistic substitutions and broadcast camera selection are absent. No real subjects or licensed tracking assets were used. There is no basis here for personnel decisions, deployment or an independent scientific disposition.
+\begin{thebibliography}{9}
+\bibitem{att} A. Vaswani et al. Attention Is All You Need. 2017. \arx{1706.03762}.
+\bibitem{vj} M. Assran et al. V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. 2025. \arx{2506.09985}.
+\end{thebibliography}
+\end{document}

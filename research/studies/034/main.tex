@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{34}{Basketball perception}{From player detection to continuous tracking}{V24}
+\begin{abstract}
+We measured player detection and court landmarks on newly acquired labeled basketball images and evaluated a conservative identity policy on 84 cached NBA clips. The strongest frozen detector matched 377 of 437 labeled players in 48 test images. A small court network reduced median normalized error from 0.082 to 0.035 but increased the ninetieth percentile. In seven historical games the new identity policy made zero exchanges and matched a no-exchange control exactly. Five of 80 player spans survived. The two experiments lack a common video test game. We retain V17 for offline research and reject tactical use.
+\end{abstract}
+\section{The decision and the data}
+A switch requires knowing which defender moved across the screen. One bad name early in a possession can invalidate every subsequent attribution. We ask whether to promote V24 to the research control for reconstructing such possessions. Optical proximity is a measurement check. It cannot establish tactical intent or the value of a roster move.
+
+We verified 1,689 V23 archive entries and 98 seal entries. Nine replayed tables matched byte for byte. The schedule covers seasons ending 2015 through 2026. The optical catalog has 632 nonempty SportVU games and 666 Game Pulse games with 19,440,900 records in the latter. Replay listings intersect 1,133 games. Only seven have the cached measurements needed here. No original paired video was available. Thus the historical benchmark covers two seasons, 50,393 native measurement records and three broadcast groups. The 853 pending review tasks yielded zero new independent human labels.
+
+We acquired separate player and court exports \cite{box,kpt}. The player release has 2,441 image entries, the court release 850. We sampled 250 and 172 with seed 24, respectively. We reserved Boston versus New York for testing and filenames containing Oklahoma for calibration. The remaining filenames formed training sets. Exact resized pixel hashes are distinct within each task. There may be repeated views, ambiguous filenames and overlap with prior detector training. The external annotations have no verified double-review record. We use them as benchmarks, never as optical truth.
+
+\section{Visual estimation}
+The player split was 170/32/48 and the court split 120/20/32. We resized BGR input to $224\times128$ and normalized channels to $[-1,1]$. Each model uses six convolution blocks with normalization and ReLU, two stride-two reductions, two dilated layers and a pointwise output at $56\times32$. The object head predicts player, number and ball centers, plus player offset and size. The court network uses 48 landmark logits. Only visibility code two supplies positive targets. This treats unlabeled locations as background, a possible source of bias.
+\[
+ L_c=-\frac{\sum[y(1-p)^2\log p+0.012(1-y)p^2\log(1-p)]}{\max(1,\sum y)} .
+\]
+We evaluated logarithms via softplus, added mean absolute regression loss at positive player centers, and optimized for 16 epochs on Metal with AdamW at 0.003 and batches of twelve. Peak suppression and a calibration F1 threshold of 0.70 decode player boxes. For reference we ran both frozen YOLOX configurations at their original settings. One-to-one matching prioritizes the maximum count at IoU at least 0.50 and breaks ties by summed IoU. Player action subclasses count as players. Referees are excluded.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Detector & Hits & Issued & Recall & F1\\\midrule
+New player &231&376&52.9\%&56.8\%\\
+Wide player &356&373&81.5\%&87.9\%\\
+Square player &377&386&86.3\%&91.6\%\\
+Wide ball &19&28&40.4\%&50.7\%\\
+Square ball &28&28&59.6\%&74.7\%\\\bottomrule
+\end{tabular}\end{center}
+There are 437 player and 47 ball labels. For example, the square player score is $754/(437+386)$. Its matched bottom-edge error averages 0.0053 image heights. A box edge may represent a shoe in the air. Independent floor contact, segmentation and anatomical supervision remain unavailable.
+
+For a landmark at $(u,v)$ we score the norm of error after dividing each axis by its corresponding image dimension. The training mean placed 100 of 390 visible points within 0.05. The network placed 232, but its 90th percentile rose from 0.274 to 0.337. Exploratory rejection at the calibration 90th percentile of peak scores kept 131 predictions. Of these 130 were visible and 115 accurate. This leaves only 29.5\% recall. A planar camera would require at least four noncollinear, physically identified points per frame, with image point $p\sim H[X,Y,1]^T$. A low image residual alone cannot verify orientation, scale or the inverse projection at a player's foot. We did not assume an undocumented map of landmark IDs to feet.
+
+\section{Historical protocol and estimation}
+For required samples $I$ and player $i$, let $x_{it}$ be the reference court position in feet and $K_{ij}$ a track token. At 5 Hz the frozen comparison uses $j=t-2$. Success requires
+\[
+ S_i(I)=\ind\{|\{K_{i,t-2}:t\in I\}|=1\}
+ \prod_{t\in I}\ind\{\text{issued and }\|\hat x_{i,t-2}-x_{it}\|_2\le5\}.
+\]
+All 1,210 targets at unavailable negative indices count as misses. Targets number 68,670. Precision divides correct named positions by all issued positions on eligible frames. A gap, cut or displacement over seven feet starts a new token. A single miss in 24 frames yields zero span credit even at 95.8\% sample recall.
+
+The cached branch carries forward V23's timing offset T, mask and ankle regression D, bounded planar correction C and motion filtering and gated graph recovery G. Corrections are learned holding out each of SportVU, the regular-season Pulse game and the Finals series in turn. These retrospective folds permit future information within the training pool. They cannot measure prospective roster performance. The three fitted time offsets range from minus 29 to minus 12 ms. Only 16 of 82 event candidates support unique timing checks with a median absolute discrepancy of 350 ms. Broadcast presentation time is observable. The physical event clock remains uncertain.
+
+For I, partition a team into consecutive intervals with the same track tokens and segment. Require at least four samples. Pool alternating OCR measurements on a track through the interval, including at most 30 seconds of preceding history. This is offline. With positive and complementary OCR scores $a,b$, let $q=\log(1+20a(1-b))$. For a proposed name $k$ in place of $n$, use $z=q_k-q_n$ and score
+\[
+ W_{nk}=\min(3,\sqrt m)\operatorname{mean}(\operatorname{clip}(z,-1,1))-0.65 .
+\]
+Require both names in the lineup, $m\ge3$ and at least 60\% of differences above 0.05. Identity edges score zero. Maximize assignment score within each team in cubic time and reject the whole change if any exchanged edge has nonpositive weight. This enforces exclusivity within the interval. It cannot discover a player absent from the original tracks. We preserved separate labels for 0 and 00.
+\begin{verbatim}
+For each held broadcast group
+    fit corrections on remaining groups
+    apply every component subset without held references
+    segment tracks and seal predictions
+Compare with fixed reference clocks and player names
+Resample whole games, then windows as a sensitivity check
+\end{verbatim}
+A secondary model fits a regularized five-way softmax to first, mean, maximum, standard deviation, last and threshold frequency of jersey evidence. A target is the nearest same-team reference within three feet with two feet of separation to the next candidate at the track midpoint. These are selected optical proxies, vulnerable to timing error. Among 652 eligible tracks the learned head got 128 of 613 nonflat calls correct versus 129 for pooling. Single-frame scores got 35 of 196. Five-way uniform guessing has 20\% expected accuracy. None justifies changing names automatically.
+
+\section{Historical comparison}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Arm&Entry&Held&Hits&Issued&Recall \%&Precision \%\\\midrule
+V14 & 23 & 5 & 30423 & 61288 & 44.30 & 49.64\\
+V15 & 24 & 5 & 30948 & 62209 & 45.07 & 49.75\\
+V16 & 23 & 5 & 30911 & 62337 & 45.01 & 49.59\\
+V17 & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V18 & 25 & 5 & 33038 & 66080 & 48.11 & 50.00\\
+V19 & 27 & 5 & 32951 & 66116 & 47.98 & 49.84\\
+V20 & 27 & 5 & 32594 & 64140 & 47.46 & 50.82\\
+V21 & 27 & 5 & 30070 & 64081 & 43.79 & 46.92\\
+BCRTS & 27 & 5 & 32840 & 64080 & 47.82 & 51.25\\
+V22 & 28 & 5 & 32905 & 64093 & 47.92 & 51.34\\
+T & 25 & 5 & 32699 & 64080 & 47.62 & 51.03\\
+I & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+D & 25 & 5 & 32651 & 64080 & 47.55 & 50.95\\
+C & 28 & 5 & 32787 & 64080 & 47.75 & 51.17\\
+G & 26 & 5 & 32806 & 64080 & 47.77 & 51.20\\
+TDCG & 28 & 5 & 32909 & 64080 & 47.92 & 51.36\\
+V23 & 28 & 5 & 32408 & 64080 & 47.19 & 50.57\\
+V24 & 28 & 5 & 32909 & 64080 & 47.92 & 51.36\\
+\bottomrule\end{tabular}\end{center}
+The actual V24 positions and tokens matched TDCG on all 84 clips. Relative to V23 the 501 recovered hits reflect avoiding a harmful intervention. Direct V23 exchanges lost 524 hits and gained 20, with three net gains on neighboring estimates. V24's identity utility is zero. Camera and motion had mean marginal contributions of 110.25 and 112.58 hits over component permutations. Timing added 14.08 and grounding lost 0.92. Grounding ranged from $-22$ to $+31$ depending on companion components. On 59,683 common predictions RMSE worsened from 19.61 to 19.69 feet versus V17.
+
+SportVU held 0/33 with 5,082 hits on 10,615 targets. Pulse held 5/47 with 27,827 hits on 58,055 targets. The sole complete ten-player opportunity failed. Of 80 spans, 52 failed immediately. Across first failures there were 52 position errors, 20 missing estimates and three boundary losses. Privileged clip timing yields 11 spans, identity relinking eight and their combination 17. Repairing off-target positions alone gives 19. These label-assisted interventions have overlapping effects and provide no deployable predictions.
+
+Only five games contribute strict spans with Kish effective count 3.18. All paired outcomes versus V17 coincide. The 10,000 game and window resamples each give zero contrast throughout. This degenerate result gives no evidence of equivalence. Even five nonzero independent signs allow minimum two-sided probability $2/32$. Holm across 31 factorial contrasts leaves the primary adjusted probability at one. With assumed game SD 0.10 and target gain 0.05, a normal approximation gives $(2.80\cdot0.10/0.05)^2$, or 32 independent games before exclusions. Finals dependence further limits inference.
+
+\plot{forest}{New visual measurements, exploratory rejection, historical component contributions and ACB sensitivity. Each panel has a different population.}
+\section{Motion and tactical limits}
+On a separate 30-second local sample we decoded 901 frames, detected on 88 and propagated anonymous boxes using five interior points with forward and reverse optical flow. At least three points must return within two pixels. Median motion updates each box. Fourteen image-change triggers reset tracks. On nondetection frames sampled by the previous detector, agreement was 730 of 1,122 reference boxes with 967 proposals. That detector is a proxy. At 113.16 seconds wall time, extrapolation to two hours at the same frame rate gives roughly 7.5 machine hours before training or review. No cloud cost was incurred.
+
+The cached ball estimate got 1,586 of 7,215 eligible planar positions correct. Short interpolation raised this to 2,552. Height remains unverified. On 20,940 artificial optical examples the V23 recovery network reached 91.86\% five-foot accuracy with clean endpoints. It uses a probabilistic residual around interpolation, trained with corrupted endpoints. On 528 natural gap samples it hit 71 versus 77 for linear interpolation despite lowering mean error from 21.21 to 20.98 feet. No proposed bridge passed the primary gate.
+
+For 1,520 screens from ten separate ACB games \cite{sc}, the nearest defender matched the tagged ball-handler defender 94.1\% of the time. We independently perturbed both teams' relevant coordinates 100 times. Isotropic per-axis SD of one, two and five feet gave 92.2, 85.8 and 62.2\% agreement. The corresponding radial RMSE for one player is $\sqrt2\sigma$. On 2,073 complete matched NBA frames, nearest-opponent agreement was only 56.2\%. The ACB experiment suggests testing below two feet per axis before using proximity. It cannot validate switch intent. PL-NBA's 31,964 actions in 6,408 possessions \cite{pl} remain unpaired with these images.
+\plot{diagnostic}{Optical stress tests, natural errors, single-draw screen perturbations and selective historical prediction. The V23 motion network is unchanged.}
+\section{Decision and next experiment}
+Reject V24. The 9/80 threshold, positive correction utility and independent entry evidence are unmet. The strong target is 16/80. Keep the frozen control. First obtain authorized continuous pre-roll with independent identities and physical clock anchors. Then verify court semantics and shoe contact on synchronized frames. Compare square detection plus short flow with direct detection under blinded review. Require new series before promotion. No footage or private case records accompany this paper. Recheck rights before reuse outside local research.
+\begin{thebibliography}{9}
+\bibitem{box}\href{https://huggingface.co/datasets/koppolusameer/basketball-coco-player-detection}{Sameer Prasad Koppolu, basketball player detection export}.
+\bibitem{kpt}\href{https://huggingface.co/datasets/koppolusameer/basketball-keypoint-detection-yolov8}{Koppolu, basketball court keypoint export}.
+\bibitem{sc}\href{https://github.com/SkillCorner/opendata-basketball}{SkillCorner open basketball data}.
+\bibitem{pl}\href{https://github.com/holhouse/PL-NBA-Dataset}{PL-NBA annotation release}.
+\end{thebibliography}
+\end{document}

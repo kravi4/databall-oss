@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{68}{Scouting teammate relationships}{Which teammate relationships deserve a closer look? A twelve-season test of NBA scouting shortlists}{Private exploration}
+\begin{abstract}
+A scout with fifty investigations to allocate can choose between recurring changes in close shots and a broader set of finishing patterns. We replayed 115,375 directional hypotheses on historical NBA possessions. Interleaving five channels preserved 23 practical repeats among fifty leads while expanding coverage from two channels to five. The paired interval included substantial harm. Ranking by estimated practical probability yielded 32 repeats but concentrated 48 leads in close shots. A subsequent search restricted to repeated assist credits yielded 31 across five channels. This last comparison is hypothesis generation. None passed the inherited full-family correction.
+\end{abstract}
+
+\section*{BI21-R \quad Decision and evidence}
+Study 061 defined the matched volume contrast \cite{volume}. Study 064 separated a recipient's dunk rate from wider scoring changes \cite{case}. Study 065 found 49 close-shot leads in its first 50 \cite{parent}. Here we separate the value of a varied scouting queue from the probability that a recorded change repeats. We also require the investigator to show the strongest contrary game and test alternative lineup explanations.
+
+Our unit is a directed source $i$ and recipient $j$ within franchise, ending season 2015--2026, competition and quality tier. Each of 23,075 supported records contributes five slots. Of 115,375 slots, 112,105 are strict and 3,270 sensitivity only. Playoffs account for 3,725. The inherited population requires at least 200 controls per arm, ten games and game effective size eight. It selects on full-season overlap. Holds are excluded. The historical sample and dozens of examples were exposed during development. These are retrospective comparisons, with no decision-time or independent expert validation.
+
+\textbf{Protocol.} Hash each padded game identifier with the BI20 prefix. Use residues 0 through 5 for discovery and the remainder for replay. No player name, held result or example rank enters the selection formulas. Require four discovery games, effective size three and mass 30, then three held games, effective size two and mass 20. A repeat requires one event per 100 in the original direction or more. The primary adaptive top 50 must span four mechanisms and beat BI20 with a positive paired season-bootstrap lower endpoint. No deployment authority follows from this test.
+
+\newpage
+\section*{BI21-A \quad Matched rates and count likelihood}
+For game $g$ and number $k$ of players sharing the source position, let $n_{ga}$ count retained offensive controls with $j$ present and source status $a\in\{0,1\}$. Within each $(g,k)$ keep positive common mass $m=\min(n_{g0},n_{g1})$. Each observed event receives weight $m/n_{ga}$ in the descriptive rate. For total mass $M=\sum m$ and game mass $M_g$, effective games equal $M^2/\sum_g M_g^2$. The matched change is
+\[
+ D=100 M^{-1}\sum_{g,k}m(Y_{g1}/n_{g1}-Y_{g0}/n_{g0}).
+\]
+Count dunk attempts, attempts labeled cutting, alley-oop attempts, assist-marked made layups and placed twos within four feet separately. These overlap. A cut without a finish cannot enter this dictionary. Cutting labels are absent in 2015. We reserved their slots and excluded them from model estimation. Integer game-stratum counts reproduced both arms of the weighted release.
+
+\textbf{Partial pooling.} For each season and mechanism, estimate a negative-binomial model with variance $\mu+\phi\mu^2$,
+\[
+ \log\mu=\log(n_{ga}r)+b_{k,c,t}+v_j+h_{ij}+
+ (a-1/2)(u_i+\theta_{ij}).
+\]
+Here $r=(\sum Y+0.5)/\sum n$ is the channel reference rate. Pair terms include team, competition $c$ and tier $t$. Shared source slopes allow a creator to recur across recipients. Independent zero-mean Gaussian scales are $0.4,1.25,0.35,0.18$ for $b,v,h,u$. Pair slope scales are $0.45,0.45,0.65,0.35,0.25$ in the above channel order. They are assumptions. Multiple directions reuse possessions, so this is a composite likelihood.
+
+With coefficient vector $w$ and prior precision $P$, minimize
+\[
+ \sum[(Y+1/\phi)\log(1+\phi\mu)-Y\log\mu]+w^\top Pw/2 .
+\]
+The linear predictor derivative is $(\mu-Y)/(1+\phi\mu)$. Use indexed reductions and L-BFGS, one linear pass per objective evaluation. Start at $\phi=.1$, update via $\sum[(Y-\mu)^2-Y]/\sum\mu^2$ clipped to $[.005,3]$, and refit. All 59 fits converged. Shared nuisance terms and dispersion stay fixed in the uncertainty calculation.
+
+\newpage
+\section*{BI21-A \quad Ranking and calibration}
+Write $T=u_i+\theta_{ij}$ and let $R$ be the overlap-weighted midpoint rate per 100. Model change is $2R\sinh(T/2)$. Approximate the joint covariance of the pair midpoint and slope by the inverse conditional information
+\[
+ \left[P_{pair}+\sum \frac{\mu}{1+\phi\mu}zz^\top\right]^{-1},
+ \qquad z=(1,a-1/2)^\top .
+\]
+Propagate both terms by the delta method for change. For slope error $s$ report $\Phi(T/s)$ and the smaller sign probability. Conditional on $R$, the probability score is
+\[
+ Q=\Phi\{[\operatorname{sign}(D)T-2\operatorname{asinh}(1/(2R))]/s\}.
+\]
+Because the latent rate can exceed one event even when noisy game differences reverse, this score cannot be interpreted as the chance of a held hit.
+
+\textbf{Queue.} Favor less common opportunities with $U=Q/\sqrt{1+MR/100}$. Compute the non-dominated probability--novelty frontier within channel. Order by $U$ and break ties by ID and channel. Equal interleaving sorts within-channel ranks $r_m$ across lists. Adaptive interleaving sorts $r_m/\sqrt{N_m}$ for $N_m$ supported directional leads. The queue contains 90,357 non-negligible directions. This is a scouting preference, independent of inferential family size.
+
+\textbf{Calibration.} Simulate 1,000 edges per mechanism under each of two regimes, 20 games per arm, 15 controls each, shared Gaussian source and recipient terms, and dispersion 0.2. With heterogeneous slopes the nominal 95 percent conditional intervals covered 92.6 to 95.3 percent. Under zero slopes, 51 of 5,000 edges nevertheless had estimated false-sign probability at most .05. In replay the directional Brier score on nonzero contrasts was .277 versus .250 for a coin. The conditional sign estimates are too confident for decisions. The diagnostic interval combining delta variance with the observed held sandwich variance covered 96.3 percent on 111,920 comparable rows. It uses held errors and is unavailable as a prospective prediction interval.
+
+\textbf{Inference.} Retain one-sided exact signs across informative held games, ties removed at $10^{-10}$, unit $p$ for abstentions. Of 89,346 tested directions, none passed Benjamini--Yekutieli at .05 over all slots. The minimum raw $p=2^{-16}$ exceeds the first step threshold. Game independence remains an assumption.
+
+\newpage
+\section*{BI21-A \quad The cost of variety}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+First 50 & Channels & Repeats & Opposite by one & NDCG\\\midrule
+BI20 & 2 & 23 & 14 & 0.524\\
+Magnitude & 1 & 29 & 14 & 0.576\\
+Probability & 3 & 32 & 8 & 0.708\\
+Novelty & 4 & 22 & 13 & 0.448\\
+Equal & 5 & 23 & 13 & 0.457\\
+Adaptive & 5 & 23 & 15 & 0.462\\
+\bottomrule\end{tabular}
+\end{center}
+NDCG discounts each practical repeat at rank $r$ by $1/\log_2(1+r)$ relative to an all-hit list. Probability removes novelty and interleaving. Novelty uses $U$ globally. Equal and adaptive use the same $U$ within each list. None of these diagnostics changes the primary comparison.
+
+\begin{center}\includegraphics[width=.95\linewidth]{diagnostic.pdf}\end{center}
+The paired 95 percent interval for the adaptive precision difference was $[-.235,.242]$ across 10,000 season resamples. Reweighting held games with 2,000 shared exponential draws gave $[-.20,.10]$. These condition on the selected queue. At 500 leads adaptive lost 30 repeats relative to BI20. At 50, the largest channel fell from 98 to 24 percent. The gain in breadth is real for this queue. The preregistered improvement criterion failed. At this budget one lead changes precision by two percentage points. The observed uncertainty cannot resolve small gains.
+
+\textbf{Additional experiment after viewing results.} Require $D>0$ and a uniquely attributed source assist in at least three discovery games. Rank within mechanism by
+\[
+ \frac{100W}{M+100}\sqrt{G/(G+3)}\min(1,D)
+\]
+for weighted credits $W$ across $G$ games, then interleave equally. Among 5,511 qualifying leads this produced 6, 31, 59 and 219 repeats at 10, 50, 100 and 500. It selects positive and already converted plays. Comparison with a two-sided queue is descriptive. Test against positive-only competitors on fresh data before recommending a change.
+
+\newpage
+\section*{BI21-B \quad Scoring, opportunity and context}
+Allocate each attempt once in order of lob, dunk, cut, marked layup, close two and remainder. Let $p_a$ be attempts per 100 and $v_a$ observed points per attempt within a category. Use
+\[
+ p_1v_1-p_0v_0=(p_1-p_0)v_0+p_1(v_1-v_0).
+\]
+If off attempts vanish, keep on points as unsupported. If on attempts vanish the conversion term is zero. In 7,150 directions a category added points without off support. Remaining recipient scoring equals recorded points less field goals. All 23,075 rows recover the BI17 attempt and point contrasts. A second split uses inherited neutral shot probabilities to separate expected field points from finishing. For totals, sum centered game contributions $100d_g-M_gD$, square each before summing and divide by $M^2$ with factor $G/(G-1)$ for $G$ games. This preserves within-game covariance. Category attribution depends on precedence, especially for made-only marks.
+
+\textbf{Alternative exposure mix.} Cross-fit by game residue parity. Within each training half smooth counts from competition and tier through position pair, $k$ and opponent, then direction and direction by $k$, with 300, 250 and 100 pseudo-controls. Estimate on share $e$ and arm rates $f_a$. For $N=n_0+n_1$, aggregate
+\[
+ N(f_1-f_0)+(Y_1-n_1 f_1)/e-(Y_0-n_0 f_0)/(1-e)
+\]
+and scale by $100/\sum N$. This augmented inverse-probability estimator targets all supported exposure. Compare to the plug-in and $N$-weighted observed differences. Under overlap and exchangeability the augmentation cancels rate error when propensity is correct, or averages to zero under correct rates. Rotation choices can violate exchangeability. No share needed clipping outside $[.05,.95]$. Exclude 504 pairs from interpretation below eight effective games on either arm. Dunk changes switched sign in 13.4 percent of supported comparisons. A shift in target population can itself change sign.
+
+\textbf{Forecast check.} Held RMSE for zero, raw, mass pooling $MD/(M+500)$ and count predictions was 1.723, 2.149, 1.725 and 1.737. Across 24,689 unique adjacent-year strict regular transfers, zero scored 1.035 versus 1.089 for discovery counts and 1.045 for BI20 full-year pooling. For 263 franchise changes, counts lost 1.161 to 1.069. Preserve zero. Acquisition and team RAPM endpoints have different units.
+
+\newpage
+\section*{BI21-B/C \quad Graph and analyst checks}
+Embed 20,841 complete directions as standardized hierarchical changes, clipped at four standard deviations. Six-centroid $k$-means (ten starts) separated a 585-edge lob and dunk group from an 889-edge negative counterpart. Leave-one-edge-out outgoing and incoming means describe source and recipient tendencies. Subtract their average for complementarity. Flag negative deviations among two positive profiles for possible redundancy. These are diagnostic summaries. Adjusted Rand agreement was .815 across starts, .066 against standardized held rates versus .0005 after permutation, and .108 across 4,446 adjacent-year pairs. Stable optimization does not imply stable player types.
+
+\begin{center}\includegraphics[width=.94\linewidth]{forest.pdf}\end{center}
+\textbf{Twenty-one investigations.} The local analyst resolves the question, retrieves a lead, recounts on-court identities and attempts from earlier keys, seeks contrary games, then repeats matching by period and frequent teammate where supported. The top adaptive close-shot lead, Smart to Bradley, reversed from $+5.08$ to $-6.45$. Green to Iguodala playoff dunks persisted at $+2.55$, though further matching lacked support. Harden to Capela lob attempts and Conley to Gobert cutting finishes repeated at $+2.83$ and $+2.35$. These checks reuse historical evidence.
+
+Castle attempted $2.71-0.68=2.03$ additional dunks per 100 alongside Wembanyama but attempted 5.63 fewer shots overall. Adaptive rank fell from 8,322 to 14,211. Six discovery credits in six games put the relationship 169th among qualifying dunk leads. Eight total credits cannot identify an unobserved screen. Boston remains a permissions and abstention check only.
+
+\textbf{Audit appendix.} Seed 2121, case bootstrap seed 2001. An absent zero comparator and a column name collision interrupted two runs. Both were repaired and repeated. Keep the unselected failures and abstentions. No footage, prospective labels, publication or personnel decisions are authorized. Test fixed positive-only queues on the next independently closed season.
+\begin{thebibliography}{9}\small
+\bibitem{volume} Databall 061. Who takes the shots when a teammate plays?
+\bibitem{case} Databall 064. Where did Castle get his dunks?
+\bibitem{parent} Databall 065. Can a league-wide search rediscover Castle?
+\end{thebibliography}
+\end{document}

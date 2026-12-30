@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{09}{Broadcast tracking}{Why NBA broadcast tracking loses players during a possession}{V19 / development}
+\begin{abstract}
+We test whether clock transitions, court lines, foot points, appearance and short motion bridges improve continuous NBA player tracking. Across 84 clips, 12 strict windows contain 80 eligible player spans. The full candidate starts 27 spans correctly and retains five. The incumbent starts 25 and retains the same five. Issued precision falls from 50.99 to 49.84 percent. Position error is the first failure in 58 spans. When missing coordinates are simulated on a separate optical feed, a learned bridge improves short-gap accuracy, yet only four of 22 new broadcast estimates meet its nominal 90 percent radius. We retain the incumbent for research and withhold tactical use.
+\end{abstract}
+\section{Decision and sample}
+When a defender trails a ball screen, attributing the next closeout to the wrong teammate can reverse a scouting judgment. We ask whether one can follow the same named player within five feet across every sampled instant. This tests offline reconstruction given roster context. It offers no estimate of the value of a signing or of the effect of a defensive assignment.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Stage & Sample flow\\\midrule
+Archive & 632 matched SportVU and 666 Game Pulse entries\\
+Catalog overlap & 473 and 660 video listings respectively\\
+Selected development & 7 games $\to$ 84 clips $\to$ 50,393 native frames\\
+Evaluation grid & 8,400 instants $\to$ 68,670 player observations\\
+Strict subset & 5 games $\to$ 12 windows $\to$ 80 player spans\\
+Separate motion study & 6 training games, 1 calibration game, 1 test game\\
+\bottomrule
+\end{tabular}
+\end{center}
+Archive entries use local checksums or matching ZIP member names. Four empty SportVU rows are excluded. Game Pulse counts are manifest claims for 19,440,900 records. A listing alone establishes neither playable footage nor synchronization. The benchmark reuses selected 2015--16 and 2025--26 footage. The other ten seasons in the twelve-season horizon have no paired sample here. A single older game and five games from one recent series sharply limit external validity. All earlier versions have influenced research choices. No independent paired-video test has been established.
+\section{Measurement}
+At reference index $t$, evaluate the prediction at $t-2$ on a five hertz grid. Let $D_{it}$ be Euclidean error in feet for a correctly named player on the correct team, infinite for absence. With predicted track token $K$, the strict estimand over the fixed windows is
+\[
+ \widehat H={1\over80}\sum_{(i,p)}\ind\{|\{K_{it}:t\in p\}|=1\}
+ \prod_{t\in p}\ind\{D_{it}\le5\}.
+\]
+A one-frame miss ends the span. Samples before the available prediction boundary are failures. A start uses only the first indicator of spatial success. Recall divides hits by all eligible player observations. Precision divides by issued predictions at evaluable instants, including unmatched identities. More hits at lower precision can reflect greater willingness to guess. Consecutive five and ten second windows overlap and cannot support independent tests.
+
+For a timing perturbation $h$ in seconds, a local Taylor expansion gives $\delta x=vh+O(h^2)$ in feet. At 15 feet per second, a 400 millisecond error displaces a runner by six feet. The expansion assumes smooth motion and a fixed identity. A camera cut invalidates that assumption. We keep the historical time convention fixed throughout the main comparison.
+
+\section{Visual and motion evidence}
+CourtNet uses paired tracking during alignment and evaluates game-state reconstruction with a different metric \cite{court}. We separate reference-assisted alignment from video inference. KaliCalib provides a basketball registration baseline \cite{kali}. Our camera experiment estimates a smaller correction around pre-existing projections. SportsMOT provides annotated tracks for a separate appearance task \cite{mot}. The derivative-based approach to incomplete trajectories \cite{dbhp} motivates conditioning on both boundary velocities.
+
+Native video frame timestamps and decoded hashes matched the saved observations. We sample score changes from a layout-specific digit region, gated by adjacent OCR readings one second apart. These yield 1,109 potential transitions. The largest absolute pixel change in the interval approximates a tick. The countdown convention places the transition at the lower displayed integer. We compare that estimate with the paired clock and take a clipped-support median shift where at least 12 residuals lie within two seconds. This diagnostic uses feed metadata. It cannot determine the physical delay of a broadcast overlay.
+
+For court registration, let $P$ sample the boundary, lane, arcs and circles. For each offset $d\in\{-1,0,1\}^2$ feet, average $\exp(-D_E(H^{-1}(p-d))/2)$ over jointly visible samples. Here $D_E$ is pixel distance to the nearest unmasked edge and $H$ maps image to floor. A two-output ridge fit on 5,000 synthetic noisy radial score surfaces estimates translation. We take 45 percent of a bounded update only for baseline support above 0.1 and improvement above 0.025. The synthetic score distribution is an approximation. The model cannot correct an arbitrary lens or pose. Twelve provisional landmarks give mean error 1.856 feet before and 1.831 after correction.
+
+For each matched proposal within 2.2 feet, blend 28 percent of an ankle estimate based on lower-body contrast. We train a 128 to 96 to 32 appearance encoder with classification heads on two SportsMOT extracts. Held-out true-positive fractions are 1705/2541 and 1347/1364. These describe candidate classification. NBA instance segmentation lacks an independent mask test. Local cosine similarity to a track prototype minus a distance penalty gates new identities. Future observations are allowed. The procedure inherits prior detection, timing and identity errors.
+
+\section{Masked interpolation}
+Given endpoints $b,c\in\mathbb R^2$, duration $T$ and fraction $u$, we estimate
+\[
+ \mu=(1-u)b+uc+4u(1-u)T f_\theta(z).
+\]
+Both limits reproduce the corresponding endpoint. The 14 inputs include normalized starting coordinates, chord velocity, incoming and outgoing velocity, duration, fraction and two weighted neighbor velocities. Same-team and opponent weights decay as $\exp(-d/10)$ with distance $d$ in feet. Two 48-unit SiLU layers predict a velocity correction and log scale. For an isotropic two-dimensional Gaussian the negative log likelihood up to a constant is
+\[
+ 2\log \sigma + {\|y-\mu\|^2\over2\sigma^2}.
+\]
+We train for 15 epochs using AdamW at 0.003 and 1,024 examples per batch with independent 0.8 foot coordinate noise on the four boundary samples. Complete ten-player windows require running clocks and stable rosters. The calibration radius is the empirical 90th percentile of normalized error times scale. Correlated windows and distribution shift preclude a coverage guarantee.
+
+\plot{diagnostic}{Separate Game Pulse test game. Each draw scores one hidden instant per player. The last point uses 330 correlated observations. No qualifying complete test windows exist at 50, 75 or 120 hidden samples.}
+For five missing samples, mean error falls from 1.052 to 0.989 feet relative to interpolation. At 25 missing samples, learned mean error is 4.443 feet. A separate midpoint experiment requiring only the target at three instants yields 31.5 percent bridge accuracy at 25 and 2.0 percent at 120 missing samples. Easier complete cases cannot establish accuracy on actual long occlusions.
+A second stress test relaxes complete-lineup selection. We sample a target with a same-team alternative, perturb four boundary observations, set unavailable neighbor features to zero, and evaluate one nominal midpoint in each of 12,034 overlapping windows with five hidden samples. At 0.8 feet of per-axis noise, 99.97 percent of network estimates fall within five feet. Raising noise to three feet reduces this fraction to 74.90 percent, compared with 90.80 percent for the linear bridge. Substituting the closest teammate at the final boundary and following observation reduces the network rate to 30.11 percent even with low noise. Radius coverage then falls to 5.24 percent. This is a deliberately severe intervention. It does not estimate how often swaps occur in NBA video. It motivates requiring independent identity evidence at both ends before bridging. With 120 hidden samples, the low-noise network recovers only 1.55 percent of 2,457 midpoints. Such durations are outside the supported training regime.
+\section{Matched results}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model&Starts&Held&Hits&Issued&Recall (\%)&Precision (\%)\\\midrule
+V14 & 23 & 5 & 30423 & 61288 & 44.30 & 49.64\\
+V15 & 24 & 5 & 30948 & 62209 & 45.07 & 49.75\\
+V16 & 23 & 5 & 30911 & 62337 & 45.01 & 49.59\\
+V17 & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V18 & 25 & 5 & 33038 & 66080 & 48.11 & 50.00\\
+V19 & 27 & 5 & 32951 & 66116 & 47.98 & 49.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+V19 retains zero of 33 SportVU spans and five of 47 Game Pulse spans. The five successes cluster in two games. Only one window qualifies for all ten players and it fails. Relative to V18 the full candidate loses 87 hits. Five-second survival declines from 23.87 to 23.29 percent and ten-second survival from 9.80 to 9.51 percent. V17 achieves 22.97 and 8.94 percent respectively.
+
+\plot{forest}{Single additions and joint interventions on V18. C denotes camera translation, F foot refinement, I identity proposals and M masked motion. CIM omits foot correction. All sixteen configurations hold five spans.}
+Foot refinement costs 96 hits alone. Omitting it from the joint candidate restores 99 hits. The latter alternative remains exploratory. Proposed identity additions yield two correct samples among twelve scored. The new ball bridge issues five extra estimates with zero additional hits. V19 gets 1,432 of 7,215 ball samples correct at 4,096 issued. A prior-first fallback reaches 1,638 hits with 4,244 issued. Height, pass recipient and shot release remain unvalidated.
+\section{Timing, interventions and uncertainty}
+On 6,077 supported instants the median absolute feed discrepancy is 601 ms for the lower tick convention and 399 ms for the upper one. The paired lower-tick rule holds two spans and yields 27,610 hits. In 42 archived event matches, median absolute disagreement with the visual event falls from 549 to 515 ms, while the 90th percentile rises from 2,759 to 2,866 ms. These compare bracket midpoints on the frozen index grid. Forty other event candidates lack a visual timestamp. No independent reviewer certified these alignments.
+
+An exploratory shift to three samples early holds seven spans at 32,209 hits. Selecting among eleven offsets per clip with knowledge of test outcomes raises survival to eleven spans. Unrestricted nearest feasible identity assignment with relinking holds eight. Combining the two gives seventeen. These are privileged diagnostics. The choice maximizes held spans before hits. No such choice enters inference.
+
+Among 75 failures, 58 begin outside tolerance, 14 lack the named observation and three encounter a boundary. Excusing all missing frames alone raises the count to ten. Excusing all spatial misses with track consistency still required raises it to 24. Ignoring track changes alone gives five. These interventions overlap and confer perfect information. They diagnose bottlenecks without identifying independent causal effects.
+
+The 90 percent radius covers 89.4 percent of five-sample masked tests and only four of 22 newly scored motion points. A descriptive recalibration by predicted speed using the other six games gives 89.9 percent marginal coverage at a mean radius of 34.0 feet. Such a region is too wide for attributing a closeout. A two-foot per-axis Gaussian perturbation changes 12.7 percent of nearest opponents in 495 sampled complete frames. Nearest opponent is a geometric proxy. A tactical assignment needs additional labels.
+\section{Decision and limitations}
+The decision rule required four extra held spans, no more than half a percentage point precision loss, a source-consistent gain and new-game replication. None is established. The observed change in held spans is zero for every pair of V17 and V19 indicators. Hence 10,000 paired game and possession bootstrap resamples yield a degenerate zero interval. This does not establish equivalence. Five independent game signs could yield a smallest two-sided exact probability of $2/32$ even under perfect directional agreement. Series dependence weakens that design further. Observed game sign tests and Holm adjustments give one for the strict contrast family.
+
+The extra inference stage takes 14.8 seconds summed across 84 clips on the local machine, excluding decode, training, earlier tracking and separate line extraction. This is not an end-to-end throughput estimate. No new paid inference was used. Keep media external to the numerical release and obtain rights clearance before any broader use. The next experiment should pair independent event times and foot points across distinct broadcasts, measure identity-conditioned camera errors, then test abstention on ambiguous tracks. Retain V17 as a research reference. Withhold reconstructed movement from roster valuation.
+\section*{Replication appendix}
+Rebuild from frozen numerical inputs using the isolated replay script. The evaluator checks earlier control counts and individual spans. A separate verifier counts issued rows, enforces contiguous tokens and court bounds, and checks the Parquet row count. The artifact contains 92,199 entity rows including missing states. The working paper source includes both figures and expanded tables. Human agreement, end-to-end video training, a learned dense camera model, full three-dimensional ball tracking and prospective replication remain open.
+\begin{thebibliography}{9}
+\bibitem{court} CourtNet. From Basketball Broadcast to Tactic Recognition. \arx{2612.25695}.
+\bibitem{kali} CEA LIST. \href{https://github.com/CEA-LIST/KaliCalib}{KaliCalib basketball court registration framework}.
+\bibitem{mot} SportsMOT. A Large Multi-Object Tracking Dataset in Multiple Sports Scenes. \arx{2304.05170}.
+\bibitem{dbhp} Derivative-based trajectory imputation. \arx{2408.10878}.
+\end{thebibliography}
+\end{document}

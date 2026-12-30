@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{56}{Finding the starting lineup}{Databall Research Foundations XXVII --- Autonomous Visual Initialization, Learned Basketball Perception and Marker-Free World-Model Reconstruction}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+Without known starting coordinates the integrated system recovered 674 of 1,200 synthetic possessions, gaining 46.42 percentage points over the previous pipeline on the same footage. It missed all three absolute goals. The strongest exploratory combination kept the earlier forward tracker and the new visual reader. Exact initial locations alone recovered only 53 more possessions.
+\end{abstract}
+\section{A. What does the camera need to know?}
+An analyst reviewing a rotation needs to distinguish two teammates who exchange responsibilities behind a screen. We ask whether both names remain close to their true paths when the camera supplies the first location. Study 054 \cite{m} motivated preserving individual sightings. Replaying study 055 \cite{n} on N from the frozen observations and known starts reproduced 93.50 percent whole recovery, 99.66 percent named accuracy, 0.79 feet radial error and 89.96 percent rotation continuity. O changes the movement distribution, rendering and initialization problem together. The new head-to-head comparison holds O constant.
+
+O integrates at 50 Hz for a one-second lead and eight-second query. Seeds 827000 through 828199 independently sample rosters, starts and policies. A weave now includes a lateral guard cut, a second oscillating cutter and a close crossing around a reversal. Defenders can switch, converge, rotate, help or shade a zone. The simulator caps velocity and acceleration but allows overlap. The ball moves between scheduled handlers. The complete trajectories regenerated identically with no duplicates. The experiment uses all 1,200 queries.
+
+The renderer adds moving articulated legs, arms, variable torso dimensions, shadows, skin and uniform variation, two fonts, obstructed numbers, lighting, blur, compression and a broadcast banner. A replay panel obscures part of the action on every fourth roster during part of the query. Every seventh roster gets a different palette, giving 172 stress cases. These periodic assignments also interact with camera settings. They are descriptive stress tests. The stage contains no calibration markers.
+
+\clearpage
+\section{B. Initializing from images}
+The roster supplies two teams with five jersey numbers each. The inference interface sees image measurements and times. It receives no initial coordinates except in the explicitly privileged arms. The same court prior $(72,25)$ feet fills any missing player or ball. There is no exclusion for an unrecognized name. A fallback can get lucky and scores like every other prediction.
+
+For each name keep the most likely team-compatible candidate at each allowed time. Require probability above 0.6. Let $m$ count candidates within $1.5+16|\Delta t|$ feet, with time in seconds relative to this candidate. Rank each eligible sighting by
+\[
+ s=p+0.16\min(m,4)-0.625|t|,
+\]
+where $t$ is seconds from the origin. For example, four supporting sightings can outweigh a half-second delay. Use the winning position directly. A rapidly moving player can travel several feet before recognition. The ball uses the nearest available time. The retained detector uses normalized exponential jersey scores. Confidence is a candidate score, not a guarantee of geometric correctness.
+
+\exhibit{All ten starts. Seen, hit and ambiguity are percentages}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Start & Seen & Hit & Feet & Ball & Offset & Ambig. & Brier\\\midrule
+rate2 & 91.708 & 84.558 & 5.915 & 1.122 & 0.191 & 15.058 & 0.071\\
+rate5 & 95.525 & 91.417 & 4.547 & 0.811 & 0.147 & 12.300 & 0.041\\
+rate10 & 96.267 & 93.058 & 4.132 & 0.776 & 0.129 & 9.575 & 0.032\\
+rate25 & 96.783 & 94.183 & 3.854 & 0.757 & 0.114 & 6.833 & 0.026\\
+single & 68.775 & 68.583 & 10.166 & 1.636 & 0.000 & 11.408 & 0.006\\
+preceding & 94.475 & 92.292 & 4.669 & 1.074 & 0.124 & 11.733 & 0.024\\
+XXVI & 71.600 & 51.567 & 14.518 & 2.450 & 0.260 & 17.092 & 0.148\\
+\bottomrule\end{tabular}}}
+Hit means within five feet. Feet pools squared player errors including fallbacks. Ball is mean distance. Offset is mean absolute selected time among recognized starts, not compute latency. Ambiguity counts selected scores below 0.9 divided by all names. Brier compares confidence, zero for missing names, against the five-foot event.
+
+\exhibit{How much context is allowed? Rates in percent, error in feet}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Stress\\\midrule
+single & 39.75 & 96.59 & 2.45 & 43.12 & 96.18 & 36.05\\
+preceding & 55.92 & 97.45 & 2.09 & 57.34 & 97.03 & 55.23\\
+rate25 & 56.17 & 97.34 & 2.19 & 56.42 & 96.92 & 54.07\\
+live & 3.83 & 86.81 & 5.34 & 1.83 & 85.84 & 3.49\\
+lag & 20.00 & 92.63 & 4.00 & 21.56 & 92.06 & 19.19\\
+\bottomrule\end{tabular}}}
+Single initializes from the first image. Preceding adds five earlier images. Rate25 uses up to one second after the start. These three reconstruct offline. Temporal calibration can borrow later images, so the single and preceding rows here restrict jersey evidence. The separate live and lag controls use causal camera estimates and first-frame starts. A hold or interpolation uses zero or half a second of lookahead respectively. Prefix perturbations verified those boundaries.
+\clearpage
+\section{C. Learning a compact visual front end}
+Development uses exposed N poses rendered with the new style. A 64 by 64 histogram over chroma learns four pixel classes on 300 development images. For bin $b$ predict the class maximizing $w_k n_{kb}$, with weights $(1,2,2,3)$ for background, two teams and ball. Pooling pixel counts estimates class mass under a weighted classification loss. Flat color variation makes this a strong but narrow segmentation prior. The target is the jersey torso region, including the digit, rather than the person's entire silhouette.
+
+Team components generate torso proposals. Each nominal foot lies eighteen pixels below the center. A 400-input network maps a grayscale crop through 48 rectified units to five jersey logits, rejection and two foot offsets. Nearest projected feet provide labels in development. Incorrect teams and centers displaced by four pixels or more map to rejection. Optimize cross entropy plus 0.07 times mean squared offset error using AdamW at 0.004 for 24 epochs. The three averages of hidden-unit groups form a learned appearance vector. Ball components provide a location after a fixed sprite offset. Detection confidence combines a visible proposal with its probability of avoiding rejection. The network cannot infer visibility behind a completely opaque panel from one image.
+
+Of 12,426 training crops, 95.94 percent received the correct training class. In a separate development check, 89 of 100 images produced both detections and geometry. These engineering checks were completed before evaluation.
+
+\textbf{Pixel audit.} Use the first query frame per roster. Assign team-compatible proposals greedily by pixel distance within six pixels to sprites with at least 60 labeled torso pixels. Precision divides matches by predictions, recall by visible instances. Each ground-truth instance and proposal participates at most once. The frozen detector can lose a proposal when projection fails. Its score includes that upstream dependency. Intersection over union pools foreground pixels across frames.
+
+The new front end achieved 99.95 percent precision and 85.06 percent recall, versus 99.77 and 29.22 percent for the earlier pipeline. Mean matched foot error fell from 1.18 to 0.77 pixels. Among matches, jersey accuracy rose from 71.04 to 93.15 percent. Visible torso and ball intersection over union were 84.56 and 69.79 percent. Stress torso overlap was 83.25 percent. The mask target excludes limbs and does not measure complete human instance segmentation.
+\clearpage
+\section{D. Court geometry from natural landmarks}
+The synthetic camera family leaves the vertical projection fixed and varies pan, shear and scale. In court feet $(x,y)$ write pixel coordinates as
+\[
+ u=\frac{a x+b(y-25)+c}{1+0.002y},\qquad
+ v=\frac{4.15y+43}{1+0.002y}.
+\]
+Invert the second relation first, giving $y=(v-43)/(4.15-0.002v)$. Solve the first for $x$ given the estimated parameters. This assumption narrows marker-free calibration considerably.
+
+Find bright sideline endpoints, key corners and the paint boundary. At each landmark form row $A_i=(x_i,y_i-25,1)$ and response $d_i=u_i(1+0.002y_i)$. Solve
+\[
+ (A^\top W A+R)\beta=A^\top W d+R\beta_0,\quad
+ R=\mathrm{diag}(1,90,0),\quad\beta_0=(10.5,0.48,0)^\top .
+\]
+After an unweighted pass use $w_i=1/(1+(r_i/4)^2)$ for residual $r_i$. Probe predicted horizontal arc extrema and repeat with nearby bright support. Reject implausible scales or shear. Forward smoothing blends small innovations and holds up to 0.2 seconds across missing fits. Reverse estimates provide offline support. Large jumps suppress smoothing but a change in camera with a missing fit can still cause drift.
+
+The offline transform was available at 92.85 percent of setup and query frames at 25 Hz. For each of five regular probes and the first sampled instant at the cut, compare known projected feet mapped back through the estimate. Among 6,659 available probes, median frame mean error was 0.059 feet and its 95th percentile was 0.919. Among 1,134 available cut probes these became 0.063 and 1.020 feet. Missing transforms stay in trajectory scoring.
+
+\section{F. Historical interface}
+Export detection boxes, pixel feet, scores, homographies and roster-position rows through the historical V27 data layout. Resolve duplicate names by keeping the highest visibility score in the audit. Run the pure V27 track reader and verify coordinate agreement. In 1,200 initial images the reader returned 8,676 unique name records after resolving 518 duplicate proposals. The older V17 video control remains frozen. The stress palette tests a change within the same renderer. No provider recordings, real identities or actual NBA tracking inputs entered the study. Independent permission and scope decisions remain outstanding. A format check cannot establish transfer.
+\clearpage
+\section{E. Preserving the original names}
+The detector supplies a distribution over five numbers and a rejection score. For candidate $i$ and name $k$, combine the team-compatible probability $p_{ik}$ with adjacent candidate messages:
+\[
+ L_{ik}=1.5\log(p_{ik}+0.005)+
+ \sum_{s\in\{-1,1\}}\log(1+6\sum_j K_{ij,s}p_{jk,s}).
+\]
+Only available adjacent frames contribute. The kernel discounts squared movement in units of $0.65+11|\Delta t|$ feet and capped appearance distance. At 25 Hz Lucas--Kanade optical flow supplies extra support for consistent torso motion. Normalize across names and scale each name's total mass down to one if necessary. Accept only winners with posterior above 0.72 and local support above 0.30. Ambiguous detections can therefore contribute evidence without becoming hard observations.
+
+Two passes remove isolated points inconsistent with both adjacent sightings at a tolerance of 1.35 feet plus 20 feet per second of gap. The original temporal graph ensemble trained with seeds 17, 27 and 41 interpolates each track and predicts joint residuals. This maintains competing local assignments before decoding. It does not perform exhaustive global path search through a long disappearance.
+
+\exhibit{Additions and removals at 25 Hz}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Stress\\\midrule
+jersey & 21.67 & 94.72 & 3.28 & 22.48 & 94.17 & 23.84\\
+identityOnly & 0.00 & 17.54 & 16.05 & 0.00 & 17.84 & 0.00\\
+frontOnly & 62.33 & 97.46 & 2.05 & 57.80 & 97.03 & 57.56\\
+noTemporalCamera & 50.83 & 96.57 & 2.39 & 52.75 & 96.10 & 47.09\\
+noRepair & 46.25 & 96.85 & 2.47 & 47.71 & 96.43 & 45.93\\
+noFlow & 56.08 & 97.37 & 2.16 & 54.13 & 96.94 & 54.65\\
+noAppearance & 56.25 & 97.34 & 2.19 & 56.42 & 96.92 & 54.07\\
+linear & 52.92 & 96.90 & 2.21 & 54.13 & 96.41 & 51.74\\
+rate25 & 56.17 & 97.34 & 2.19 & 56.42 & 96.92 & 54.07\\
+\bottomrule\end{tabular}}}
+Jersey uses the new reader and raw assignment with linear interpolation. IdentityOnly uses new temporal association over historical observations. FrontOnly uses the earlier forward tracker with new measurements. Other rows remove temporal camera stabilization, isolated-point correction, flow, appearance or the neural residual individually. The final integrated row was fixed before O. Some individual additions also change observation availability.
+
+The integrated path had 2,293 changes of nearest player across consecutive accepted target sightings, 26,318 returns following a gap, mean return time 0.27 seconds and Brier error 0.0254 against nearest correct identity within two feet. These counts depend on coverage. The old and new pipelines accepted 21.34 and 67.16 percent of target observations respectively. There were 40,387 simultaneous misses after initialization under the new system.
+\clearpage
+\section{Matched evidence and decision}
+All arms score 40 private ticks $3+10j$ on a 50 Hz clock for $0\le j<40$. None is an input. Whole success requires both original names within five feet at every such tick. Named counts hits across all 96,000 points. Feet is the square root of pooled mean squared Euclidean distance. Rotation restricts whole recovery to 218 rotation queries. The inherited IDF1 proxy uses the better consistent orientation after frame-level matching. Named never remaps players. Stress reports whole recovery in the palette subset.
+
+\exhibit{Matched O results. Percent except radial error in feet}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & Stress\\\midrule
+XXVI & 9.75 & 58.59 & 10.80 & 11.93 & 57.98 & 24.42\\
+XXVIoracle & 13.42 & 67.06 & 7.91 & 14.68 & 65.88 & 27.91\\
+rate2 & 17.92 & 89.42 & 3.72 & 13.30 & 88.44 & 22.67\\
+rate5 & 51.25 & 96.53 & 2.18 & 44.95 & 96.00 & 51.74\\
+rate10 & 58.08 & 97.36 & 1.94 & 55.50 & 96.90 & 56.98\\
+rate25 & 56.17 & 97.34 & 2.19 & 56.42 & 96.92 & 54.07\\
+oracle & 60.58 & 97.85 & 1.92 & 61.47 & 97.44 & 58.14\\
+\bottomrule\end{tabular}}}
+The historical arm uses frozen perception, association, refinement and decoding with a visual initialization adapter. Oracle labels denote exact initial player and ball positions only. They do not reveal trajectories. The primary integrated arm recovered 581 historical failures and lost 24 earlier successes. Its 46.42 point net gain exceeds the prespecified two-point margin. The paired percentile interval was 43.33 to 49.42 points over 5,000 roster bootstrap draws with seed 41. With 1,200 independent units the worst-case normal half-width for a paired binary difference is 5.66 points, so small component gains remain uncertain.
+
+The integrated estimate was 56.17 percent whole, 97.34 percent named and 2.19 feet. Marginal 95 percent intervals were 53.33 to 59.00 percent, 97.09 to 97.58 percent and 2.06 to 2.33 feet respectively. No rate reached 90 percent whole, 99 percent named and below 1.25 feet simultaneously. Other comparisons are exploratory, conditional on the fitted pipeline and simulator.
+
+\exhibit{Resource cost and error by rate}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & CPU s & P95 feet & Coverage & Width & Gained & Lost\\\midrule
+rate2 & 28.27 & 8.33 & 80.96 & 4.89 & 501 & 42\\
+rate5 & 71.13 & 4.03 & 83.99 & 2.04 & 175 & 116\\
+rate10 & 129.98 & 3.27 & 86.45 & 1.77 & 106 & 129\\
+rate25 & 343.86 & 3.12 & 86.30 & 1.56 & 0 & 0\\
+\bottomrule\end{tabular}}}
+Costs sum purchased pixel and downstream CPU time, excluding rendering and most storage. P95 denotes point error. Coverage is empirical coverage of nominal 90 percent marginal coordinate intervals at the reported average width in feet. Gained and lost compare switching from each row to 25 Hz. Relative to 10 Hz this switch cost 23 net successes. Frequency also changes the temporal evidence and availability of optical flow.
+\clearpage
+\section{Failure audit and next test}
+A post-lock audit removed all lookahead from the initial camera estimate while retaining offline reconstruction. Continuous recovery remained 39.75 percent despite changes to initial coordinates in 1,062 rosters. Of 526 primary failures, 108 failed the first scored instant and 136 failed within the opening second. Across 2,554 missed points, 298 landed closer to the partner and within five feet of that partner. The missed points contributed 83.51 percent of total squared error. A nearby partner is a diagnostic, not proof of an identity swap.
+
+Retain the learned reader and test the earlier forward assignment on new rosters. Revisit this choice if the gain disappears under matched coverage or a new camera family. IdentityOnly failed completely. Its old template similarities enter a rule built for posterior probabilities, a poor interface for attributing effects. Keep raw scores distinct from calibrated probabilities. No retrospective choice replaces the sealed candidate. The register gives commands and evidence. No data licenses, official milestones or production systems changed.
+\begin{thebibliography}{9}
+\bibitem{m} Databall. Foundations XXV, local study 054, 2026.
+\bibitem{n} Databall. Foundations XXVI, local study 055, 2026.
+\end{thebibliography}
+\clearpage\appendix\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.72\linewidth]{forest.pdf}\\[3pt]
+\includegraphics[width=.72\linewidth]{diagnostic.pdf}
+\caption{Largest named-hit gain and first rotation at 4.06 seconds. Frames rendered after scoring illustrate held-out times. Films include the largest loss and second rotation.}
+\end{figure}
+\end{document}

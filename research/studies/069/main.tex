@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{69}{Collective offense}{When does a better finish travel to the scoreboard? Matched teammate and lineup accounting in the NBA}{Private exploration}
+\begin{abstract}
+We ask whether a scouting lead about one teammate survives a change of denominator to the entire offense. Across twelve historical seasons, 11,500 of 23,075 directed comparisons showed higher recipient scoring. In 4,772 of these the offense scored no more. A shortlist based on repeated assist credits reproduced 31 of 50 positive finish changes versus 30 for probability ranking. In an exposed San Antonio example, matching the same four players reduced a team contrast from 13.60 to 5.72 points per 100 and left its sign uncertain. Pooled next-season error fell 0.89 percent, short of our practical threshold. We retain existing benchmarks.
+\end{abstract}
+
+\section*{BI22-R \quad What should a scout investigate?}
+The scout has fifty leads to inspect. A dunk increase can reflect a shift away from threes, a change of role or simply more opportunities alongside a particular rotation. We require the analyst to show the recipient, everyone else and the whole team under the same comparison. We extend the volume, shot-mix and historical discovery studies \cite{volume,mix,prior,scout}. All seasons and named examples have appeared in earlier work. This is a retrospective stress test with no untouched confirmation season.
+
+\textbf{Population and clocks.} Seasons ending 2015--2026 cover 15,439 games before screening. BI17 kept 2,656,895 controls under its scoring, identity and lineup rules. We use its existing support of at least 200 offensive controls per arm, ten games and eight effective games. For each team, season, competition, quality tier and ordered source--recipient pair, compare the source present versus absent with the recipient playing. Preserve strict and sensitivity records separately, excluding holds. Games, not rows, define folds. Full-season roster positions and overlap eligibility restrict this to historical accounting.
+
+\textbf{Contribution.} We combine a positive-only retrieval comparison, a conserved scoring ledger and a replacement check. The same possessions appear in several relationships. Each contrast is a separate estimand. Summing pair effects across a roster would multiply count the same points.
+
+\newpage
+\section*{BI22-A \quad Retrieve repeated actions}
+Of 2,434,129 attempts, 648,363 recorded assists with resolved identities connect 113,688 directed team-context edges. For credit counts $C_{ij}$ we compute destination probability $p_{ij}=C_{ij}/C_{i+}$, entropy $-\sum_jp_{ij}\log p_{ij}$, concentration $\sum_jp_{ij}^2$ and excess above $C_{i+}C_{+j}/C_{++}$. Lift divides observed by expected. This independence reference ignores structural zeros and playing time. Only 49,677 edges span at least three credited games. No missed pass inventory exists.
+
+\textbf{Discovery and replay.} Reuse the BI20 game hash modulo ten, discovery residues zero through five. Use minimum common arm counts $m$ within game and source-position-count strata. Each event gets weight $m/n_a$ for arm size $n_a$. With total mass $M=\sum m$, let $D$ be the difference of weighted counts per 100. Compare positive changes in dunks, cuts, lobs, marked made layups and close twos. Keep absent 2015 cut labels unavailable. The inherited 115,375 slots include abstentions with unit $p$. No directional game-sign test passed the inherited dependent-test correction at .05.
+
+For source credits of weight $W$ across $G\geq3$ discovery games, interleave mechanism lists sorted by $100W\sqrt{G/(G+3)}\min(1,D)/(M+100)$. A practical repeat needs a supported held change of at least one per 100. Compare against BI21 probability, adaptive and BI20 scores restricted to positive discovery leads. Thresholds require four discovery games, three effective, mass 30 and three held games, two effective, mass 20.
+
+\begin{center}\includegraphics[width=.90\linewidth]{diagnostic.pdf}\end{center}
+Direct credits covered five categories versus three for probability at 50. The paired 95 percent precision difference interval was $[-.193,.233]$ versus probability and $[-.014,.471]$ versus adaptive over 10,000 season resamples. Neither cleared zero. Probability also led normalized discounted gain $.665$ to $.574$ using binary repeats and logarithmic discounts. Among 5,511 credited candidates alone, probability repeated 28. At 500 unrestricted positive leads it repeated 257 versus 219 for credits.
+
+\newpage
+\section*{BI22-A \quad Where did the opportunities go?}
+For each arm, normalize placed attempts over close, intermediate and long twos, corner and other threes, and very long attempts. Report missing shares separately. The median missing shares were 5.8 percent off and 5.9 percent on. For profiles $p,q$ and $h=(p+q)/2$, use
+\[
+ J=\tfrac12\{\mathrm{KL}(p\Vert h)+\mathrm{KL}(q\Vert h)\},\qquad
+ T=\sum_z|p_z-q_z|+\left|\sum_{z=1}^3(p_z-q_z)\right|.
+\]
+$T$ is tree transport with unit leaf lengths and a unit edge between two-point and three-point branches. It measures category movement, not feet. Median $J=.0178$ nats and $T=.318$. Ridge regression of centered log share changes with additive smoothing .005 on roles, year, competition and tier uses mass divided by 100 as weight and penalty ten. Coefficients sum to zero across zones. Distributional shifts cannot directly measure defensive gravity.
+
+\textbf{Quality and scoring.} Split games by hash parity, training each half on the opposite half within season. Estimate make probability by value and zone, then shrink attempt-family rates toward that mean with 100 pseudo-attempts. Shrink shooter rates toward family rates with 40. An unseen zone defaults to .45. For a cell with $h$ hits, $n$ attempts and parent probability $p$ this is $(h+cp)/(n+c)$. Brier loss fell from .23469 for zone to .22943 for family and .22942 for shooter. The inherited shot estimate scored .23078 under a different information set. Attempt types can encode outcomes. These are descriptive diagnostics.
+
+For attempt rates $a$ and observed field points per shot $v$, decompose
+\[
+ \Delta(av)=(a_1-a_0)v_0+a_1(v_1-v_0).
+\]
+Keep on points unsupported if off attempts vanish. Separately compare expected points from zone and family, then actual less family expectation. These are alternative accounts of the same field points. Report free-throw attempts as a penalty opportunity proxy. They cannot enumerate fouls drawn.
+
+\textbf{Uncertainty.} Let $d_g$ denote weighted game differences, $M_g$ common exposure and $D=100\sum d_g/M$. Estimate squared error of the mean by
+$G\sum_g(100d_g-M_gD)^2/[(G-1)M^2]$ over $G$ games. Report normal intervals before search adjustment. They condition on fitted shot rates and omit repeated-player and season dependence.
+
+\newpage
+\section*{BI22-B \quad Who absorbs the difference?}
+Compute points for each retained five-player unit and its opponent, then reassemble the BI17 game and role strata. Include every eligible player on both sides of each contrast. Reconcile the difference in team points to source, recipient, remaining teammates and residual for every record. The source term is the full on-arm scoring contribution because the player is absent off. Other players include replacements. No unattributed points remained on this screened population.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Pair & Source & Recipient & Others & Team\\\midrule
+Wembanyama / Castle & +44.64 & -3.17 & -27.86 & +13.60\\
+Green / Iguodala & +23.11 & +10.11 & -16.86 & +16.36\\
+Green / Kuminga & +4.63 & -5.60 & -5.20 & -6.18\\
+Conley / Gobert & +28.74 & +3.06 & -29.92 & +1.88\\
+Harden / Capela & +32.03 & -0.13 & -20.84 & +11.06\\
+Smart / Bradley & +12.73 & +2.46 & -0.06 & +15.14\\
+\bottomrule\end{tabular}
+\end{center}
+All entries are changes per 100. Components may differ by rounding. Of 11,500 comparisons with positive recipient change, 4,425 also had positive combined change for the rest of the team. In 4,772, losses elsewhere offset all recipient gains. These are record counts with overlapping games. They cannot identify the fraction of players with positive causal spillovers.
+
+\begin{center}\includegraphics[width=.94\linewidth]{forest.pdf}\end{center}
+
+\textbf{Replacement sensitivity.} After inspecting the primary results, require the same game, recipient and three other teammates. Split an off control equally across compatible cores to prevent reuse, then assign both arms their minimum common mass. This changes the target and relaxes position matching. Require at least ten games, eight effective games and 200 pre-weighting exposures per arm. Twelve of twenty distinct benchmark records qualify. Missing orange points indicate inadequate support. Intervals use paired games.
+
+For Wembanyama and Castle the role comparison across 43 games was $+13.60$ with interval $[2.02,25.19]$. The same-four comparison retained 239.33 weighted controls per arm and fell to $+5.72$ with interval $[-8.39,19.84]$. Rotation and opponent selection remain possible explanations.
+
+\newpage
+\section*{BI22-B \quad Chains and portability}
+\textbf{Action sequence.} Use BI19's ordered shot keys. Starting value $V_0$ is the opposite game fold's mean points. Estimate remaining points before an attempt by season, attempt value, zone, type and stage (one, two, three or later), shrinking to $V_0$ with mass 100. Opposite-fold labels subtract prior field points. For attempt $t$ let $F_t$ be preceding field points. Store
+\[
+ g_t=(F_t+V_t)-(F_{t-1}+V_{t-1}),\qquad
+ b=Y-F_T-V_T .
+\]
+Thus the previous reward enters the transition to the next state. The terminal residual includes the final result and free throws. Require $Y=V_0+\sum g_t+b$. Assign $Y-V_0$ to an unresolved bucket when no ordered attempt exists, including 486,226 controls without a shot. All 2,434,129 shot keys were unique. There were 263,460 transitions after the first attempt.
+
+Two allocation sensitivities conserve each gain separately. A two-player coalition assigns gain only when both a named assister and shooter participate. Averaging the two orderings gives each half, with unlinked gains left at the shooter. A one-step decay kernel assigns weights $2/3,1/3$ to current and previous recorded shooters where available. These conventions allocate accounting increments. A recorded assist depends on a make and cannot establish creation of an unobserved opening. Earlier passes, screens and defender motion remain unknown.
+
+\textbf{Portability.} For each mechanism fit ridge regression on earlier strict regular seasons with source, recipient, pair, team, coach, role combination and year indicators. Minimize weighted squared loss plus $12\|\beta\|^2$, using mass divided by 300 and an unpenalized intercept. Carry the last pair context forward. Unseen categories contribute zero. Opponent sensitivity is evaluated separately by deletion. Only the observed next-year support is scored.
+
+On 24,689 adjacent-year cases RMSE was 1.0352 for zero, 1.4160 for raw, 1.0454 for pooling, 1.0889 for BI21 counts and 1.0260 for ridge. Removing pair terms gave 1.0283 and using player terms alone gave 1.0273. The equal-year paired MSE improvement over zero was .0189 with season bootstrap interval $[.0085,.0289]$. The relative RMSE improvement missed one percent. For 69,165 previously unseen pair-channel cases, ridge lost 1.1322 to 1.1312. For 263 franchise changes it improved 1.0694 to 1.0537. Small subgroups remain exploratory.
+
+\newpage
+\section*{BI22-B/C \quad Forecasts and analyst behavior}
+\textbf{Team benchmark.} Retain BI19 additive RAPM predictions and BI20 augmentation on identical controls. For each year from 2017 train extensions using earlier strict regular residuals from 2016 onward. Aggregate by game and lineup, retaining squared errors. For $n$ controls with error sum $S$ and squared error sum $Q$, applying residual prediction $f$ gives $Q-2fS+nf^2$. Each offensive lineup activates ten unordered player pairs. Use residual ridge with penalty 4,000 and no intercept. Separately fit 20 boosting stages of at most six leaves, learning rate .05, on the mean, minimum and maximum log-transformed pair exposure and fraction unseen. This nonlinear comparison tests lineup familiarity only.
+
+Across 1,756,395 strict regular controls, RMSE was 1.185662 additive, 1.185659 augmented, 1.185756 pair ridge and 1.187796 nonlinear. Both new approaches worsened loss. Preserve additive. Acquisition valuation uses different units and has no comparable score here.
+
+\textbf{Analyst procedure.} Resolve one supported question locally, retrieve a candidate and recount every signed attempt from the event-level table. Check discovery, held and combined changes. Reconstruct alternative explanations from shot distribution, scoring displacement, opponent removal and, where available, exact replacement. Require linked attempts, game contributions and other-player components. Report six scope refusals and 21 checked cases. The earlier Boston reference is restricted to an abstention test.
+
+Castle recorded 2.03 additional dunk attempts per 100, yet took 5.63 fewer total attempts. Eight makes credited Wembanyama. Close twos rose 1.81 and threes fell 2.93. Unplaced shares rose from 4.1 to 10.7 percent. Expected field points fell 3.27 while finishing relative to expectation rose .85. The pattern merits inspection without establishing why it occurred. Green to Kuminga cutting finishes repeated while team scoring fell 6.18. Smart to Bradley close attempts reversed in held games.
+
+\textbf{Audit appendix.} Replays compare ranking, predictions and lineup losses bytewise. One interval run started before forecasts existed and was repeated after completion. Seed 2222. Shared evidence and repeated cases preclude independent validation. Keep records private. Test locked queues and lineup rules on new games before any adoption.
+
+\begin{thebibliography}{9}\small
+\bibitem{volume} Databall 061. Who takes the shots when a teammate plays?
+\bibitem{mix} Databall 063. Fewer attempts, different shots?
+\bibitem{prior} Databall 065. Can a league-wide search rediscover Castle?
+\bibitem{scout} Databall 068. Which teammate relationships deserve a closer look?
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,632 @@
+[
+  {
+    "id": "001",
+    "title": "Can player interactions predict the first game of a five-player lineup?",
+    "short": "Lineup generalization",
+    "area": "Player value & roster decisions",
+    "topics": "V1–V5 · NBA lineup generalization · attention",
+    "abstract": "A first appearance removes one source of predictive information, the lineup's own record. This makes it a useful test of whether a representation transfers from individual players to unfamiliar combinations. We compare five generations of player and lineup estimators over twelve NBA seasons. The fifth release combines pair products, role constraints, permutation-invariant pooling, teammate messages and attention. On 109,517 strict first-appearance units, possession-weighted root mean squared error falls from 51.02456 to 51.00863 points per 100 possessions. A refit using the preceding representation reaches 51.00867. The ordering reverses at five- and ten-possession thresholds. In 1,675 incoming veteran cases, the ensemble slightly increases production error relative to the incumbent. The findings distinguish generalization to an unseen unit given its deployment from prediction of who receives minutes after a move.",
+    "pages": 11
+  },
+  {
+    "id": "002",
+    "title": "When production changes after a move: tactical measurement, selection and forecast uncertainty",
+    "short": "Transfer and uncertainty",
+    "area": "Player value & roster decisions",
+    "topics": "V6 · 4F–4H · tactics · transfer · residual calibration",
+    "abstract": "We ask whether richer possession measurements identify transferable production and improve the distribution of a veteran acquisition's outcomes. The study links 3,565,613 historical actions, constructs a movement-date risk set with 958 strict movers and evaluates 79 forecasting panels. An adjusted comparison estimates a difference of 1.12 points plus rebounds plus assists per team game after a move. A pre-period gap and a synthetic confounding experiment make a causal interpretation unsafe. The joint correction improves two of nine strict point controls. In an exploratory experiment, calibrating incumbent predictions with nearby historical residuals reduces continuous ranked probability score for a modeled wins outcome from 0.4950 to 0.4435 over 1,153 cases. The study distinguishes learning a conditional mean from learning which historical errors belong in a forecast.",
+    "pages": 11
+  },
+  {
+    "id": "003",
+    "title": "When better rotation forecasts fail to travel with the player",
+    "short": "Ability, minutes and acquisition risk",
+    "area": "Player value & roster decisions",
+    "topics": "V7 · 4J–4L · Bayesian ability · minutes · surplus",
+    "abstract": "We separate possession-level skill, team opportunity and uncertainty in a rolling historical study of NBA roster moves. An annual Gaussian filter updates offensive and defensive player effects jointly across lineups. A separate two-part regression predicts participation and conditional minutes. A third experiment mixes local and pooled forecast errors. Across nine held-out season folds, the joint feature correction lowers strict RMSE on six of nine endpoints, with no gain reaching 0.5% against the incumbent. The two-part model reduces overall minutes RMSE from 8.450 to 7.774, yet raises incoming-player error from 7.765 to 7.890. Enforcing a 240-minute budget retains part of the aggregate gain. Adaptive residual pooling worsens the modeled wins distribution in every scored season. These findings identify a specific failure of aggregate validation for acquisition decisions.",
+    "pages": 13
+  },
+  {
+    "id": "004",
+    "title": "How persistence in adjusted basketball skills translates to new-team production",
+    "short": "Latent player ability",
+    "area": "Player value & roster decisions",
+    "topics": "V8 · 4M · dynamic RAPM · exposure · shooting · shrinkage",
+    "abstract": "We ask whether dynamic estimates that resolve distinct basketball actions improve production forecasts following veteran acquisitions. We filter eight possession outcomes with player-dependent persistence, add a penalized binary estimator of three-point volume and split shot selection from conversion. Prior observations support 1,540 of 1,675 strict arrivals. The ability block increases root mean square error from 5.726 to 5.739 points plus rebounds plus assists per team game. A dense transition predicts several future filtered coordinates well, yet this internal stability has limited value on the downstream task. We examine exposure dependence, inherited correlation and selection into new roles.",
+    "pages": 10
+  },
+  {
+    "id": "005",
+    "title": "Can historical team changes identify transferable veteran production?",
+    "short": "Environmental transfer",
+    "area": "Player value & roster decisions",
+    "topics": "V8 · 4N · relocation · AIPW · propensity overlap · confounding",
+    "abstract": "We compare two approaches to NBA player relocation. A predictive model interacts prior lineup effects with five team characteristics. A longitudinal comparison uses origin teammates at the event date to estimate adjusted mover contrasts. The strict movement sample contains 9,581 rows, 958 mover observations and 1,122 distinct players. Adding historical ability and workload to nuisance models changes the 25-game contrast from 1.121 to 0.815 PRA. More aggressive overlap restrictions move it to 1.951. The environmental predictor raises incoming forecast error. We explain why a positive mover contrast and poor prediction of a specific destination can coexist.",
+    "pages": 11
+  },
+  {
+    "id": "006",
+    "title": "When a feasible rotation worsens incoming-player forecasts",
+    "short": "Rotation opportunity",
+    "area": "Player value & roster decisions",
+    "topics": "V8 · 4O · regulation minutes · opportunity · budget · lineup feasibility",
+    "abstract": "We estimate participation and conditional workload separately for incoming veterans and other roster members. We shrink the specialist estimates toward a shared model and impose a regulation-time team constraint. On 13,247 strict player-package rows, projected RMSE falls from 8.450 to 7.898 minutes. On 1,667 arrival rows it rises from 7.765 to 7.998. The adverse difference is .233 minutes with paired season limits [.123,.326] and a three-test adjusted probability of .046875. We supply an exact five-player decomposition and show why arithmetic feasibility does not establish decision quality.",
+    "pages": 10
+  },
+  {
+    "id": "007",
+    "title": "A better distribution score can still select losing NBA acquisitions",
+    "short": "Distributional acquisition risk",
+    "area": "Player value & roster decisions",
+    "topics": "V8 · 4P · quantile regression · CRPS · contract surplus · downside",
+    "abstract": "We compare empirical, parametric and boosted quantile distributions of veteran production, modeled wins and modeled surplus. In 938 strict surplus cases, the focused Gaussian forecast reduces continuous ranked probability score from 2.9501 to 2.9472 million dollars. A secondary quantile model reaches 2.8894. Of 156 quantile forecasts with positive expected surplus, 107 have nonpositive modeled outcomes. Calibration varies sharply by transaction phase. We evaluate how selection amplifies conditional overoptimism despite better average distributional accuracy.",
+    "pages": 11
+  },
+  {
+    "id": "008",
+    "title": "Propagating rotation uncertainty into forecasts of NBA acquisition value",
+    "short": "Integrated valuation",
+    "area": "Player value & roster decisions",
+    "topics": "V8 · 4M–4P · integration · energy score · accounting · retention",
+    "abstract": "We audit a collection of dynamic player, team environment, constrained allocation and acquisition risk models on twelve NBA seasons. The joint point correction lowers error on three of nine strict endpoints and on two of nine against V7. Passing a revised minutes forecast into individual production raises incoming RMSE from 5.726 to 5.877 PRA. Pairing historical wins and surplus shocks lowers multivariate energy loss but raises Brier loss for the event that both outcomes are positive. These experiments support separate validation of the interfaces between models before using an integrated forecast.",
+    "pages": 11
+  },
+  {
+    "id": "009",
+    "title": "Why NBA broadcast tracking loses players during a possession",
+    "short": "Broadcast tracking",
+    "area": "Broadcast tracking",
+    "topics": "V19 · basketball video · SportVU · Game Pulse · tracking · timing · identity",
+    "abstract": "We test whether clock transitions, court lines, foot points, appearance and short motion bridges improve continuous NBA player tracking. Across 84 clips, 12 strict windows contain 80 eligible player spans. The full candidate starts 27 spans correctly and retains five. The incumbent starts 25 and retains the same five. Issued precision falls from 50.99 to 49.84 percent. Position error is the first failure in 58 spans. When missing coordinates are simulated on a separate optical feed, a learned bridge improves short-gap accuracy, yet only four of 22 new broadcast estimates meet its nominal 90 percent radius. We retain the incumbent for research and withhold tactical use.",
+    "pages": 6
+  },
+  {
+    "id": "010",
+    "title": "Can dependence between playing time and productivity improve forecasts for arriving veterans?",
+    "short": "Opportunity and production",
+    "area": "Player value & roster decisions",
+    "topics": "V9 · 4Q · workload · dependence · veteran arrivals",
+    "abstract": "Across 1,675 veteran arrivals we predict points plus rebounds plus assists per scheduled team game. A dependence-aware residual correction changes 25-game RMSE from 5.72563 to 5.72906. The paired 95 percent interval for the change is $[-0.00766,0.01382]$. Joint residual draws also lose to independent recombination. Among 1,000 high-exposure player seasons, split-half correlation is 0.976 for active minutes but 0.262 for the minutes–rate covariance. We investigate how statistical dependence, selection into the rotation and measurement precision interact. The evidence favors retaining the incumbent for arrivals.",
+    "pages": 15
+  },
+  {
+    "id": "011",
+    "title": "Conditional calibration and selection bias in forecasts of basketball acquisition surplus",
+    "short": "Calibration after selection",
+    "area": "Player value & roster decisions",
+    "topics": "V9 · 4R · CRPS · selection · offseason risk",
+    "abstract": "For 938 strict historical trade legs, correcting predictive location and scale by transaction phase reduces mean continuous ranked probability score from 2.88941 to 2.88833 million dollars. The 95 percent paired interval on the difference is $[-0.04130,0.03626]$. Offseason 90 percent coverage improves from 80.17 to 88.83 percent at the cost of substantially wider intervals. Among 149 positive-mean selections, 97 realize nonpositive proxy surplus. Optimism rises from 1.242 to 1.470 million dollars. We separate interval accuracy, probability calibration and the consequences of acting on noisy rankings.",
+    "pages": 15
+  },
+  {
+    "id": "012",
+    "title": "Roster changes and possession forecasts under a fixed basketball opportunity budget",
+    "short": "Possession and roster simulation",
+    "area": "Player value & roster decisions",
+    "topics": "V9 · 4S · possessions · rotations · substitution",
+    "abstract": "We compare a structural feature correction with a regularized adjusted plus-minus forecast for 743 roster changes. Strict outcome RMSE falls from 4.91294 to 4.89815, a 0.301 percent reduction with a paired difference interval of $[-0.04183,0.00833]$. Every simulated regulation roster satisfies its allocation budget. Yet a conditional replay given observed possession counts and personnel has mean annual team scoring RMSE 12.448 against 11.510 for a lagged league baseline. We isolate three different sources of evidence, covering arithmetic feasibility, event prediction and downstream roster prediction.",
+    "pages": 15
+  },
+  {
+    "id": "013",
+    "title": "What survives integration? A twelve-season test of player opportunity, possession structure and economic risk",
+    "short": "Integrated player valuation",
+    "area": "Player value & roster decisions",
+    "topics": "V9 · 4Q–4S · V1–V8 · trade surplus · uncertainty",
+    "abstract": "We evaluate a 13-variable point correction on nine strict outcomes, compare it against eight historical generations and test a stochastic insertion model on 938 trade legs. The point system improves six named-reference losses and seven V8 losses. Its largest relative named gain, 0.513 percent on the peer-absence task, falls to about 0.094 percent against the earlier-fold winner. An integrated economic correction worsens RMSE from 6.221 to 6.243 million dollars. None of three focused hypotheses clears its historical decision rule. We separate useful intermediate measurements from unsupported claims about the value of changing teams.",
+    "pages": 15
+  },
+  {
+    "id": "014",
+    "title": "Can a broadcast follow the same NBA player through an entire possession?",
+    "short": "Player tracking",
+    "area": "Broadcast tracking",
+    "topics": "V20 · SportVU · Game Pulse · segmentation · temporal registration",
+    "abstract": "A single erroneous switch can send a scouting analyst to the wrong player. We evaluate whether distilled player masks, a camera correction, jersey evidence, native video sampling and a motion reliability gate improve complete named-player trajectories. The frozen comparison uses 84 broadcast clips and 80 eligible player spans. We separate agreement with automatically generated labels from independent localization accuracy. The combined system retains 5 complete trajectories compared with 5 for V17. Its issued precision is 50.82 percent. The seven games are development material. No new independent broadcast test supports deployment.",
+    "pages": 7
+  },
+  {
+    "id": "015",
+    "title": "Defensive Interaction Models for Basketball: Shot Deterrence, Matchup Uncertainty and Possession-Level Opponent Adaptation",
+    "short": "Defense and margin",
+    "area": "Player value & roster decisions",
+    "topics": "V10 · 4T · defensive RAPM · matchup transport · margin",
+    "abstract": "Can a defender's event profile improve predictions after a roster change? Across 743 strict team decisions the defensive correction raised net rating RMSE from 4.913 to 4.928, with a paired 95 percent interval for the change of [-0.010, 0.044]. A separate audit of 8,809 games identified an inverted prevention term. Correcting it reduced conditional margin RMSE to 14.394 from 15.588. Soft assignments and uniform defender weights produced virtually identical shot losses. We retain the accounting repair and withhold individual matchup claims.",
+    "pages": 15
+  },
+  {
+    "id": "016",
+    "title": "Dynamic Opportunity Allocation in Professional Basketball: Latent Availability, Coaching Policies and Constrained Rotation Forecasting",
+    "short": "Opportunity and rotation",
+    "area": "Player value & roster decisions",
+    "topics": "V10 · 4U · reserve · workload · substitution · rotation",
+    "abstract": "We evaluate participation filters, a conditional lineup transition model and a regulation-minute allocator on twelve seasons. A clock-conditioned hazard improved the annual mean Brier score from 0.14758 to 0.13784. In a separate acquisition experiment, imposing a feasible rotation raised minutes RMSE from 7.736 to 7.777 across 13,247 player decisions. The paired 95 percent interval for the increase was [0.006, 0.093]. An unconstrained update helped incoming players while hurting returners. We identify incomplete roster observation as a structural limit on translating correct accounting into better player forecasts.",
+    "pages": 15
+  },
+  {
+    "id": "017",
+    "title": "Selection-Aware Economic Valuation of NBA Acquisitions: Predictive Calibration, Downside Risk and Franchise Portfolio Optimization",
+    "short": "Risk and acquisition screens",
+    "area": "Player value & roster decisions",
+    "topics": "V10 · 4V · calibration · optimism · portfolios",
+    "abstract": "On 834 completed trade legs, phase-aware recalibration changed positive-surplus Brier loss by $-0.000015$ versus Platt scaling (95 percent interval $[-0.00219,0.00225]$). With 123 selections in each screen, forecast optimism fell from 1.360 to 0.622 million dollars per leg while realized surplus deteriorated from $-0.400$ to $-0.537$ million. We decompose this divergence and stress-test five portfolio objectives. Sparse historical alternatives limit the analysis to conditional screening. The evidence favors keeping the existing calibrator and collecting genuine choice sets.",
+    "pages": 15
+  },
+  {
+    "id": "018",
+    "title": "An Integrated Probabilistic Framework for Basketball Interaction, Player Transferability and Risk-Sensitive Franchise Decision Making",
+    "short": "Integration and decisions",
+    "area": "Player value & roster decisions",
+    "topics": "V10 · 4T–4V · V1–V9 · simulation · veteran acquisitions",
+    "abstract": "We test whether defensive profiles, opportunity histories and economic risk improve forecasts for unseen basketball environments. A joint correction lowered strict RMSE on five of nine outcomes versus named references, four versus V9 and two versus historical selectors. None of three registered tests passed. In 938 trade legs the coupled simulator raised surplus RMSE from 6.221 to 6.242 million dollars (paired change interval $[-0.005,0.052]$). We show how roster support, uncertainty attribution and comparator choice constrain the economic interpretation of possession-level gains.",
+    "pages": 16
+  },
+  {
+    "id": "019",
+    "title": "Can a tracker preserve player identity across a basketball possession?",
+    "short": "Broadcast reconstruction",
+    "area": "Broadcast tracking",
+    "topics": "V21 · Game Pulse · SportVU · player identity · court calibration",
+    "abstract": "On 84 broadcast clips, a two-state reassignment model changes thousands of player estimates but retains just five of 80 continuous player spans, exactly those retained by the incumbent. The full model loses 2,603 correct positions. Within changed cases, 2,800 correct observations become incorrect and 117 improve. A retrospective smoother gains 167 hits over the incumbent without adding a single held span. Nearest-opponent disagreement rises from 43.86 to 49.80 percent on shared frames. We retain the incumbent for research and withhold tactical recommendations. Repeated use of seven games and missing independent visual annotations restrict the scope of the conclusions.",
+    "pages": 7
+  },
+  {
+    "id": "020",
+    "title": "When does filling a gap preserve a basketball possession?",
+    "short": "Broadcast reconstruction",
+    "area": "Broadcast tracking",
+    "topics": "V22 · Game Pulse · SportVU · player identity · court calibration",
+    "abstract": "A motion model reduced mean position error from 2.28 to 1.32 feet when we hid individual players between known optical endpoints. On 528 missing broadcast observations the direction reversed. Mean error rose from 21.21 to 21.51 feet. Across 84 historical clips our complete system gained 232 correct positions over V17 and preserved exactly the same five of 80 player spans. No complete ten-player window passed. We reject promotion and identify where independent visual evidence is most valuable.",
+    "pages": 6
+  },
+  {
+    "id": "021",
+    "title": "Spatial Defensive Intelligence in Professional Basketball. Probabilistic Matchup Assignment, Shot Deterrence, Defensive Geometry and Measurement Uncertainty",
+    "short": "Defensive geometry and transport",
+    "area": "Player value & roster decisions",
+    "topics": "V11 · 4W · measurement · assignments · provider shift",
+    "abstract": "Can spatial proximity support a portable estimate of defensive impact? We recover pre-attempt geometry for 51,374 attempts in two tracking archives. On 23,844 strict later attempts, adding average defender distance changes Brier loss by $-0.00110$ (game interval $[-0.00203,-0.00014]$), while nearest distance raises loss. Within the later feed nearest distance helps in four consecutive tests. Across 8,809 games, adding historical defensive context to a conditional margin model changes RMSE by $-0.021$ points ($[-0.042,0.004]$). No independent responsibility labels support deployment.",
+    "pages": 16
+  },
+  {
+    "id": "022",
+    "title": "Endogenous Coaching Policies and Dynamic Opportunity Allocation. Player Availability, Substitution Hazards, Teammate Displacement and Stochastic Rotation Simulation",
+    "short": "Coaching and opportunity",
+    "area": "Player value & roster decisions",
+    "topics": "V11 · 4X · coaching · feedback · rotation",
+    "abstract": "We ask whether improved prediction of participation carries through to post-acquisition minutes. On 193,061 known player games the five-state filter reduces Brier loss from 0.11336 to 0.10665. Treating missing records as zero changes the preferred model. Among 1,667 incoming players the opportunity correction changes next-window minute RMSE by $+0.032$ ($[-0.013,0.085]$). Conserving 240 minutes guarantees a feasible aggregate allocation while worsening individual errors. Team and coaching estimates coincide under the available staff mapping.",
+    "pages": 17
+  },
+  {
+    "id": "023",
+    "title": "Market Identification and Selection-Aware Valuation of Professional Basketball Acquisitions. Revealed Preferences, Opportunity Costs and Portfolio Risk",
+    "short": "Acquisition selection and value",
+    "area": "Player value & roster decisions",
+    "topics": "V11 · 4Y · identification · market · offers · valuation",
+    "abstract": "Among 1,271 completed player moves a destination model raises top-five retrieval from 17.24 to 21.95 percent. The fitted distribution describes destinations conditional on a move. On 834 eligible economic records a risk discount changes six of 123 annual selections. Mean realized value increases by 0.040 million dollars per selection (95 percent interval $[-0.022,0.159]$) and remains negative. We quantify how missing alternatives, uncertain opportunity cost and action counts limit the claim that a better ranking would improve a franchise decision.",
+    "pages": 18
+  },
+  {
+    "id": "024",
+    "title": "An Integrated Structural Framework for Counterfactual Basketball Player Valuation. Spatial Interaction, Coaching Adaptation, Market Constraints and Franchise Utility",
+    "short": "Integrated valuation",
+    "area": "Player value & roster decisions",
+    "topics": "V11 · 4W–4Y · V1–V10 · player transfer · integrated simulation",
+    "abstract": "We test a reduced structural model of player insertion against ten generations of archived basketball forecasts. Across nine strict endpoints the joint correction lowers RMSE five times against the named references and twice against a selector trained on earlier errors. On 938 trade legs the simulator increases surplus RMSE from 6.221 to 6.246 million dollars (paired change interval $[0.0002,0.0499]$) and increases distributional error. None of three registered tests passes. We separate the uncertainty of a simulated rotation from the much larger uncertainty of economic outcomes and specify what would identify a feasible alternative decision.",
+    "pages": 18
+  },
+  {
+    "id": "025",
+    "title": "Measurement Science for Professional Basketball Intelligence. Clock Alignment, Tracking Uncertainty and Defensive Responsibility",
+    "short": "Measurement and transfer",
+    "area": "Player value & roster decisions",
+    "topics": "V12 · 4Z · measurement error · tracking · uncertainty",
+    "abstract": "We measure the effect of a local timing correction on cross-provider shot prediction. Among 23,844 later strict attempts the Brier change is $-0.000059$ with a game-block interval of $[-0.000231,0.000114]$. Soft defensive attention helps within the later provider yet loses across providers. In controlled ten-player matching, constant velocity achieves 96.6 percent individual accuracy at one step and only 18.4 percent perfect ten-player recovery at four steps. We examine why precise coordinates do not necessarily identify a defensive assignment.",
+    "pages": 20
+  },
+  {
+    "id": "026",
+    "title": "Adaptive Basketball Intelligence. Repeated Actions, Player Responses, Substitution Timing and the Allocation of Minutes",
+    "short": "Actions and rotations",
+    "area": "Player value & roster decisions",
+    "topics": "V12 · 5A · action history · coaching · player elasticity",
+    "abstract": "Can recent offensive history anticipate the next play and its reward? On 1,762,350 strict possessions, action Brier loss improves from 0.76608 to 0.76530. A nonlinear point forecast scarcely changes. Conditional on an observed single returning entrant, a bench model identifies 41.1 percent of choices against 22.4 percent for uniform sampling. A role adjustment lowers entrant minute RMSE by 0.0108 minutes (season interval $[-0.0212,-0.0001]$), below the practical threshold. We identify the observation restrictions that prevent extrapolation to a causal coaching policy.",
+    "pages": 20
+  },
+  {
+    "id": "027",
+    "title": "Prospective Validation of Basketball Forecasts. An Append-Only Registry, Historical Replay and Sequential Monitoring",
+    "short": "Forecast integrity and calibration",
+    "area": "Player value & roster decisions",
+    "topics": "V12 · 5B · historical replay · drift · sequential validation",
+    "abstract": "We reconstruct 19,558 panel-specific paired forecasts of basketball game margin. All records are replay. No genuinely prospective result has matured. In 8,809 strict games the registered model lowers RMSE by 0.137 points (season interval $[-0.179,-0.090]$). A subsequent schedule-adjusted control reverses the comparison by 0.267 points. Nominal 90 percent intervals cover 89.43 percent. We develop a local forecast ledger, examine distribution drift and evaluate a bounded sequential monitor on 5,000 synthetic paths per condition.",
+    "pages": 20
+  },
+  {
+    "id": "028",
+    "title": "Basketball Player Valuation Under Measurement Error. Roster Adaptation and the Cost of Acting",
+    "short": "Acquisition valuation",
+    "area": "Player value & roster decisions",
+    "topics": "V12 · V1–V12 · adaptation · veteran acquisitions · surplus",
+    "abstract": "We compare ten lagged player measurements and a stochastic roster insertion model with eleven generations of historical forecasts. Joint prediction improves six of nine strict outcomes against named controls and four against V11. On 938 trade legs the insertion model raises surplus RMSE by 0.021 million dollars versus the phase distribution (season interval $[-0.009,0.052]$). On 123 matched annual selections a risk discount decreases realized mean surplus by 0.017 million. We show how a strong game forecast can fail to identify which veteran a franchise should acquire.",
+    "pages": 20
+  },
+  {
+    "id": "029",
+    "title": "Can more jersey history and robust motion recover a defender through a screen?",
+    "short": "Broadcast reconstruction",
+    "area": "Broadcast tracking",
+    "topics": "V23 · Game Pulse · SportVU · player identity · court calibration",
+    "abstract": "Across 84 archived NBA broadcast clips, V23 preserved the correct named trajectory in five of 80 strict player spans, the same five as V17. Framewise assignment using temporal jersey votes destroyed 524 hits and recovered 20. Smoothing spread smaller changes to adjacent frames. A graph model trained with noisy endpoints reduced mean error on 528 natural gaps by 0.23 feet against linear interpolation, with a paired interval spanning zero. It recovered six fewer positions within five feet. In a separate Spanish league experiment, adding five feet of noise per coordinate reduced nearest-defender agreement from 94 to 61 percent. We reject automatic reassignment and withhold tactical attribution.",
+    "pages": 6
+  },
+  {
+    "id": "030",
+    "title": "Does Dynamic Opponent Adjustment Improve NBA Margin Forecasts Beyond Schedule and Recent Form?",
+    "short": "Opponent adjustment",
+    "area": "Player value & roster decisions",
+    "topics": "V13 · Opponent adjustment",
+    "abstract": "We compare dynamic offense and defense states with a decayed schedule regression across twelve seasons of NBA data. On 7,793 strict games, adding the filtered margin to schedule and recent form changes RMSE from 13.91415 to 13.91449. The gain required for adoption is about 0.070 points. The distinction between a strong standalone schedule signal and the incremental information in a second strength estimate determines the decision to retain the simpler comparator.",
+    "pages": 8
+  },
+  {
+    "id": "031",
+    "title": "Estimating Player Contribution under Unequal Competition with Regularized Possession Models",
+    "short": "Player contribution",
+    "area": "Player value & roster decisions",
+    "topics": "V13 · Player contribution",
+    "abstract": "We estimate offense, defense and skill profiles using reconstructed ten-player possessions and lagged opposition. Across 5,846 strict player-season profiles, alternating-game correlations average 0.262 for offense and 0.103 for defense. Richer profiles show small forecasting gains in several next-season conversion tasks. None survives adjustment across the auxiliary contrasts. The evidence limits the precision of individual defensive rankings.",
+    "pages": 7
+  },
+  {
+    "id": "032",
+    "title": "Testing Player Complementarity on New Lineups and Veteran Acquisitions",
+    "short": "Complementarity and transfer",
+    "area": "Player value & roster decisions",
+    "topics": "V13 · Complementarity and transfer",
+    "abstract": "Interactions slightly worsen pooled error on 109,517 strict lineup cases. Only 5,361 have all ten offensive pairs represented in the preceding profile window. On 1,675 arriving veterans the combined forecast also loses to the earlier-fold selector. A constrained rotation simulation increases estimated contribution while moving farther from realized minutes. We study why optimized scenario output and prediction accuracy can diverge.",
+    "pages": 8
+  },
+  {
+    "id": "033",
+    "title": "From Historical Basketball Replay to Timestamped Prospective Evaluation",
+    "short": "Prospective evidence",
+    "area": "Player value & roster decisions",
+    "topics": "V13 · Prospective evidence",
+    "abstract": "We audit the historical calibration of schedule-based forecasts and implement a local event, forecast and revision ledger. A normal residual approximation covers 89.17 percent of 7,793 strict margins at a nominal 90 percent level. Independent PostgreSQL and SQLite fixtures test record handling. Zero genuine prospective forecasts enter this study. We specify how to preserve the denominator when issuance fails.",
+    "pages": 7
+  },
+  {
+    "id": "034",
+    "title": "From player detection to continuous tracking",
+    "short": "Basketball perception",
+    "area": "Broadcast tracking",
+    "topics": "V24 · Game Pulse · SportVU · player identity · court calibration",
+    "abstract": "We measured player detection and court landmarks on newly acquired labeled basketball images and evaluated a conservative identity policy on 84 cached NBA clips. The strongest frozen detector matched 377 of 437 labeled players in 48 test images. A small court network reduced median normalized error from 0.082 to 0.035 but increased the ninetieth percentile. In seven historical games the new identity policy made zero exchanges and matched a no-exchange control exactly. Five of 80 player spans survived. The two experiments lack a common video test game. We retain V17 for offline research and reject tactical use.",
+    "pages": 6
+  },
+  {
+    "id": "035",
+    "title": "Where continuous NBA tracking breaks",
+    "short": "Possession survival",
+    "area": "Broadcast tracking",
+    "topics": "V25 · Game Pulse · SportVU · player identity · court calibration",
+    "abstract": "We tested initialization, timing, court projection, identity continuity and basketball recovery in 84 cached broadcast clips. Five of 80 named player spans survived, unchanged from V17 through V24. V25 improved first observations from 28 to 29 versus V24 while losing 107 correct positions. A separate native experiment improved agreement with an existing detector from 0.698 to 0.869 F1. In a held matchup, image registration markedly reduced the median transfer error of visible landmarks. Neither experiment establishes absolute player position. We reject advancement and identify the minimum paired evidence needed for a new test.",
+    "pages": 6
+  },
+  {
+    "id": "036",
+    "title": "When relative geometry fails to recover a possession",
+    "short": "Possession survival",
+    "area": "Broadcast tracking",
+    "topics": "V26 · Game Pulse · SportVU · masked graph · timing · identity · camera · visual adaptation",
+    "abstract": "Can basketball shape stabilize named trajectories when the camera moves? We tested a masked interaction encoder, learned time correction, global exchange search, regularized projection offsets and cached visual evidence on 84 broadcast measurement sequences. The combined system improved 155 individual position decisions against the frozen control. It recovered no additional complete spans. In a separate video experiment denser direct observation improved detector agreement while increasing runtime. Performance remains inadequate for tactical attribution. We retain V17 for offline research.",
+    "pages": 6
+  },
+  {
+    "id": "037",
+    "title": "What can an ensemble recover from NBA broadcasts?",
+    "short": "Continuous tracking",
+    "area": "Broadcast tracking",
+    "topics": "V27 · Game Pulse · SportVU · expert fusion · timing · identity · selection bound",
+    "abstract": "We asked whether historical systems contain complementary player positions sufficient to recover complete basketball possessions. Even an evaluator choosing the best same-name point at every instant from four releases, without requiring token continuity, reconstructed only five of 80 spans. The learned pipeline retained the same five. A reference-selected time shift and identity relinking together recovered 18. Across 84 clips the pipeline gained 167 five-foot hits over V17 but lost 198 versus V18. We reject replacement and identify a specific need for independent temporal and visual evidence.",
+    "pages": 6
+  },
+  {
+    "id": "038",
+    "title": "Reconstructing NBA player histories under incomplete information",
+    "short": "Historical basketball data",
+    "area": "Historical data quality",
+    "topics": "Historical evidence · identity linkage · NBA transactions · temporal validation",
+    "abstract": "A player can be traded without appearing for the acquiring team. A team can announce a trade of draft rights without employing the prospect. We examine the resulting measurement problem across twelve NBA seasons. Of 963 movement legs under review, 359 pass an extended evidence rule. A separate identity crosswalk agrees on 303, while only 31 have a matching destination in our selected NBA extracts. On 1,675 strict veteran arrivals, adding movement and injury signals to a matched calibration model increases points, rebounds and assists error by 0.00326. We retain the incumbent forecasts and release a private, reversible reconstruction with separate historical and prediction clocks.",
+    "pages": 11
+  },
+  {
+    "id": "039",
+    "title": "Databall Research Foundations X — Synthetic Basketball Dynamics and Joint Embedding Predictive Architecture",
+    "short": "Synthetic basketball trajectories",
+    "area": "Basketball world models",
+    "topics": "Synthetic basketball · trajectory JEPA · missing players · forecasting",
+    "abstract": "Can a latent prediction loss help recover a basketball player who disappears from view? We trained nine compact models on simulated possessions. The joint embedding predictive architecture (JEPA) produced 10.471 feet of reconstruction error against 10.469 for a matched supervised model. No method restored every missing point within five feet for a whole possession. Fully absent players accounted for 71.7% of pooled squared error. The first priority is to identify where a missing player could be, before scaling the network.",
+    "pages": 7
+  },
+  {
+    "id": "040",
+    "title": "Databall Research Foundations XI — Relational and Probabilistic Basketball World Models",
+    "short": "Invisible player recovery",
+    "area": "Basketball world models",
+    "topics": "Invisible players · graph messages · role priors · JEPA · uncertainty",
+    "abstract": "Can a model recover a basketball player who never enters the camera view? On 1,000 simulated possessions with unseen play combinations, a six-component model reduced invisible-player error from 14.54 to 11.71 feet. Only three of 3,000 possession and training-seed pairs stayed within five feet throughout. A simpler motion prior reached 9.67 feet. Changing a roster-pairing assumption raised the full model's error to 19.60 feet. We retain the original forecaster and recommend testing role uncertainty before scaling.",
+    "pages": 8
+  },
+  {
+    "id": "041",
+    "title": "Databall Research Foundations XII — Dynamic Defensive Intelligence and Robust Basketball World Models",
+    "short": "Dynamic defensive intelligence",
+    "area": "Basketball world models",
+    "topics": "Dynamic defensive assignments · roster permutation · temporal smoothing · trajectory JEPA",
+    "abstract": "How accurately can one reconstruct a basketball player who never appears in an eight-second window? On 1,200 synthetic possessions with shuffled lineups, our primary estimator reached 5.686 feet root mean squared error. The strongest frozen comparator reached 15.211. Only 2.53% of possession and seed pairs stayed within five feet throughout. The five-foot error objective remains open for the primary system. Under simultaneous gaps, delayed observations and heavy camera cropping, recovery deteriorates.",
+    "pages": 8
+  },
+  {
+    "id": "042",
+    "title": "Databall Research Foundations XIII — Temporal Basketball Intelligence and Continuous Possession Recovery",
+    "short": "Continuous possession recovery",
+    "area": "Basketball world models",
+    "topics": "Temporal basketball intelligence · missing tracks · joint reconstruction · tactical transitions · continuous accuracy",
+    "abstract": "Can a missing player's full path stay within five feet of truth for eight seconds? On 1,200 held-out synthetic possessions, the integrated model improved on the temporal specialist's continuity rate, moving from 16.56% to 30.50%. Its root mean squared error increased from 3.546 to 4.277 feet. The method helped more when defensive relationships broke down. A later ensemble reached 2.861 feet and 43.08% continuous success on fresh draws from the same families. We separate the frozen comparison from two subsequent synthetic experiments, quantify uncertainty and show how identity ambiguity limits joint reconstruction.",
+    "pages": 11
+  },
+  {
+    "id": "043",
+    "title": "Databall Research Foundations XIV — Identity-Aware Basketball World Models and Cross-Simulator Generalization",
+    "short": "Identity and transfer",
+    "area": "Basketball world models",
+    "topics": "Identity-aware basketball world models · diffusion · tactical transfer · role memory · uncertainty",
+    "abstract": "Can a basketball tracker keep an invisible player within five feet for eight seconds? On 1,200 new synthetic plays the locked system achieved 2.497 feet root mean squared error and 55.17% complete success. It missed the 60% continuity target. Longer training and a different blend reached 2.195 feet and 66.50% on another 1,200 plays. That candidate fell to 5.67% on an independently programmed simulator. An estimator adapted to the second simulator reached 90.50% there, falling to 18.33% with stronger help defense. We give separate decisions for each setting and quantify the cost of missing identities.",
+    "pages": 13
+  },
+  {
+    "id": "044",
+    "title": "Databall Research Foundations XV — Domain-Invariant Basketball Intelligence and Zero-Shot Generalization",
+    "short": "Transfer across basketball simulators",
+    "area": "Basketball world models",
+    "topics": "Zero-shot generalization · simulator shift · episodic context · inverse dynamics · basketball",
+    "abstract": "On 1,200 unseen synthetic possessions the locked estimator recovered 563 complete paths (46.92%) with 3.150 feet RMSE. It improved on the prior cold policy (6.451 feet, 7.58%) but missed both requirements. A simpler randomized model reached 2.997 feet and 52.67%. With three prior possessions a behavioral model reached 2.916 feet and 57.33%. These secondary estimates motivate replication. We keep the original decision unchanged.",
+    "pages": 9
+  },
+  {
+    "id": "045",
+    "title": "Databall Research Foundations XVI — Behavioral World Models, Causal Representation Learning and Zero-Shot Basketball Reconstruction",
+    "short": "Unseen basketball dynamics",
+    "area": "Basketball world models",
+    "topics": "Behavioral world models · simulator D · intentions · joint assignment · robust routing",
+    "abstract": "On 1,200 unseen synthetic plays the integrated model reduced error from 4.586 to 4.452 feet. Both estimators recovered 246 complete possessions (20.50%). Neither met the two required thresholds. The randomized control retained lower error and earlier history improved assignment more than single-player reconstruction. The action head collapsed to two classes. We retain the incumbent.",
+    "pages": 9
+  },
+  {
+    "id": "046",
+    "title": "Databall Research Foundations XVII — Hierarchical Basketball Intelligence and Counterfactual Trajectory Reconstruction",
+    "short": "Tactical supervision and reconstruction",
+    "area": "Basketball world models",
+    "topics": "Tactical supervision · Simulator E · Sinkhorn transport · generative paths · counterfactual plays",
+    "abstract": "Across 1,200 unseen synthetic rosters the locked estimator achieved 5.149 feet RMSE and recovered 454 complete plays (37.83%). Both targets were missed. We gained 22 plays over the previous integrated system but lost one against a matched direct readout. Scheduled tactical labels improved offensive classification over a majority control. Defense remained near majority performance. We retain the simpler controls for further testing.",
+    "pages": 9
+  },
+  {
+    "id": "047",
+    "title": "Databall Research Foundations XVIII — Adaptive Trajectory Reconstruction and Tail-Risk Optimization",
+    "short": "Adaptive trajectory reconstruction",
+    "area": "Basketball world models",
+    "topics": "Simulator F · particle smoothing · defensive response · possession tail risk",
+    "abstract": "We tested a recurrent defensive graph, failure alerts, particle smoothing and tail-aware learning on 1,200 sealed synthetic possessions. The locked system recovered 341 whole plays, 35 fewer than Sprint 17. RMSE rose from 4.099 to 4.381 feet. On the incumbent's hardest plays RMSE fell from 7.701 to 6.668 feet, yet the new worst decile reached 7.765 feet. Half of that decile consisted of newly difficult cases. We retain Sprint 17.",
+    "pages": 8
+  },
+  {
+    "id": "048",
+    "title": "Databall Research Foundations XIX — Permutation-Equivariant Basketball Intelligence and Domain-Invariant Trajectory Reconstruction",
+    "short": "Roster order and missing trajectories",
+    "area": "Basketball world models",
+    "topics": "Simulator G · roster permutation equivariance · defensive transport · domain invariance",
+    "abstract": "We removed roster-index dependence in 1,000 synthetic tests. On an unseen generator the locked model recovered 644 of 1,200 complete possessions compared with 254 for Sprint 17 and 89 for Sprint 18. RMSE reached 4.077 feet and continuity reached 53.67%. Both accuracy targets failed. The model trailed Sprint 17 on five earlier panels. We retain that control and identify defensive rotations and assignment calibration as open problems.",
+    "pages": 7
+  },
+  {
+    "id": "049",
+    "title": "Databall Research Foundations XX — Dynamic Defensive Intelligence, Joint Trajectory Recovery and Real-World Validation",
+    "short": "Defensive transitions and identity",
+    "area": "Basketball world models",
+    "topics": "Simulator H · rotations · trajectory hypotheses · expert routing · provider validation",
+    "abstract": "On 1,200 synthetic H windows, routing reduced root mean squared error to 3.927 feet from 4.093 for XVII and 4.718 for XIX. It recovered 589 complete plays, 25 fewer than XIX. Rotation continuity reached only 13%. Two-player IDF1 reached 83.80% with track alignment, but only 51.07% of points matched the original names. We keep both controls. Provider interfaces passed synthetic tests. No real-game observations were accessed or evaluated.",
+    "pages": 7
+  },
+  {
+    "id": "050",
+    "title": "Databall Research Foundations XXI — Persistent Player Identity, Hierarchical Defensive Intelligence and Continuous Possession Recovery",
+    "short": "Named players and possession recovery",
+    "area": "Basketball world models",
+    "topics": "Simulator I · named player identity · role memory · calibrated help · continuous recovery",
+    "abstract": "Eight preceding observations raised two-player named accuracy from 45.23% to 84.44% on 120 synthetic windows. A simple distance rule tied the learned ranker. Only 48 plays remained correct throughout. Without history, the integrated model had the lowest RMSE among the four primary systems on 1,200 windows but lost 53 complete plays against Sprint 20. Two of six criteria passed. We preserve all controls.",
+    "pages": 7
+  },
+  {
+    "id": "051",
+    "title": "Databall Research Foundations XXII — Persistent Basketball Identity, Adaptive Trajectory Generation and Continuous Possession Recovery",
+    "short": "Persistent names through switches",
+    "area": "Basketball world models",
+    "topics": "Simulator J · adaptive branching · named identity · recovery through rotations",
+    "abstract": "Changing a hidden player's inferred counterpart helped on switches but hurt during traps. On 1,200 unseen synthetic possessions, the new system recovered 541 complete single-player paths without history. With two players missing and preceding synthetic positions available, it recovered only 273 complete pairs against 307 for the previous control. We retain frozen controls and recommend testing when a change in defensive responsibility warrants changing the inferred identity link.",
+    "pages": 7
+  },
+  {
+    "id": "052",
+    "title": "Databall Research Foundations XXIII — Generative Basketball Intelligence, Conditional Defensive Branching and Persistent Player Recovery",
+    "short": "Conditional switching and player identity",
+    "area": "Basketball world models",
+    "topics": "Simulator K · conditional switching · flow matching · generative trajectory recovery",
+    "abstract": "The integrated model recovered 291 of 1,200 unseen synthetic pairs throughout eight seconds. It placed 77,383 of 96,000 original-name points within five feet. None of 233 rotation plays survived. The simpler fixed counterpart recovered 318 pairs. Single-player continuity reached 49.17 percent, but single-player error increased. Sampling more paths improved hindsight coverage while failing to produce reliable whole-play estimates. Retain the controls.",
+    "pages": 7
+  },
+  {
+    "id": "053",
+    "title": "Databall Research Foundations XXIV — Basketball Observability, Information Requirements and Continuous Possession Recovery",
+    "short": "The value of seeing both players",
+    "area": "Basketball world models",
+    "topics": "Simulator L · observation budgets · reappearance · conditional entropy",
+    "abstract": "With both names and positions known at the start, one further sighting of both players every second recovered 1,131 of 1,200 synthetic possessions offline. Seven additional sightings were enough on point estimates, but rotation recovery was uncertain. Identity swaps at ten percent of observation times reduced one-second recovery from 94.25 to 42.00 percent. We recommend measuring reliable observation gaps before increasing generator capacity. These results describe a controlled simulation, not broadcast accuracy.",
+    "pages": 7
+  },
+  {
+    "id": "054",
+    "title": "Databall Research Foundations XXV — Unified Video Perception, Asynchronous Player Tracking and Basketball World-Model Reconstruction",
+    "short": "When a player goes missing",
+    "area": "Basketball world models",
+    "topics": "Simulator M · asynchronous jersey tracking · continuous recovery",
+    "abstract": "Can two camera frames per second support uninterrupted recovery of two named players? A synthetic broadcast experiment recovered 629 of 1,200 possessions. Keeping individual sightings raised whole recovery from 37 to 47 percent under linear interpolation. Adding a motion prior and a backward bridge raised it to 52.42 percent. Gaps were common even with distinctive jerseys. Only 278 pairs kept both maximum gaps within a second. We recommend testing faster reacquisition before relying on reconstructed possessions.",
+    "pages": 7
+  },
+  {
+    "id": "055",
+    "title": "Databall Research Foundations XXVI — High-Frequency Basketball Perception, Occlusion Recovery and Joint Spatiotemporal Reconstruction",
+    "short": "How quickly should the camera return?",
+    "area": "Basketball world models",
+    "topics": "Simulator N · high frequency perception · camera refinement",
+    "abstract": "On 1,200 synthetic possessions, uniform acquisition at five frames per second recovered both original names within five feet throughout 83.75 percent of possessions. This was the lowest tested rate meeting all three goals. Twenty-five frames per second reached 93.50 percent with short optical flow and an offline graph decoder. Uniform timing beat two adaptive policies at a common budget. Live recovery remains unresolved.",
+    "pages": 7
+  },
+  {
+    "id": "056",
+    "title": "Databall Research Foundations XXVII — Autonomous Visual Initialization, Learned Basketball Perception and Marker-Free World-Model Reconstruction",
+    "short": "Finding the starting lineup",
+    "area": "Basketball world models",
+    "topics": "Simulator O · visual initialization · marker-free geometry",
+    "abstract": "Without known starting coordinates the integrated system recovered 674 of 1,200 synthetic possessions, gaining 46.42 percentage points over the previous pipeline on the same footage. It missed all three absolute goals. The strongest exploratory combination kept the earlier forward tracker and the new visual reader. Exact initial locations alone recovered only 53 more possessions.",
+    "pages": 8
+  },
+  {
+    "id": "057",
+    "title": "Databall Research Foundations XXVIII — Oracle Experiments, Reconstruction Failure Attribution and Real-World Validation Readiness",
+    "short": "Where possession tracking breaks",
+    "area": "Basketball world models",
+    "topics": "Simulator O · oracle attribution · historical clip readiness",
+    "abstract": "Camera calibration gave the largest individual continuity improvement on both frozen trackers. Conditioning on correct matched identities and camera parameters recovered 1,121 of 1,200 synthetic possessions. Adding visible detections recovered 60 more. Even a hindsight selector across eleven existing trajectory candidates recovered only 852. These are conditional limits on an exposed experiment. No real footage was scored.",
+    "pages": 7
+  },
+  {
+    "id": "058",
+    "title": "Databall Research Foundations XXIX — Continuous Camera Calibration, Persistent Visual Identity and Joint Basketball Reconstruction",
+    "short": "Court geometry and player identity",
+    "area": "Basketball world models",
+    "topics": "Simulator P · continuous calibration · named visual reconstruction",
+    "abstract": "On 1,200 new synthetic possessions the frozen offline system recovered both players continuously in 1,004 cases, compared with 801 for the previous hybrid. Named accuracy reached 99.39 percent and radial RMSE was 0.98 feet. All three goals passed. A five-component ablation retained more complete possessions. The main unresolved question is when to revise the initial player position using later sightings.",
+    "pages": 7
+  },
+  {
+    "id": "059",
+    "title": "Databall Research Foundations XXX — Global Basketball Reconstruction, Selective Initialization and Generalized Visual Intelligence",
+    "short": "Global basketball reconstruction",
+    "area": "Basketball world models",
+    "topics": "Simulator Q · global trajectory association · selective starts and latency",
+    "abstract": "A tracker can recover more complete possessions while making larger mistakes when it fails. On 1,200 fresh synthetic possessions the new offline system recovered 277, versus 28 for the previous full model. The average of the worst 120 maximum errors rose from 32.31 to 35.95 feet. The new model missed every target. Removing identity memory reduced distance error. Camera estimation and mistaken identity warrant separate interventions before further integration.",
+    "pages": 8
+  },
+  {
+    "id": "060",
+    "title": "Databall Research Foundations XXXI — Generalized Camera Intelligence, Identity Correction and Joint Basketball Reconstruction",
+    "short": "Visual identity and camera transfer",
+    "area": "Basketball world models",
+    "topics": "Simulator R · camera bundle adjustment · visual identity repair · tail risk",
+    "abstract": "On 1,200 unseen synthetic possessions, complete recovery rose from 21.25 to 37.50 percent and catastrophic camera drift fell from 17.85 to 5.28 percent. The worst tenth of maximum errors averaged 28.54 feet. The integrated candidate missed all three goals and worsened named accuracy. Retaining the original identity module recovered 518 possessions, 68 more than the full candidate. A separate factorial experiment shows why better camera estimates alone leave large errors.",
+    "pages": 11
+  },
+  {
+    "id": "061",
+    "title": "Who takes the shots when a teammate plays? A private twelve-season study of NBA scoring volume",
+    "short": "Teammate scoring and opportunity",
+    "area": "Teammate impact",
+    "topics": "Private exploration · B01 B02 · scoring and field-goal volume",
+    "abstract": "We compare the same recipient's scoring and shot volume with a teammate on and off the court. In 2014–15 through 2025–26, 46,427 directed team-season pairs met raw support thresholds in strict regular-season games. Requiring within-game overlap at the same position count left 21,676 supported matched records. In a prespecified San Antonio example, all three guards attempted fewer shots alongside Victor Wembanyama. Two of the three scoring intervals included zero. These estimates describe recorded possessions. They do not identify player value, efficiency or a causal effect.",
+    "pages": 5
+  },
+  {
+    "id": "062",
+    "title": "Databall Research Foundations XXXII — Multi-Hypothesis Player Identity, Global Association and Reliable Basketball Reconstruction",
+    "short": "Visual identity on Simulator S",
+    "area": "Basketball world models",
+    "topics": "Simulator S · competing identities · jersey recognition · camera recovery",
+    "abstract": "How much does reading player numbers help if two teammates disappear together? We compare a frozen visual tracker with a family of offline revisions on 1,200 new synthetic possessions. The decisive test requires every sampled position of both named players to fall within five feet. We measure when a revision destroys an already correct possession and when the remaining errors survive privileged identity information. All conclusions concern generated images and a fixed scoring grid.",
+    "pages": 10
+  },
+  {
+    "id": "063",
+    "title": "Fewer attempts, different shots? Separating teammate shot mix, conversion and team scoring",
+    "short": "Teammate shot mix",
+    "area": "Teammate impact",
+    "topics": "Private exploration · BI18 · shot mix and collective scoring",
+    "abstract": "A change in scoring volume can conceal a change in opportunity. We split field-goal efficiency into expected shot value and residual conversion over twelve NBA seasons. Of 21,676 supported strict regular-season role comparisons, 19,196 also supplied enough attempts. Alongside Victor Wembanyama, Stephon Castle took 5.6 fewer attempts per 100 possessions and his modeled value rose by 0.143 points per attempt. His estimated conversion residual barely moved. Missing geometry and weak overlap under closer lineup matching limit interpretation. We find no reliable team scoring difference across the nine prespecified diagnostics after multiplicity adjustment.",
+    "pages": 6
+  },
+  {
+    "id": "064",
+    "title": "Where did Castle get his dunks? Tracing offensive advantages through twelve NBA seasons",
+    "short": "Offensive advantages",
+    "area": "Teammate impact",
+    "topics": "Private exploration · BI19 · advantage creation and conversion",
+    "abstract": "A guard can take fewer shots overall while taking more dunks per possession. Across 43 matched San Antonio games, Stephon Castle took 2.71 recorded dunk attempts per 100 offensive possessions with Victor Wembanyama versus 0.68 without him. Eight of twenty on-court dunk attempts carried Wembanyama assist credits. A wider definition of close attempts gave a less precise difference. Across the league, adding player effects to a shot model improved Brier loss by 0.00047, below our practical margin. Adding historical teammate edges to adjusted plus-minus worsened next-season team predictions. The records support a targeted review of cuts and lobs. They cannot establish defensive attraction or the value of an unchosen pass.",
+    "pages": 6
+  },
+  {
+    "id": "065",
+    "title": "Can a league-wide search rediscover Castle? A private analyst for NBA finishing relationships",
+    "short": "League-wide teammate discovery",
+    "area": "Teammate impact",
+    "topics": "Private exploration · BI20 · league-wide discovery",
+    "abstract": "We searched 23,075 ordered teammate records across twelve NBA seasons for changes in five recorded finishes. Of 115,375 hypotheses, 89,346 supported a directional test. No relationship survived the full dependent-test correction. The locked ranking recovered the known Wembanyama–Castle contrast at position 8,322 overall and 991 among dunks. Of the top 50 candidates, 49 involved close twos. Only 23 repeated in the same direction by at least one event per 100 held-out possessions. The analyst is useful for retrieving plays. Its ranking needs further validation before it can prioritize rarer mechanisms reliably.",
+    "pages": 6
+  },
+  {
+    "id": "066",
+    "title": "Databall Research Foundations XXXIII — Learned Trajectory Selection, Occlusion Recovery and Real-World NBA Validation Readiness",
+    "short": "Learning to select basketball paths",
+    "area": "Basketball world models",
+    "topics": "Simulator T · path selection · visual gaps · retrospective readiness",
+    "abstract": "Two teammates cross before a camera overlay. Should the tracker keep their locally read numbers, replace one complete path, or interpolate through a gap? We separate these decisions on 1,200 new synthetic possessions. A frozen reader and camera supply evidence for seven candidate paths, a learned success probability and a mixture of motion bridges. We test the resulting offline policy under original identities. A parallel audit accounts for all 84 historical video identifiers. No provider clip qualified for new scoring.",
+    "pages": 11
+  },
+  {
+    "id": "067",
+    "title": "Databall Research Foundations XXXIV — Geometric Camera Intelligence, Visual Recovery and Real-World Validation Clearance",
+    "short": "Camera recovery on U",
+    "area": "Basketball world models",
+    "topics": "Simulator U · camera drift · visual reconstruction · clearance",
+    "abstract": "How much does better camera calibration help when a teammate disappears? On 1,200 frozen synthetic possessions, a combined visual and trajectory system recovered 937 complete pairs of named paths, compared with 844 for the previous system. The paired improvement was 7.75 percentage points with a six-endpoint adjusted interval of 5.42 to 10.08. The most consequential removal was the learned crop reader. Camera initialization and reacquisition reduced severe drift to 0.75%. Only 180 of 310 long-gap possessions passed. Gap-specific disks were narrower and scored better but covered 87.15% against a 90% objective. These findings concern a synthetic renderer. We reconciled a separate historical index and have no authorized new NBA measurements.",
+    "pages": 11
+  },
+  {
+    "id": "068",
+    "title": "Which teammate relationships deserve a closer look? A twelve-season test of NBA scouting shortlists",
+    "short": "Scouting teammate relationships",
+    "area": "Teammate impact",
+    "topics": "Private exploration · BI21 · relationship retrieval",
+    "abstract": "A scout with fifty investigations to allocate can choose between recurring changes in close shots and a broader set of finishing patterns. We replayed 115,375 directional hypotheses on historical NBA possessions. Interleaving five channels preserved 23 practical repeats among fifty leads while expanding coverage from two channels to five. The paired interval included substantial harm. Ranking by estimated practical probability yielded 32 repeats but concentrated 48 leads in close shots. A subsequent search restricted to repeated assist credits yielded 31 across five channels. This last comparison is hypothesis generation. None passed the inherited full-family correction.",
+    "pages": 6
+  },
+  {
+    "id": "069",
+    "title": "When does a better finish travel to the scoreboard? Matched teammate and lineup accounting in the NBA",
+    "short": "Collective offense",
+    "area": "Teammate impact",
+    "topics": "Private exploration · BI22 · collective offense",
+    "abstract": "We ask whether a scouting lead about one teammate survives a change of denominator to the entire offense. Across twelve historical seasons, 11,500 of 23,075 directed comparisons showed higher recipient scoring. In 4,772 of these the offense scored no more. A shortlist based on repeated assist credits reproduced 31 of 50 positive finish changes versus 30 for probability ranking. In an exposed San Antonio example, matching the same four players reduced a team contrast from 13.60 to 5.72 points per 100 and left its sign uncertain. Pooled next-season error fell 0.89 percent, short of our practical threshold. We retain existing benchmarks.",
+    "pages": 6
+  },
+  {
+    "id": "070",
+    "title": "Databall Research Foundations XXXV — Full-Game Readiness and Ten-Player Possession Recovery",
+    "short": "Ten-player continuity",
+    "area": "Basketball world models",
+    "topics": "Ten-player continuity · full-game readiness · synthetic transfer limits",
+    "abstract": "Can a tracker that recovers two selected names throughout a possession also recover the other eight? On 1,200 previously exposed synthetic possessions the integrated Sprint 34 model passed 937 two-name tests and 455 ten-name tests. Its predecessor passed 310 ten-name tests. Removing the joint revision yielded 468 successes. The stricter endpoint changes the ordering of the two Sprint 34 variants. We also checked metadata for a San Antonio at Philadelphia broadcast. No game frames or provider coordinates were processed. Real-world transfer remains unmeasured.",
+    "pages": 6
+  }
+]

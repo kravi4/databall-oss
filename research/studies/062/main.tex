@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{62}{Visual identity on Simulator S}{Databall Research Foundations XXXII --- Multi-Hypothesis Player Identity, Global Association and Reliable Basketball Reconstruction}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+How much does reading player numbers help if two teammates disappear together? We compare a frozen visual tracker with a family of offline revisions on 1,200 new synthetic possessions. The decisive test requires every sampled position of both named players to fall within five feet. We measure when a revision destroys an already correct possession and when the remaining errors survive privileged identity information. All conclusions concern generated images and a fixed scoring grid.
+\end{abstract}
+
+\section{The cost of a wrong name}
+A perfectly smooth track can follow the wrong player for eight seconds. A tracker can also recover the correct identity after a crossing and still fail the possession on its first mistake. These mechanisms make a possession-level comparison essential alongside average distance. Earlier interventions on Q implicated both geometry and identity \cite{q}. We first replay the frozen CDF panel of study 060 \cite{r} on R. The 518 successes give 43.17 percent continuous recovery, 90.99 percent named accuracy, 4.31 feet radial RMSE, 5.28 percent severe camera drift and 30.58 feet in the tail.
+
+The previous CDEF change rescued 92 possessions and spoiled 160. Crossings account for 51 rescues and 98 losses. Even among camera-stable sequences the counts were 18 and 43. A policy that accepts every identity change risks making the full system worse. This motivated a separate decision about replacing an entire team trajectory. R is exposed development evidence throughout.
+
+\clearpage
+\section{A. Sampling and identification}
+S reuses the sprite and basketball primitives of R. We reserve motion seeds 1230000 through 1231199. Separate streams 4101 through 4109 vary visual conditions including camera path, cut, lens distortion, court texture, uniform, obstruction, blur, lighting and compression. Stream 4199 assigns 240 initial wipes. The design varies typography, trim, scale, perspective, camera roll and acceleration. Repeated glyph primitives remain possible in the training augmentation. Novel combinations and motion seeds test transfer within this family. They cannot establish transfer to an independent broadcast renderer.
+
+There are 50 warm-up ticks on a 50 Hz physical clock. In eight seconds the inclusive visual grid contains 201 frames at 25 Hz. All ten player paths are inferred without initial positions. Only the evaluator selects the two original teammate identities and samples ticks $3+10j$ for $0\le j<40$ relative to the end of warm-up. This interleaving tests time interpolation. A wipe removes visual evidence while the score still charges error. We make no online claim because future images support both initialization and retrospective smoothing.
+
+For possession $i$, let $d_{ij}$ be radial distance in feet at one of $m=80$ named targets. Define
+\[
+ M_i=\max_j d_{ij},\quad W_i=\ind[M_i\le5],\quad
+ A_i=m^{-1}\sum_j\ind[d_{ij}\le5],\quad
+ Q_i=m^{-1}\sum_j d_{ij}^2 .
+\]
+The primary estimators are $\bar W,\bar A,\sqrt{\bar Q}$. Equal window size makes the last expression the pooled radial RMSE. Reassigning names after seeing truth would change the estimand. The tail is the mean of the largest 120 values of $M_i$. Drift counts acquired frames with maximum projected error across ten true feet above three feet, including wipes. Thus a camera failure need not occur on a scored player or tick.
+
+\clearpage
+\section{B and D. Competing assignments}
+At each frame an assignment maps five roster names to distinct observations on the same team or to repeatable nulls. Number scores, appearance agreement and motion create competing proposals. The inexpensive alternative pools local evidence before linking. Conservative and permissive thresholds span disagreement about unreadable numbers. For a bank alone we prefer a central trajectory under mean path distance with a penalty of 0.2 times excess jump above three feet. This reduces sensitivity to an isolated conflicting proposal but can reinforce common errors.
+
+The global solver uses a restricted trellis. For state $a$ at time $t$ with observation score $w$, each assigned name pays $1-w$ and each null pays 0.48. The cost to continue a name between observed points at distance $d$ is $\min(3,(d/1.38)^2)$, with a missing-link charge of 0.16. Summing over names defines emission $U$ and link cost $V$. The least expensive path ending at $a$ satisfies
+\[
+ J_t(a)=U_t(a)+\min_b\{J_{t-1}(b)+V_t(b,a)\}.
+\]
+The last link separates the prefix cost from the new evidence. Backpointers recover the minimizing sequence in $O(5TK^2)$ work for $K$ proposals per time. With B and D we admit four proposals instead of two. The optimum is exact within the generated states. Pruning can exclude the correct association and complete absence weakens the link between exit and re-entry.
+
+Temporal corroboration, bridging and the inherited motion decoder convert partial assignments to continuous paths. To separate proposal failure from ranking failure we also score a seven-option bank retrospectively. A correct bank member must cover both teammates together. Choosing a different option for each point would overstate recoverability. The average pairwise displacement measures spread, which can increase simply because one option is very poor.
+
+\clearpage
+\section{C. Reading numerals}
+We train a grayscale classifier on 24,000 randomized crops and 41,378 development crops from R possessions 0 through 129. Synthetic augmentation varies typeface, orientation, blur and obstruction. The R procedure samples every fifth frame and uses nearby same-team truth to supervise recognition. Nearest-neighbor labels are imperfect at crossings. The network maps 400 inputs through two rectified layers of widths 112 and 56 to five numbers and a rejection class. Cross-entropy training uses AdamW at 0.002 for 20 epochs with batches of 512 and seed 415.
+
+On 6,353 validation crops from R indices 130 through 149 we select temperature 1.2 by log loss. Six-way accuracy including rejection was 93.83 percent. For inference we mix learned and inherited scores with weights 0.87 and 0.13. At symmetric lags $\ell$ of 1, 3, 6 and 10 frames a neighboring observation contributes with weight
+\[
+ 0.55\exp\{-d^2/(1+0.26\ell)^2-\min(1,\|\Delta a\|^2)\},
+\]
+where $d$ measures spatial separation and $\Delta a$ is the appearance difference. The normalized vote discounts disagreeing evidence. Adjacent crops are correlated, so treating these scores as independent likelihoods would inflate confidence.
+
+\exhibit{Matched S crops. Accuracy in percent and entropy in nats.}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Method & Crop group & N & Top 1 & Top 2 & Entropy & Brier\\\midrule
+Old & All & 1820126 & 69.28 & 89.48 & 0.636 & 0.169\\
+Old & Clear & 1770279 & 69.78 & 90.00 & 0.629 & 0.168\\
+Old & Difficult & 49847 & 51.49 & 71.13 & 0.889 & 0.204\\
+MLP & All & 1820126 & 93.56 & 96.05 & 0.219 & 0.029\\
+MLP & Clear & 1770279 & 94.19 & 96.48 & 0.210 & 0.026\\
+MLP & Difficult & 49847 & 71.26 & 80.63 & 0.539 & 0.132\\
+Pooled & All & 1820126 & 97.40 & 98.79 & 0.468 & 0.040\\
+Pooled & Clear & 1770279 & 97.88 & 99.00 & 0.456 & 0.037\\
+Pooled & Difficult & 49847 & 80.61 & 91.10 & 0.913 & 0.150\\
+\bottomrule\end{tabular}}}
+
+The audit greedily matches same-team projections within six pixels without reuse. Clear cases require visibility and at least 20 pixels of teammate separation. Difficult includes the remaining matches. Top ranks use five digits. Brier is the squared error of peak confidence against top-one correctness. Detection misses are outside this conditional audit. The validation and test denominators therefore differ.
+
+\clearpage
+\section{E. A replacement decision}
+For each team, development truth defines the loss
+\[
+ L=\max d+0.8\sum\ind[d>5]+\operatorname{mean}d
+\]
+over all five roster paths. The target is one when the challenger strictly improves on the old identity solution at fixed geometry. Twelve observable summaries capture jumps, roughness, confidence and disagreement. We fit a logistic probability $p=\sigma(x^\top\beta)$ by regularized likelihood. Each Newton step solves a weighted least-squares system with diagonal weights $p(1-p)$ and a quadratic penalty of strength two. After 15 steps the policy replaces a team only for $p>0.5$. This threshold assumes equal costs for incorrect binary decisions. A small gain on an unscored teammate can coexist with a large loss on the named pair.
+
+R indices 150 through 249 supply 1,600 comparisons and indices 250 through 269 supply 320 checks. The latter gave Brier 0.114 and acceptance 45.31 percent. Variants share possessions and development crops use approximate centers. Neither the nominal row count nor these checks establish independent calibration on S. For S we compare BCDF with F on 2,400 teams. Ten-bin calibration error weights each absolute gap between mean forecast and empirical win frequency by bin share. Selective risk is the fraction of accepted teams without strict improvement.
+
+\section{F. Camera rescue}
+A second model predicts eight normalized inverse homography parameters and one radial term from boundary features, strip support and competing fits. For normalization maps $N_c,N_p$ and projection $H$, the regression target is proportional to $N_c H^{-1} N_p^{-1}$. We train on R indices 300 through 1139 using Huber loss and AdamW for 24 epochs, checking on the final 60. A separate free-throw anchor supplements the bundle. Low total or edge support triggers a strong fallback blend. Otherwise five-probe disagreement controls the weight. A triangular seven-frame smoother respects detected cuts. Shared landmarks can bias both fits. Recovery time and residual drift measure operational stability without proving global convergence.
+
+\clearpage
+\section{Frozen transfer test}
+The letter R in the exhibits denotes frozen Sprint 31 CDF evaluated on S. B through F are the new additions. The generator A supplies every arm. B alone chooses a medoid, D alone uses a small trellis, and their combination expands the trellis. C or E without either uses the quick pooled path as challenger. F changes geometry even for the baseline identity path. These are engineering substitutions with interactions. Differences between adjacent rows need not identify additive causal effects.
+
+\exhibit{S results. Rates in percent and errors in feet.}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Whole & Named & RMSE & Drift & Tail & Switch & Fix/loss\\\midrule
+R & 21.83 & 81.36 & 6.24 & 5.40 & 35.06 & 5551 & 0/0\\
+B & 15.58 & 63.03 & 8.69 & 5.40 & 29.15 & 4623 & 26/101\\
+C & 64.42 & 98.14 & 1.74 & 5.40 & 13.34 & 4070 & 522/11\\
+D & 15.33 & 64.72 & 8.77 & 5.40 & 32.54 & 4599 & 25/103\\
+E & 23.42 & 81.36 & 6.23 & 5.40 & 34.62 & 5541 & 20/1\\
+F & 25.33 & 81.79 & 6.22 & 0.40 & 35.20 & 5162 & 46/4\\
+BC & 51.17 & 96.54 & 2.19 & 5.40 & 16.25 & 4032 & 393/41\\
+BCD & 50.42 & 96.53 & 2.18 & 5.40 & 16.40 & 3993 & 385/42\\
+BCDE & 51.92 & 96.65 & 2.17 & 5.40 & 16.21 & 4055 & 375/14\\
+BCDEF & 57.83 & 97.10 & 1.93 & 0.40 & 15.98 & 3477 & 444/12\\
+\bottomrule\end{tabular}}}
+
+Switch counts use a nearest-teammate proxy. A change counts only if both consecutive predictions lie within five feet of some teammate at their respective times. Close crossings can create apparent switches while a consistently wrong name can avoid any switch. Fix and loss compare strict outcomes against R for the same possession.
+
+\exhibit{Removal tests. Each middle row omits one component.}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Whole & Named & RMSE & Drift & Tail & Switch & Fix/loss\\\midrule
+R & 21.83 & 81.36 & 6.24 & 5.40 & 35.06 & 5551 & 0/0\\
+CDEF & 57.67 & 96.96 & 2.01 & 0.40 & 16.52 & 3546 & 442/12\\
+BDEF & 25.50 & 81.81 & 6.20 & 0.40 & 34.86 & 5157 & 58/14\\
+BCEF & 59.50 & 97.13 & 1.92 & 0.40 & 15.84 & 3475 & 463/11\\
+BCDF & 55.75 & 96.95 & 1.96 & 0.40 & 16.22 & 3433 & 446/39\\
+BCDE & 51.92 & 96.65 & 2.17 & 5.40 & 16.21 & 4055 & 375/14\\
+BCDEF & 57.83 & 97.10 & 1.93 & 0.40 & 15.98 & 3477 & 444/12\\
+\bottomrule\end{tabular}}}
+
+\clearpage
+\section{Uncertainty and heterogeneity}
+We resample 1,200 possession indices with replacement 5,000 times using seed 41. All methods reuse each draw. We take the square root after pooling squared errors and sort maxima anew for each tail estimate. Pairing retains covariance and accounts for shared hard cases. Inference assumes independent draws conditional on this simulator design. Fixed wipe counts and shared training make these approximate intervals. They exclude training variability and simulator redesign risk.
+
+\exhibit{BCDEF percentile intervals. Change subtracts CDF on S.}{{\footnotesize\begin{tabular}{lrrr}\toprule Endpoint & Marginal & Adjusted & Adjusted change\\\midrule
+Whole & 55.000 to 60.750 & 54.417 to 61.333 & 32.500 to 39.417\\
+Named & 96.805 to 97.399 & 96.740 to 97.453 & 14.554 to 16.964\\
+RMSE & 1.811 to 2.049 & 1.784 to 2.073 & -4.611 to -4.006\\
+\bottomrule\end{tabular}}}
+
+Marginal intervals trim 2.5 percent at each end. For the three primary measurements we trim $2.5/3$ percent per tail. The union bound limits nominal family error to five percent for each three-endpoint family separately. With 5,000 draws each adjusted tail has about 42 observations. For scale, near 55 percent the standard error under independent Bernoulli sampling is $\sqrt{0.55(0.45)/1200}=0.0144$. A normal approximation gives $(2.39+0.84)0.0144\approx0.0465$ as the detectable deviation from a fixed rate at 80 percent power. A paired comparison depends on discordance. All secondary, subgroup and model searches are descriptive.
+
+\exhibit{Overlapping conditions. Whole possession success in percent.}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Subset & Count & R & BCD & BCDF & BCDEF\\\midrule
+initial & 250 & 19.60 & 47.60 & 53.20 & 56.00\\
+clear & 950 & 22.42 & 51.16 & 56.42 & 58.32\\
+crossing & 692 & 21.53 & 48.84 & 52.17 & 54.62\\
+gap & 54 & 14.81 & 25.93 & 27.78 & 31.48\\
+reentry & 1091 & 20.71 & 49.31 & 54.63 & 56.74\\
+rotation & 251 & 24.30 & 48.21 & 52.99 & 56.18\\
+\bottomrule\end{tabular}}}
+
+Initial means either target unseen at the start. Clear here is its complement. A crossing requires a separation under four feet at a scored tick. A gap spans at least 25 consecutive acquired frames and re-entry requires a visibility transition. Rotation is a generator label. These conditions overlap and cannot be added to recover total losses.
+
+\clearpage
+\section{Decision and adverse results}
+BCDEF recovers 694 of 1,200 possessions (57.83 percent), with 97.10 percent named accuracy and 1.93 feet radial RMSE. Severe drift is 0.40 percent and tail error is 15.98 feet. All five point criteria pass. The adjusted lower limit of 54.42 percent leaves the population continuity threshold unresolved. On the matched sample we recover 444 previous failures at the cost of 12 new losses. Of 357 previous maxima above 20 feet, 342 fall below or equal to 20 and three new ones emerge. The frozen control falls 21.33 percentage points in continuity from R to S using unrounded counts. The panel change mixes motion and visual difficulty.
+
+The learned reader is the largest contributor. Removing C costs 32.33 points. Pooling increases crop accuracy but worsens peak-confidence Brier relative to the network alone. The C-only pipeline wins 773 possessions and fails the camera criterion. Against C the combined system gains 95 and loses 174, including a decline from 64.88 to 54.62 percent on crossings and from 42.59 to 31.48 percent on long gaps. Removing D alone restores 20 net successes. We cannot infer the performance of a pure C plus F arm from this design.
+
+The E decision accepts 75.92 percent of proposals. Its target prevalence is 81.46 percent, risk 1.48 percent, Brier 0.0554 and calibration error 0.0232. Comparing to BCDF, it fixes 32 possessions and spoils seven. That comparison is distinct from the all-team loss used to train E.
+
+\exhibit{Privileged substitutions with the inherited path decoder.}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Whole & Named & RMSE & Drift & Tail & Switch & Fix/loss\\\midrule
+R & 21.83 & 81.36 & 6.24 & 5.40 & 35.06 & 5551 & 0/0\\
+BCDEF & 57.83 & 97.10 & 1.93 & 0.40 & 15.98 & 3477 & 444/12\\
+OracleID & 86.25 & 99.39 & 0.99 & 0.40 & 8.97 & 2799 & 781/8\\
+OracleBoth & 86.25 & 99.40 & 0.95 & 0.00 & 8.92 & 2604 & 781/8\\
+OracleAll & 99.58 & 99.98 & 0.31 & 0.00 & 2.57 & 554 & 933/0\\
+\bottomrule\end{tabular}}}
+
+OracleID supplies matched digits and rejects unmatched detections. OracleBoth also supplies true player geometry. OracleAll substitutes visible projected feet with names. The ball retains F geometry. Zero drift for exact maps is by construction. Equal whole scores for the first two interventions suggest that remaining mapping error is secondary under matched names. The substitutions change decoder inputs and are diagnostic references, with no guarantee of an upper bound.
+
+\clearpage
+\section{Failure analysis and next experiment}
+Seven stored options cover 98.92 percent of points individually. A single option covers both paths in 893 possessions, leaving 199 reachable misses and 307 without a complete option. Mean pairwise separation is 1.68 feet and average excess maximum error over hindsight choice is 1.54 feet. A ranking improvement of 87 net possessions on this scale would move 694 successes above 65 percent. The first and last seconds account for 291 of 506 failures. Future tests should compare a boundary-aware ranker against the quick reader at common geometry.
+
+Camera F reduces the 95th percentile frame error from 3.11 to 0.85 feet. At the simulated cut we count frames until the first maximum error at most one foot. Both medians are zero and the 95th percentiles fall from 0.52 to 0.12 seconds with no censoring. Across nine bundle iterations mean absolute parameter steps fall from 0.01285 to 0.00092. This is a numerical diagnostic in mixed parameter units. It cannot establish accurate calibration on unseen camera systems.
+
+\section{Verification and stewardship}
+Before scoring, detection reordering produced zero measured drift. The trellis passed the tested label permutation and uniqueness checks. A 40-frame gap with permuted number scores yielded finite reconstructions. Equal camera inputs gave identical integrated outputs with and without F. These fixtures verify specific invariants. They leave arbitrary ties and recovery after sustained swaps open. A script import collision was corrected before freezing.
+
+The fourteen ordinary arms shared 183.48 process seconds over 40 batches excluding rendering, extraction and privileged checks. Caching makes incremental times order dependent. The local register records software, timings, predictions and reproduction commands. Raw cases remain private. No human identities were processed. Do not use synthetic accuracy for roster decisions or infer permission to process provider data.
+
+\begin{thebibliography}{9}
+\bibitem{q} Databall. Foundations XXX. Study 059, global reconstruction on Simulator Q. Internal working paper, 2026.
+\bibitem{r} Databall. Foundations XXXI. Study 060, camera and identity transfer on Simulator R. Internal working paper, 2026.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Visual audit and reproduction}
+\begin{center}
+\includegraphics[width=.74\linewidth]{forest.pdf}\\[10pt]
+\includegraphics[width=.88\linewidth]{diagnostic.pdf}
+\end{center}
+Top, a re-rendering from the largest named-point gain. The movies also show the largest loss and two rotations. Display frames at target times serve illustration only. Bottom, each cell uses all 1,200 possessions as denominator. R denotes prior CDF on S. Successful possessions contribute to no bin.
+
+Use \texttt{bash foundation/sprint32/reproduce.sh} in a disposable checkout with the recorded dependencies and prior synthetic artifacts. The standalone paper sources rebuild with \texttt{tectonic main.tex}. A fresh replication must preserve the candidate lock and must never replace the original case files.
+\end{document}

@@ -1,0 +1,305 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{43}{Identity and transfer}{Databall Research Foundations XIV --- Identity-Aware Basketball World Models and Cross-Simulator Generalization}{Exploratory}
+\begin{abstract}
+Can a basketball tracker keep an invisible player within five feet for eight seconds? On 1,200 new synthetic plays the locked system achieved 2.497 feet root mean squared error and 55.17\% complete success. It missed the 60\% continuity target. Longer training and a different blend reached 2.195 feet and 66.50\% on another 1,200 plays. That candidate fell to 5.67\% on an independently programmed simulator. An estimator adapted to the second simulator reached 90.50\% there, falling to 18.33\% with stronger help defense. We give separate decisions for each setting and quantify the cost of missing identities.
+\end{abstract}
+
+\section{Decision and registered comparison}
+A single misplaced defender can reverse an interpretation of a help rotation. We require both RMSE below 2.5 feet and strictly more than 60\% of plays with every hidden location within five feet. The unit is a synthetic episode. The primary task removes a balanced random player for forty ticks at 5 Hz, leaving nine players and the ball. We use retrospective information within that window. Causal estimates receive their own test.
+
+Study 042 \cite{prior} combined geometric retrieval and temporal regression. We reconstructed its integrated result on the archived primary panel (4.277 feet and 30.50\%), and on its separate final panel reproduced smoothing (2.938 and 41.67\%) and ball correction (2.861 and 43.08\%). Study 041 \cite{expert} supplies the opponent-based temporal network. Frozen checks used original predictions and checkpoints. The integrated replay averages per-seed losses. For new panels we average seed predictions before scoring.
+
+We introduce a second movement law, deliberately corrupted observations, tracklet association, joint residual diffusion, historical memory and a router. We use only simulated coordinates. No historical season, acquisition cohort, real tracking label or game video supports inference in this study. The unlinked generator cannot measure preceding-possession memory. Transfer means evaluating a fixed rule in another simulated world.
+
+\clearpage\section{B · Population and independent mechanics}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Generator and use & Retained & Rejected & Extra valid\\\midrule
+Original adaptation &4200&23569&0\\
+Original validation &600&2755&0\\
+Original primary &1200&6893&0\\
+Original adverse &400&566&0\\
+Independent training &1800&2929&7\\
+Independent validation &400&712&40\\
+Independent transfer &600&1035&29\\
+Independent zone &300&1872&4\\
+Later original replication &1200&7122&0\\\bottomrule
+\end{tabular}
+\end{center}
+The original simulator uses development variants with randomized wing cuts and rotations, style 5 validation and style 6 test. Thus the seeds are fresh while the action family has already informed research. Historical development banks remain available to all applicable estimators. The new simulator imports no original movement code. Each independent episode comprises four possessions, sharing lane, preferred depth, agility, phase progression and initial matchup. We score the fourth and reserve the preceding three for memory. These 20,000 windows gave 220,000 distinct exact track hashes. Repeated masks and noise on one play do not increase sample size.
+
+Players begin on a randomized arc around the basket. Offense oscillates around assigned lanes. A randomly selected handler probes inward, then passes by linear interpolation to a nearby teammate. The ball is offset from the carrier. A defender shades toward the rim and exchanges assignments on a nearby crossing. Help weight rises from 0.17 to 0.48 in zone episodes and the switch distance rises from 13 to 19 feet. With position $p$, velocity $v$, preferred location $g$ and spacing repulsion $r$, integrate a damped spring:
+\[
+ a=\mathrm{cap}_{30}(5(g-p)-3.6v+13r),\quad
+ v'=\mathrm{cap}_{s_i}(v+0.2a),\qquad p'=p+0.2v'.
+\]
+The cap limits Euclidean magnitude. Personal limits $s_i$ range from 9 to 16 feet per second. Reject whole episodes with separation below 1.5 feet, court exits or speed and acceleration failures. This conditions on successful motion and may favor easy trajectories. Discard unused valid rows of the last batch. We tested regeneration, bounds and exact duplication. Distinct hashes do not imply tactical independence.
+
+\clearpage\section{A · Assignment and retrospective reconstruction}
+For a single gap, align starting positions to the original geometric roles by enumerating the five-player permutations on each team and lateral reflections. Ignore the erased position. The role network embeds aligned positions, velocities, initial opponent offset, clock and role in 64 dimensions. Four residual layers use left, current and right context with offsets 1, 2, 4 and 8 ticks. A softmax weights five opponents, the ball and an initial estimate. A learned two-axis displacement corrects their weighted mean. Permuting the observed slots and remapping the target changed tested predictions by less than 0.00005 feet. Exact alignment ties can remain ambiguous.
+
+Train with random erasures over 4,200 new and 5,400 archived development windows. AdamW uses ten epochs, batches of 192 and step size 0.003, reduced to 0.001 after seven epochs. For error vector $r_t$ and distance $e_t$, minimize
+\[
+ \overline{e^2}+1.5\,\mathrm{mean}(\mathrm{largest\ four}\ e_t)
+ +0.25\,\mathrm{mean}((r_t-r_{t-1})^2).
+\]
+We also estimate nine overlapping local patches from the 7,800 randomized development trajectories. At five-tick centers compare aligned positions over five subsampled ticks, weight the provisional estimate by 1.6 and ball by 0.8. Weight the closest sixteen paths by $\exp(-d/175)$ for squared distance $d$ after subtracting its minimum. Blend adjacent patch centers linearly. Limit the pull to 0.84 times 3.5 feet, apply the earlier carrier proxy and project speeds. Candidate fusion averages role and local estimates. The initial role prior risks severe error under a new starting geometry.
+
+For $k$ erased teammates, enumerate $k!$ permutations of the tracklets returning at frame 32 after a gap covering frames 8--31. Extrapolate the last visible step with a damped displacement. Denote predicted starts by $a_i$, returning positions by $b_j$, ends by $c_j$ and known identities at frame 39 by $d_i$. Use
+\[
+ \Pr(\pi)\propto\exp\left[-\sum_i\left(
+ \|a_i-b_{\pi(i)}\|^2/120+\|d_i-c_{\pi(i)}\|^2/5\right)\right].
+\]
+First omit the final term, then restore it for retrospective reassignment. Interpolate to the maximum-probability return. A late identity anchor can identify a returning track without recovering the intervening cut. Enumeration is capped at five players.
+
+\clearpage\section{C · Observation and leakage tests}
+Remove hidden coordinates before applying any corruption. For levels one and two, add a shared random walk with per-step scale 0.06 feet and player errors following $e_t=0.72e_{t-1}+0.69\epsilon_t$ with independent standard Gaussian innovations. Multiply errors by 0.30 feet and scale noise and drift by level. Add 0.6 feet of ball noise per level, occasionally reuse a preceding tick, hide additional short intervals, insert displaced detections and exchange two visible teammate identities temporarily. False observations replace a slot. We do not model a variable-size detector output. Clean candidates reject player deviations over 4.5 feet from a three-frame coordinate median, interpolate and smooth. Frozen controls receive neutral filling of incidental gaps. Metrics score only the designated absent player.
+
+Perturbing the hidden values left observations identical at each level. We verified unchanged retrospective assignments under gap perturbation and unchanged causal persistence under future perturbation. The initialized historical stream receives only earlier episodes. Inference receives observations and allowed history. The evaluator explicitly chooses the linked or unlinked validation policy. A system facing an unknown environment cannot assume the correct one.
+
+\section{D · Conditional trajectory diffusion}
+Let $a$ be an interpolated anchor or visible centroid, $x_0=(p-a)/12$ the dimensionless residual and $\epsilon$ standard normal. For a random level from one through six,
+\[
+ x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon,\qquad
+ L=\mathbb E\|\epsilon-D_\theta(x_t,t,C)\|^2.
+\]
+The schedule is $(1,.93,.76,.48,.22,.08,.01)$. Mask loss to missing points. A shared network with 32 and 24 hidden units pools simultaneous latent residuals, adjacent ticks, both teams' centroids, ball, nearest visible player, anchor and clock. Estimate $x_0$ by subtracting predicted noise and dividing by $\sqrt{\bar\alpha_t}$. Clip to three units and recombine at the next lower level with the same predicted noise. Clamp observed coordinates exactly, smooth twice, constrain court and limit each hidden step to 3.6 feet. A jump back to a fixed observation can remain.
+
+Train four epochs per source with AdamW at 0.005. The mixed model continues on independent training episodes. We drew two paths per seed for a single gap. At inference we center residuals on specialist predictions. This shift from training anchors may explain excess dispersion. Joint diagnostics use three draws at seed 17 with an eight percent contribution to the final estimate.
+
+\clearpage\section{E · Memory and F · Routing}
+Smooth each preceding player path with weights $(1,2,1)/4$. The last $k$ possessions contribute in proportion to recency rank. Add one quarter of the mean current translation of the four visible teammates relative to their historical priors. The player estimate and team adjustment form a two-level memory. On independent transfer, history alone yielded RMSE 4.373, 3.786 and 3.584 feet for $k=1,2,3$. Rolling episode histories to the next case yielded 33.435 feet. This disrupts orientation and player linkage together. It cannot isolate the value of skill persistence.
+
+Fit a sparse convex mixture on the first three quarters of validation episodes with both clean and moderately noisy versions. Split by team and whether median player second difference exceeds 0.45 feet. Merge small bins within teams. Minimize validation MSE plus nine times failure rate and 0.018 times a cost proxy. Relative units are 0 for centroid, 0.1 for memory, 6 for diffusion, 3 for combined geometric experts and 1 otherwise. These are engineering priorities. All experts were cached, so no live compute savings were measured. Use at most six greedy steps, replacing a fraction 0.15, 0.33 or 0.5 by a new candidate after the first selection. A nonfinite route falls back to smoothing.
+
+The original policy without B uses no independent examples and is the transfer control. The linked policy uses separate validation and a specialist adapted on the independent training set. Refit and adapted temporal models each use three epochs on changing masks with AdamW at 0.0015. Their loss combines MSE, twice upper-decile distance and three times a sigmoid of worst error centered at five feet. No history or new weights enter the frozen Sprint 13 results.
+
+\section{Measurement}
+For each play average squared Euclidean error over hidden player-ticks. Average plays equally, then take the square root. ADE uses distance, FDE averages final hidden error per player. Hit is the proportion within five feet. Whole requires every tick within five feet. A single six-foot miss with 39 exact locations gives 0.949 feet RMSE and zero whole success. Viol. counts estimated court exits or excess speed. First is seconds until a miss, censored at eight. Tables give feet, percentages and seconds. Resample entire episodes 10,000 times with matched arms. Intervals condition on fitted seeds and simulated families. For 1,200 independent draws the maximum binomial standard error is 1.44 percentage points. These are exploratory comparisons with no familywise claims.
+
+\clearpage\section{Primary results}
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule System & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+base & 2.824 & 2.093 & 2.062 & 92.39 & 40.33 & 1.36 & 6.03\\
+A & 2.539 & 1.873 & 1.900 & 94.30 & 51.67 & 0.79 & 6.47\\
+B & 3.010 & 2.269 & 2.330 & 90.70 & 34.25 & 1.61 & 5.76\\
+C & 2.829 & 2.107 & 2.081 & 92.55 & 41.92 & 1.15 & 6.08\\
+D & 2.839 & 2.128 & 2.113 & 92.38 & 41.25 & 1.04 & 6.04\\
+E & 2.824 & 2.093 & 2.062 & 92.39 & 40.33 & 1.36 & 6.03\\
+F & 2.844 & 2.155 & 2.138 & 92.74 & 43.58 & 0.94 & 6.14\\
+AB & 2.717 & 2.032 & 2.120 & 92.83 & 44.83 & 1.13 & 6.17\\
+ABC & 2.719 & 2.030 & 2.102 & 92.93 & 45.50 & 1.06 & 6.21\\
+ABCD & 2.763 & 2.082 & 2.195 & 92.63 & 44.67 & 0.85 & 6.18\\
+ABCDE & 2.763 & 2.082 & 2.195 & 92.63 & 44.67 & 0.85 & 6.18\\
+ABCDEF & 2.497 & 1.874 & 2.049 & 94.70 & 55.17 & 0.34 & 6.64\\
+BCDEF & 2.862 & 2.172 & 2.166 & 92.51 & 43.17 & 1.01 & 6.11\\
+ACDEF & 2.472 & 1.836 & 1.956 & 94.83 & 56.17 & 0.26 & 6.69\\
+ABDEF & 2.561 & 1.929 & 2.019 & 94.48 & 53.33 & 0.49 & 6.54\\
+ABCEF & 2.497 & 1.874 & 2.049 & 94.70 & 55.17 & 0.34 & 6.64\\
+ABCDF & 2.497 & 1.874 & 2.049 & 94.70 & 55.17 & 0.34 & 6.64\\
+zeroShot & 2.472 & 1.836 & 1.956 & 94.83 & 56.17 & 0.26 & 6.69\\
+integrated & 4.445 & 3.111 & 5.617 & 81.46 & 29.08 & 0.38 & 5.95\\
+smooth & 2.986 & 2.347 & 2.403 & 92.03 & 41.58 & 0.69 & 6.12\\
+final & 2.922 & 2.206 & 2.184 & 92.19 & 42.25 & 0.97 & 6.15\\
+nearest & 5.513 & 3.856 & 6.354 & 78.81 & 23.50 & 0.00 & 5.13\\
+clean & 2.922 & 2.206 & 2.184 & 92.19 & 42.25 & 0.97 & 6.15\\
+refit & 2.975 & 2.220 & 2.150 & 90.91 & 31.50 & 2.37 & 5.64\\
+adapted & 4.002 & 3.154 & 3.440 & 82.33 & 12.17 & 3.74 & 4.70\\
+local & 2.504 & 1.802 & 1.836 & 94.59 & 55.17 & 0.00 & 6.70\\
+rawlocal & 2.504 & 1.802 & 1.836 & 94.59 & 55.17 & 0.00 & 6.70\\
+motion & 15.304 & 13.964 & 15.881 & 8.55 & 0.00 & 0.00 & 0.00\\
+orig & 7.661 & 6.760 & 5.815 & 35.60 & 0.08 & 0.00 & 0.39\\
+mixed & 11.388 & 9.795 & 12.948 & 23.51 & 0.00 & 0.00 & 0.45\\
+role & 2.865 & 2.139 & 3.321 & 91.10 & 45.17 & 1.82 & 6.51\\
+unfiltered & 2.865 & 2.139 & 3.321 & 91.10 & 45.17 & 1.82 & 6.51\\
+fusion & 2.385 & 1.745 & 2.267 & 94.85 & 59.50 & 0.00 & 6.93\\
+anonymous & 2.385 & 1.746 & 2.267 & 94.85 & 59.50 & 0.39 & 6.93\\
+carrier & 2.371 & 1.695 & 2.181 & 94.86 & 59.75 & 0.00 & 6.93\\
+\bottomrule\end{tabular}}\end{center}
+The joint target failed. ABCDEF reached 2.497 feet (95\% interval 2.434 to 2.563) and 55.17\% (52.33 to 57.92\%). Against the frozen final ensemble the paired changes were $-0.425$ feet and $+12.92$ percentage points. Intervals were $[-0.453,-0.397]$ feet and $[10.67,15.17]$ points. The full system passed 662 plays. A near-threshold mean does not establish precise recovery for an individual.
+
+\clearpage\section{Independent simulator}
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule System & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+base & 2.791 & 2.304 & 2.166 & 93.51 & 64.17 & 0.08 & 6.51\\
+A & 3.856 & 3.360 & 3.172 & 81.54 & 31.33 & 0.00 & 4.32\\
+B & 2.290 & 1.896 & 1.786 & 96.87 & 78.33 & 0.00 & 7.15\\
+C & 2.885 & 2.393 & 2.257 & 92.96 & 61.00 & 0.50 & 6.34\\
+D & 2.810 & 2.330 & 2.253 & 93.33 & 62.17 & 0.03 & 6.40\\
+E & 2.387 & 1.983 & 2.076 & 96.56 & 75.33 & 0.00 & 7.04\\
+F & 2.720 & 2.243 & 2.141 & 93.93 & 66.33 & 0.00 & 6.59\\
+AB & 3.137 & 2.716 & 2.582 & 91.26 & 53.50 & 0.00 & 5.70\\
+ABC & 3.040 & 2.613 & 2.411 & 92.12 & 53.17 & 0.01 & 5.74\\
+ABCD & 3.038 & 2.613 & 2.454 & 92.25 & 54.33 & 0.00 & 5.79\\
+ABCDE & 2.735 & 2.354 & 2.303 & 95.45 & 70.67 & 0.00 & 6.68\\
+ABCDEF & 1.646 & 1.352 & 1.191 & 99.07 & 90.50 & 0.00 & 7.61\\
+BCDEF & 1.646 & 1.352 & 1.191 & 99.07 & 90.50 & 0.00 & 7.61\\
+ACDEF & 2.315 & 1.898 & 1.926 & 96.49 & 76.33 & 0.00 & 7.01\\
+ABDEF & 1.646 & 1.352 & 1.191 & 99.07 & 90.50 & 0.00 & 7.61\\
+ABCEF & 1.646 & 1.352 & 1.191 & 99.07 & 90.50 & 0.00 & 7.61\\
+ABCDF & 1.690 & 1.415 & 1.320 & 99.19 & 90.17 & 0.00 & 7.64\\
+zeroShot & 5.216 & 4.536 & 4.241 & 62.71 & 16.17 & 0.00 & 3.02\\
+integrated & 8.919 & 8.374 & 10.133 & 15.21 & 0.83 & 0.43 & 0.18\\
+smooth & 3.233 & 2.811 & 2.709 & 90.60 & 52.83 & 0.00 & 5.95\\
+final & 3.176 & 2.691 & 2.561 & 90.89 & 52.33 & 1.00 & 5.87\\
+nearest & 18.454 & 16.212 & 22.428 & 6.80 & 0.00 & 0.00 & 0.02\\
+clean & 3.176 & 2.691 & 2.561 & 90.89 & 52.33 & 1.00 & 5.87\\
+refit & 2.757 & 2.277 & 2.167 & 93.75 & 64.67 & 0.00 & 6.54\\
+adapted & 1.690 & 1.415 & 1.320 & 99.19 & 90.17 & 0.00 & 7.64\\
+local & 3.959 & 3.477 & 3.408 & 82.81 & 24.00 & 0.00 & 4.19\\
+rawlocal & 3.959 & 3.477 & 3.408 & 82.81 & 24.00 & 0.00 & 4.19\\
+motion & 14.193 & 13.006 & 13.897 & 8.95 & 0.33 & 0.00 & 0.26\\
+h1 & 4.373 & 2.897 & 3.641 & 82.97 & 44.67 & 0.00 & 5.60\\
+h2 & 3.786 & 2.630 & 3.309 & 85.55 & 46.33 & 0.00 & 5.83\\
+h3 & 3.584 & 2.544 & 3.208 & 86.70 & 47.17 & 0.00 & 5.93\\
+shuffled & 33.435 & 29.512 & 29.519 & 6.30 & 1.67 & 0.00 & 0.31\\
+orig & 7.121 & 6.275 & 6.768 & 40.21 & 0.33 & 0.00 & 0.52\\
+mixed & 5.416 & 4.790 & 4.909 & 57.87 & 1.00 & 0.00 & 1.22\\
+role & 13.947 & 12.269 & 13.867 & 10.74 & 0.83 & 0.00 & 0.21\\
+unfiltered & 13.947 & 12.269 & 13.867 & 10.74 & 0.83 & 0.00 & 0.21\\
+fusion & 8.178 & 7.240 & 7.505 & 31.22 & 3.00 & 0.00 & 1.04\\
+anonymous & 8.178 & 7.240 & 7.505 & 31.22 & 3.00 & 0.00 & 1.04\\
+carrier & 8.209 & 7.175 & 7.451 & 31.48 & 3.67 & 0.00 & 1.08\\
+\bottomrule\end{tabular}}\end{center}
+The original-only router (zeroShot) achieved 16.17\%, below the prior final ensemble at 52.33\%. The simple source refit alone achieved 64.67\%. Adapting to new dynamics lifted that specialist to 90.17\%. The linked policy with memory reached 90.50\% at 1.646 feet. Most of this improvement required new training.
+
+\clearpage\section{Reading the ablations}
+Single letters add one candidate family. Prefixes add candidates cumulatively, five letters omit one, and ABCDEF is the locked policy. Base averages the refitted temporal estimate with the previous final ensemble. A adds role and local correspondence. B enables adaptation to independent training trajectories. C adds cleaning choices. D adds diffusion. E adds memory only where linked. F selects sparse weights. Without F, use equal contributions for the retained core candidates and one tenth for diffusion. Removing a family changes the menu. Shared preprocessing and underlying weights remain, so these are system comparisons rather than causal component effects.
+
+Integrated, smooth and final refer to Study 042. Nearest is its library mean. Motion is the visible centroid in the complete absence task. Clean replays the ensemble with glitch rejection. Anonymous and rawlocal bypass optional cleaning. Orig and mixed are diffusion means. Carrier projects the fusion after the ball rule. A candidate can be available and receive zero weight. Neither validation policy retained a diffusion mean. The adverse and zone settings show that spatial priors can become liabilities.
+\begin{center}{\small\begin{tabular}{lrrrr}\toprule Panel & S13 & Source & Routed & Extended\\\midrule
+Original & 2.92/42.2 & 2.47/56.2 & 2.50/55.2 & 2.19/68.2\\
+Moderate & 3.12/29.4 & 2.59/51.7 & 2.59/52.8 & 2.58/46.2\\
+Severe & 3.26/25.5 & 2.75/47.3 & 2.75/47.9 & 2.80/42.1\\
+Broken plays & 7.43/0.8 & 6.60/1.8 & 6.53/1.8 & 5.54/5.0\\
+Independent & 3.18/52.3 & 5.22/16.2 & 1.65/90.5 & 7.81/5.7\\
+Moderate B & 3.26/47.3 & 5.29/13.8 & 1.73/88.8 & 7.93/4.5\\
+Severe B & 3.46/40.0 & 5.32/11.7 & 1.94/86.8 & 7.87/3.5\\
+Zone & 6.39/6.3 & 7.09/5.7 & 4.75/18.3 & 9.03/1.0\\
+\bottomrule\end{tabular}}\end{center}
+Cells show feet / percent continuous success. S13 is the frozen final ensemble. Source excludes independent training and history. Routed uses the applicable validation policy. Extended is the later candidate described below, applied retrospectively without adjusting its weights. Original moderate noise passed the secondary threshold with 52.75\%. Zone shifts reduced the linked system to 18.33\%, and the difficult original panel gave only 7 successes in 400. In this setting falling back to a reliable specialist requires identifying conditions outside validation support.
+
+\section{Calibration and dispersion}
+Reserve the last quarter of validation episodes for a path band. Use scale $0.6+0.18s+0.13|r-b|$ per coordinate with diffusion sample deviation $s$, refit $r$ and frozen smoothing $b$. Take the empirical 91st percentile (higher order statistic) of maximum standardized coordinate error for a nominal 90\% target. Reuse moderate calibration for severe noise. No guarantee survives a change of simulator or tactics.
+
+\clearpage
+\begin{center}{\small\begin{tabular}{lrrrrr}\toprule Panel & Episodes & Energy & Spread & Cover & Width\\\midrule
+Original & 1200 & 5.896 & 13.726 & 0.930 & 18.472\\
+Moderate & 1200 & 5.922 & 13.724 & 0.923 & 18.567\\
+Severe & 1200 & 5.950 & 13.720 & 0.907 & 18.629\\
+Broken plays & 400 & 6.743 & 13.824 & 0.322 & 18.686\\
+Independent & 600 & 4.301 & 11.449 & 0.897 & 10.501\\
+Moderate B & 600 & 4.316 & 11.445 & 0.907 & 11.292\\
+Severe B & 600 & 4.388 & 11.427 & 0.883 & 11.304\\
+Zone & 300 & 5.023 & 11.404 & 0.203 & 10.477\\
+\bottomrule\end{tabular}}\end{center}
+Energy is mean path distance to truth minus half the mean pair distance over all ordered draws including self pairs. Distance is the square root of mean squared Euclidean displacement. Spread excludes self pairs. Both scores use feet and describe the conditional sampler. Cover gives the fraction of entire paths within the routed bands. Width is mean full coordinate width in feet. A broad band can cover the entire path and still be useless for identifying a defender. Under stronger help defense, coverage fell to 20.3\%.
+
+\renewcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.74\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\plot{forest}{Original test episode one at 4.4 seconds. The lower panels show the frozen final ensemble and the locked route. Red segments use truth only in this display.}
+\section{Quality checks}
+The first verification run lacked an association import. We restored it and reran the checks. Passing tests covered model output finiteness, observation preservation, trajectory hashes and mask perturbation. Cross-episode leakage is controlled by keeping all four possessions together. Bootstrap resampling uses the final possession once per episode. Common seeds for noise levels and repeated trajectories mean panels cannot be pooled as independent cases.
+
+\clearpage\section{Identity recovery on original plays}
+\begin{center}{\small\begin{tabular}{lrrrrr}\toprule Mode & RMSE & Set & IDF1 & Switches & Whole\\\midrule
+full1 & 3.14 & 3.14 & 0.904 & 0 & 33.33\\
+causal1 & 14.70 & 14.70 & 0.278 & 0 & 5.83\\
+return1 & 7.84 & 7.84 & 0.454 & 0 & 9.17\\
+revised1 & 7.84 & 7.84 & 0.454 & 0 & 9.17\\
+full2 & 13.66 & 13.66 & 0.399 & 0 & 0.00\\
+causal2 & 14.96 & 14.94 & 0.268 & 15 & 0.00\\
+return2 & 8.48 & 8.41 & 0.422 & 31 & 0.00\\
+revised2 & 7.88 & 7.88 & 0.447 & 40 & 0.00\\
+full3 & 17.21 & 17.21 & 0.254 & 39 & 0.00\\
+causal3 & 14.97 & 14.94 & 0.268 & 46 & 0.00\\
+return3 & 8.84 & 8.66 & 0.405 & 97 & 0.00\\
+revised3 & 7.82 & 7.82 & 0.444 & 129 & 0.00\\
+full4 & 19.06 & 19.06 & 0.185 & 58 & 0.00\\
+causal4 & 14.98 & 14.96 & 0.272 & 94 & 0.00\\
+return4 & 9.35 & 9.19 & 0.379 & 194 & 0.00\\
+revised4 & 7.80 & 7.80 & 0.427 & 268 & 0.00\\
+full5 & 18.94 & 18.94 & 0.123 & 85 & 0.00\\
+causal5 & 14.86 & 14.82 & 0.276 & 157 & 0.00\\
+return5 & 9.46 & 9.36 & 0.379 & 295 & 0.00\\
+revised5 & 7.70 & 7.70 & 0.432 & 416 & 0.00\\
+\bottomrule\end{tabular}}\end{center}
+Use the first 120 episodes and erase one through five teammates. Full uses a separate joint decoder. With no history it begins at the visible centroid, estimates all erased players from a shared provisional roster, mixes in diffusion and takes the exchangeable mean. Without individual evidence, any one assignment has probability $1/k!$ under a uniform prior. Collapsing locations minimizes expected squared error under symmetry but cannot preserve spacing. For two and three invisible teammates the 13.66 and 17.21 foot errors missed the six and eight foot objectives.
+
+Causal holds the last location. Return uses the start of the permuted returning tracklet. Revised includes the final identity anchor. Set minimizes squared path error over one permutation for the window. At each frame maximize the number of matches within five feet and break ties by distance. IDF1 uses the best fixed assignment of those matches divided by the number of slots times ticks because truth and prediction have equal cardinality. Switches count changes of geometric match on adjacent valid ticks. Interpolated paths can cross the wrong player even when the final endpoint is correct.
+
+\clearpage\section{Identity recovery with preceding episodes}
+\begin{center}{\small\begin{tabular}{lrrrrr}\toprule Mode & RMSE & Set & IDF1 & Switches & Whole\\\midrule
+full1 & 1.75 & 1.75 & 0.992 & 0 & 90.00\\
+causal1 & 4.61 & 4.61 & 0.709 & 0 & 25.83\\
+return1 & 3.37 & 3.37 & 0.890 & 0 & 67.50\\
+revised1 & 3.37 & 3.37 & 0.890 & 0 & 67.50\\
+full2 & 2.22 & 2.22 & 0.966 & 5 & 65.00\\
+causal2 & 4.69 & 4.69 & 0.705 & 1 & 6.67\\
+return2 & 3.44 & 3.44 & 0.882 & 0 & 36.67\\
+revised2 & 3.43 & 3.43 & 0.883 & 1 & 36.67\\
+full3 & 2.94 & 2.94 & 0.933 & 22 & 41.67\\
+causal3 & 4.73 & 4.73 & 0.708 & 5 & 1.67\\
+return3 & 3.63 & 3.63 & 0.865 & 6 & 16.67\\
+revised3 & 3.53 & 3.53 & 0.869 & 15 & 16.67\\
+full4 & 3.42 & 3.32 & 0.899 & 73 & 23.33\\
+causal4 & 4.82 & 4.82 & 0.696 & 20 & 0.00\\
+return4 & 3.89 & 3.87 & 0.837 & 24 & 5.83\\
+revised4 & 3.56 & 3.56 & 0.856 & 61 & 8.33\\
+full5 & 3.65 & 3.50 & 0.884 & 107 & 11.67\\
+causal5 & 4.90 & 4.89 & 0.689 & 34 & 0.00\\
+return5 & 3.99 & 3.95 & 0.826 & 48 & 0.00\\
+revised5 & 3.61 & 3.61 & 0.851 & 86 & 2.50\\
+\bottomrule\end{tabular}}\end{center}
+The joint decoder now initializes from three preceding possessions and uses the adapted specialist. Two and three missing teammates gave 2.22 and 2.94 feet RMSE. Both passed in this population. Persistent lanes, scripted roles and identity anchors make this a much easier problem. The benefit of history cannot be separated from the change of generator by subtracting these tables.
+
+All 120 endpoint permutation tests per size per generator recovered the known order after revision. The task supplies perfectly contiguous tracklets immediately before an exact identity anchor. This makes the endpoint nearly deterministic and does not establish reliable tracking through arbitrary occlusion. Increasing the gap without a boundary anchor would give a harder check. The full-gap identity scores also depend on whether trajectories can be distinguished geometrically. Very few switches can mean that few frames matched at all.
+
+\clearpage\section{Follow-up after the continuity miss}
+After the primary scores, we froze one further test using 1,200 new original-generator draws from seed 17,000,000 (7,122 rejected draws). Continue the trained geometric expert for 16 epochs on the same development population, resetting AdamW to 0.001 then 0.0004 halfway. Combine its three-seed average with local retrieval in equal parts. Smooth using the three-tick filter. Project court and speed constraints, optionally applying the ball-position rule before projection. The noBall row disables this last substitution. It retains ball observations in the inputs.
+\begin{center}{\small\begin{tabular}{lrrrrrrr}\toprule System & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+integrated & 4.395 & 3.106 & 5.455 & 81.49 & 29.42 & 0.41 & 5.95\\
+smooth & 2.981 & 2.366 & 2.392 & 92.02 & 38.92 & 0.72 & 6.06\\
+final & 2.904 & 2.201 & 2.164 & 92.20 & 40.17 & 1.09 & 6.10\\
+primary & 2.482 & 1.871 & 2.028 & 94.81 & 55.50 & 0.39 & 6.69\\
+fusion & 2.373 & 1.731 & 2.205 & 94.85 & 58.83 & 0.00 & 6.92\\
+local & 2.521 & 1.807 & 1.845 & 94.35 & 53.42 & 0.00 & 6.70\\
+extended & 2.376 & 1.743 & 2.379 & 94.72 & 58.83 & 1.12 & 6.90\\
+noBall & 2.205 & 1.596 & 1.788 & 96.04 & 66.42 & 0.00 & 7.10\\
+candidate & 2.195 & 1.553 & 1.717 & 96.04 & 66.50 & 0.00 & 7.10\\
+\bottomrule\end{tabular}}\end{center}
+Candidate achieved 2.195 feet (95\% interval 2.138 to 2.255) and 66.50\% success (63.83 to 69.17\%). It passed 798 of 1,200 plays. The matched frozen final ensemble reached 2.904 feet and 40.17\%. Paired intervals for candidate minus frozen final were $[-0.752,-0.668]$ feet and $[23.33,29.33]$ percentage points. The ball rule added one net success. Compared with the primary recipe on these draws the changes were $-0.287$ feet and $+11.00$ points. Follow-up choices used prior aggregate evidence and these intervals do not account for selection.
+
+\section{Transfer decision}
+Retain the extension only as an original-simulator research candidate. Applying the same extension to the independently generated transfer panel yielded 7.806 feet RMSE and only 5.67\% continuous success. Even the frozen Sprint 13 ensemble had better transfer. A geometric role assignment learned under a narrow template can fail when the starting arc changes. The second simulator was independently programmed in this sprint, without external review. Both share court size, observation cadence and evaluation assumptions. None of these measurements establishes NBA accuracy.
+
+\clearpage\section{Reproduction and next tests}
+\plot{diagnostic}{Independent episode one at 4.4 seconds. The lower right uses independent training and linked history. It does not show zero-shot transfer.}
+Programs and commands are in the Sprint 14 register. Run locally with CPU seeds 17, 27 and 41. The validation routing fit took 7.72 seconds, conditional diffusion training 10.36 seconds and evaluation feature caching 169.50 seconds on Apple M2 Max CPU. Timings include overlapping local jobs. These measurements cannot be used as live service latency. The local evidence index covers source versions, model hashes, environment, predictions and failures. Individual cases remain private.
+
+Next test an estimator that infers which spatial prior is reliable without a generator label. Hold out a movement law before designing the router. Compare whole-path uncertainty with the cost of declining weak cases. Never assign a player's defensive error solely from an ambiguous recovered identity.
+\begin{thebibliography}{9}
+\bibitem{prior} Databall. Temporal basketball intelligence and continuous possession recovery. Study 042. Local working paper.
+\bibitem{expert} Databall. Dynamic defensive intelligence and robust basketball world models. Study 041. Local working paper.
+\end{thebibliography}
+\end{document}

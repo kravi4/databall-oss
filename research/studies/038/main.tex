@@ -1,0 +1,259 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{38}{Historical basketball data}{Reconstructing NBA player histories under incomplete information}{A/B}
+\begin{abstract}
+A player can be traded without appearing for the acquiring team. A team can announce a trade of draft rights without employing the prospect. We examine the resulting measurement problem across twelve NBA seasons. Of 963 movement legs under review, 359 pass an extended evidence rule. A separate identity crosswalk agrees on 303, while only 31 have a matching destination in our selected NBA extracts. On 1,675 strict veteran arrivals, adding movement and injury signals to a matched calibration model increases points, rebounds and assists error by 0.00326. We retain the incumbent forecasts and release a private, reversible reconstruction with separate historical and prediction clocks.
+\end{abstract}
+
+\section{The decision and its evidence}
+At a roster deadline, the analyst must decide whether to use an apparent acquisition and the player's medical history in a forecast for the receiving team. A false match transfers another person's statistics. A missed transaction shortens the observed history. Both errors may alter the relative ranking of acquisition candidates. We evaluate the measurement rule first and the incremental forecast second.
+
+Three contributions follow. We construct a dated graph that separates identity, movement and rights. We compare direct evidence with candidate linkage using multiple sources and falsification tests. Finally, we measure downstream sensitivity on frozen predictions and rolling refits. This is an exploratory analysis of previously inspected history. A design record preceded the new fits, but the original audit had already revealed candidate counts. No NBA season here is an untouched prospective test.
+
+\paragraph{Related work.}
+The comparison-vector approach follows Fellegi and Sunter \cite{fs}. Our graph uses explicit unmatched outcomes and constrained assignments, motivated by Sadinle \cite{sad}. The assignment objective is a compatibility check, without the posterior partition inference of that work. We distinguish the probability of matching a name from the probability that a specific contractual relationship existed. The second probability is rarely identified by name data alone.
+
+\section{Population, provenance and clocks}
+The source warehouse contains 15,439 regular season and playoff games ending in 2015--2026. Strict history includes 12,720, sensitivity history contributes 2,640, and 79 carry reconstruction flags. We use the July 15, 2026 UTC warehouse cutoff for the historical cohort check. All dates in the analysis use explicit time zones. The source contains 17,986 transaction descriptions, 4,359 separate ESPN observations, 1,757 structured movement legs, 7,615 salary records and 1,305,642 injury observations. A transaction can concern several players. An injury episode can generate dozens of reports.
+
+Our evidence inventory includes 1,795 catalog file hashes and frozen releases with 422 V12 and 212 V13 file hashes. We preserve the raw players, names, team IDs and source dates. The new study connects 2,573 player keys and 2,577 distinct observed alias rows. An alias can connect to multiple people. Exact event times are unavailable for some historical records. In particular, the warehouse assigns date-only moves a following-day noon convention. Results depend on that assumption.
+
+\[
+\boxed{\text{source and time}}\longrightarrow
+\boxed{\text{candidate edges}}\longrightarrow
+\boxed{\text{evidence ledger}}\longrightarrow
+\boxed{\text{as-of query}}
+\]
+
+Let $Z_t$ contain identity, employment, rights, salary, injuries and availability. Provider $s$ emits records $X_{su}$ with heterogeneous quality $Q_{su}$ and availability time $a_{su}$. In general $X_{su}\sim p_s(\,\cdot\mid Z_u,Q_{su})$. Define
+\[
+\mathcal I_t=\sigma\{X_{su}: a_{su}<t\},\qquad
+\pi_t^F=P(Z_t\mid\mathcal I_t),\qquad
+\pi_t^S=P(Z_t\mid\mathcal I_T),\quad T>t.
+\]
+A reconstructed fact can change $\pi_t^S$ while leaving $\pi_t^F$ unchanged. We enforce a strict inequality for new evidence. A forecast made at publication time itself must wait until the next query. For employment observations with a known successor, the last observation remains eligible at the exact successor boundary under this convention. The query suppresses the future end date. A contemporaneous appearance establishes participation or listing for that game alone.
+
+\paragraph{Audit metrics.}
+For eligible records $r$ with exposure $w_r$, coverage is $\sum w_r A_r/\sum w_r$ where $A_r$ indicates acceptance. Expected correct coverage replaces $A_r$ by $A_r p_r$ for a calibrated correctness probability $p_r$. We report the latter only as a proxy diagnostic. Accuracy requires an independently verified outcome. We test join multiplicity, time order, conflicts, source availability and uncertainty independently of completeness.
+
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+End & Legs & 60 days & Extra & NBA & Text & Either\\ \midrule
+2015 & 180 & 75 & 0 & 4 & 139 & 143\\
+2016 & 98 & 45 & 23 & 0 & 98 & 98\\
+2017 & 107 & 51 & 24 & 0 & 105 & 105\\
+2018 & 126 & 54 & 32 & 0 & 123 & 123\\
+2019 & 151 & 74 & 30 & 21 & 148 & 148\\
+2020 & 155 & 58 & 42 & 0 & 140 & 140\\
+2021 & 166 & 60 & 46 & 102 & 149 & 160\\
+2022 & 162 & 79 & 39 & 66 & 150 & 153\\
+2023 & 143 & 68 & 35 & 56 & 134 & 140\\
+2024 & 155 & 72 & 27 & 57 & 144 & 144\\
+2025 & 153 & 80 & 27 & 70 & 141 & 146\\
+2026 & 161 & 78 & 34 & 67 & 154 & 156\\
+\bottomrule\end{tabular}\end{center}
+\noindent The fourth column counts reviewed additional links. NBA counts destination matches in selected official extracts. Text counts name mentions near the event in archived descriptions. Either counts their union. Source availability varies by year. Season is the source's ending year, including the preceding offseason.
+
+\section{Identity resolution and validation design}
+Candidate generation normalizes case, accents and punctuation. For trade ranking we block on first initial and the last four characters of a suffix-stripped name, retaining prior non-All-Star observations within 730 days. This produces 1,674 candidate pairs. It is deliberately fallible for spelling changes, compound names and rookies. The separate exact-name window comparison does not require this block.
+
+For candidate $i$ of record $r$, the seven comparison features are exact agreement, suffix-normalized agreement, Jaro--Winkler similarity, origin agreement on an unambiguous latest team, log observation count, $\exp(-d/120)$ for lag $d$ in days, and a June--September flag. We threshold the continuous features at 0.91, 2 and 0.50 for the binary baseline. For proxy label $Y$ and binary field $\gamma_k$, use
+\[
+\widehat m_k=\frac{1+\sum Y\gamma_k}{2+\sum Y},\quad
+\widehat u_k=\frac{1+\sum (1-Y)\gamma_k}{2+\sum (1-Y)}.
+\]
+Under conditionally independent fields, Bayes' rule gives the log prior odds plus
+\[
+L=\sum_k\left[\gamma_k\log\frac{\widehat m_k}{\widehat u_k}
+ +(1-\gamma_k)\log\frac{1-\widehat m_k}{1-\widehat u_k}\right].
+\]
+Name comparisons are visibly dependent. For alternatives, minimize summed logistic loss plus $\|\beta\|^2/2$ with an unpenalized intercept, and fit a 30-iteration histogram gradient booster with at most five leaves. For pair probability $q_i$ clipped away from zero and one, form $o_i=q_i/(1-q_i)$. Independent Bernoulli matches conditioned on at most one success yield $p_i=o_i/(1+\sum_j o_j)$, with residual mass for no match. This normalization constrains competition. It cannot calibrate an unreliable score.
+
+\paragraph{Historical evaluation.}
+Seasons 2015--2017 provide initial development history. For each test season from 2018 to 2026 use earlier seasons and five folds defined by inherited player ID modulo five. Exclude training candidates and reference IDs belonging to the held fold. No test package is present in the training window. Unlabelled records use a shared block key per leg and are absent from the scored labels. Historical candidate IDs are retrospective proxies. Their publication times are unknown, so the linkage experiment itself cannot serve as a deployable historical predictor. The downstream replay uses deterministic prior evidence separately.
+
+There are 1,261 labelled evaluation legs. A candidate set exists on 1,083. Measure end-to-end recall against all 1,261, including missing candidate sets. Evaluate pair Brier score $n^{-1}\sum(p_i-y_i)^2$, binary log loss and calibration by fitting an intercept and slope on log odds. The 1,353 held comparison pairs are correlated within legs. At a 0.99 threshold the observed proxy results are
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+Rule & Brier & Log loss & Slope & Linked & Recall\\ \midrule
+fs & 0.000002 & 0.00008 & 1.39 & 1050 & 0.833\\
+joint & 0.001842 & 0.01204 & 53.09 & 883 & 0.700\\
+name & 0.001674 & 0.01354 & 3.62 & 811 & 0.643\\
+no\_team & 0.001364 & 0.01187 & 6.21 & 888 & 0.704\\
+no\_time & 0.001699 & 0.01161 & 13.56 & 890 & 0.706\\
+tree & 0.001919 & 0.01349 & 2.81 & 825 & 0.654\\
+\bottomrule\end{tabular}\end{center}
+Extreme calibration slopes signal near separation. All six rules have zero false acceptances against these particular proxy labels at this threshold. This result is compatible with correlated name construction and omitted hard negatives. The full grid covers 0.95, 0.975, 0.99, 0.995 and 0.999. An unmatched candidate set offers no evidence for accepting a linkage.
+
+\paragraph{Decision loss.}
+Let false acceptance cost 100 and missed truth cost 1. For a single candidate, $100(1-p)<p$ requires $p>100/101$. If review costs 0.2 and adjudication is perfect, acceptance also requires $p>0.998$. The saved threshold costs count all abstentions as reviews. We require independent one-sided 95\% lower precision of at least 0.99, a positive coverage change and defensible timestamps for rule adoption. The study cannot establish this criterion.
+
+\plot{forest}{Window sensitivity, reporting support and linkage recall. Proposed additions in A have passed the review filters. B shows raw name and team matches before those filters. Zero in C marks structural feed absence. D uses inherited labels.}
+
+\section{Transactions and rights}
+For a lookback $W$, retain names with one ID in the preceding $W$ days and a single latest observation on the stated origin team. The 30, 60, 90, 120, 180, 270, 365, 540 and 730 day rules return 715, 794, 1,061, 1,107, 1,144, 1,156, 1,156, 1,155 and 1,155 links. A larger window can remove a link by surfacing a second identity. The 60-day rule reproduces all original decisions. Applying the separate extended review rule to the 963 open legs gives 359 additional proposals, 507 without recent exact names, 92 origin disagreements, four same-day reviews and one ambiguous case. The filtered expansion would have 1,153 links. The unrestricted 365-day test uses 1,156. These are distinct estimands.
+
+For source observations $r$ and candidate legs $l$, maximize $\sum x_{rl}S_{rl}$ under row and column capacities one. Exact destination and normalized name agreement within a season score one, incompatible pairs minus one, dummy assignments zero. Use a rectangular linear assignment solver. A source row supplies at most one match. This yields 444 compatible assignments. The stricter unique-source-leg diagnostic counts 443 legs. A common destination and name cannot establish all economic assets. Archived ESPN and Basketball Reference text within two days and a participating team supply a separate mention test. We find 1,625 legs with text, 1,656 with either form of evidence. Among 359 proposed additions, 342 have text, 31 have destination matches and 347 have either.
+
+\paragraph{Package graph.}
+The working key comprises source, provider identifier and date. Split 644 identifiers into 655 dated groups. Of the 11 identifiers used on two dates, ten involve distinct sets of teams with separations of 16--129 days. Keep these groups separate. For one two-day pair the Pacers' guide documents a single exchange of T.J. Leaf for Jalen Lecque \cite{pacers}. Link the two groups retrospectively while preserving both source dates. The resulting 654 groups are a working partition, with no assertion of complete economic reconstruction.
+
+\[
+\text{Chicago}\xrightarrow{\text{Harris and Nurki\'c rights}}\text{Denver}
+\qquad
+\text{Denver}\xrightarrow{\text{McDermott rights and Randolph}}\text{Chicago}
+\]
+The 2014 package demonstrates the difference between rights and a contract \cite{den}. Another source encoded a July 2019 Anthony Davis self-transfer. The Lakers announcement identifies New Orleans as origin and identifies De'Andre Hunter's rights separately \cite{lal}. In February 2024 the original Marcus Morris edge points from San Antonio to Philadelphia. The Spurs announcement and archived transaction descriptions support the reverse \cite{sas}. The separate December and February deals under provider ID 23-33 involve different exchanges \cite{tor,nba}. For each reconstructed player interest, record opposing signed units and check two distinct endpoints and zero net flow. The nine case rulings leave no player-edge self-loop. Balance is a structural invariant. It cannot certify missing cash, exceptions or picks.
+
+\section{Employment and duration}
+The event stream retains roster evidence and 10,756 unique-name notice candidates for signings, conversions, claims, waivers and trades. These are partial observations. Trades without direction retain an unknown transition. A reference to rights anywhere in a transaction makes the package reviewable, without assigning every named player rights status. Four documented transfers have open-ended rights records with unknown termination. We cannot establish current ownership from an open end. A new assignment, overseas retention, eligibility, active status and actual participation require distinct evidence.
+
+For gaps of length $d$, a constant daily exit hazard $\lambda$ implies $S(d)=\exp(-\lambda d)$ by solving $S'=-\lambda S$. At an illustrative 0.002 per day, 150 days gives 0.741. We estimate a descriptive proxy from successive unique roster observations on different days. Within four gap bins, use earlier closed observations with $\hat\lambda=(N_{\rm changes}+0.5)/(\sum d+1)$. Evaluate predicted same-team probability at the next observation. Conditioning on a future observation and its elapsed time selects returning players. A player can exit and return within a gap. This diagnostic cannot identify contractual survival.
+
+A duration-expanded hidden-state stress test starts in the first of three tenure bins with exit hazards 0.02, 0.10 and 0.24 per step. The final bin repeats and exit is absorbing. For transition matrix $A$, observation likelihood vector $e_t$ and filtered probabilities $\alpha_t$,
+\[
+\alpha_t\propto e_t\odot A^\top\alpha_{t-1},\qquad
+b_t=A(e_{t+1}\odot b_{t+1}),\qquad
+\pi_t^S\propto\alpha_t\odot b_t.
+\]
+Normalize each step. Max-sum recursion on log probabilities recovers the modal path. With 500 simulated sequences of 20 steps, 30\% missing signals and 92\% symmetric accuracy, filtered and smoothed exit Brier scores were 0.0331 and 0.0224. Future observations improve smoothing by construction. The simulation tests implementation and temporal separation. It supplies no NBA transition parameters.
+
+\section{Salary and injury evidence}
+A salary identity candidate requires one known prior-season ID for the same Basketball Reference key. Of 306 gaps, 238 have an earlier link, ten require later evidence and 58 have no link within this archive. Of 7,615 rows, 429 lack amounts and 18 lack both fields. Preserve explicit zeros separately. Salary amount, guaranteed money, team cap allocation and cash payment are distinct quantities. Without reliable publication dates we exclude all new salary mappings from prediction.
+
+We obtained a separate January 2020 identifier file \cite{map}. Match unique provider IDs for salary, and unambiguous normalized names for other domains. The file was excluded from fitting. The reporting and identifier sources may share upstream records. The table shows agreement with proposals among covered cases, distinct agreeing IDs and additional unreviewed leads.
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+Domain & Queue & Proposed & Agree & IDs & Other leads\\ \midrule
+injury & 15918 & 14378 & 6976 & 20 & 571\\
+salary & 306 & 238 & 202 & 112 & 24\\
+trade & 963 & 359 & 303 & 234 & 264\\
+\bottomrule\end{tabular}\end{center}
+The 24 additional salary leads include two already recoverable with later seasons. The remaining 22 bring potential combined coverage to 270 of 306, leaving 36 open. Crosswalk coverage is selected by career era. Team roster snapshots independently of the linkage code corroborate 181 proposed destination identities and two proposed injury team-season identities. The snapshots are retrospective checks.
+
+\paragraph{Reporting.}
+Of 137,584 observations without a player ID, 121,666 are explicit pending team submissions. The 15,918 named rows involve 80 name strings and 1,349 team, game-date and name groups. A 120-day unique prior team match links 14,378 observations. The 6,976 crosswalk agreements represent only 20 distinct IDs. Unique game date and team supply retrospective candidates for 1,908 named rows and 39 placeholders among 8,529 records without game IDs. Schedule changes remain a concern. The earlier four seasons supply 3,372 realized injury absences across 2,108 regular-season games and 445 players. These observations become usable after the source availability clock. They cannot stand in for a pregame report.
+
+For team-game $j,g$ let $R=1$ if a named league report arrives before tip. Across seasons ending 2019--2026 fit
+\[
+\operatorname{logit}P(R=1)=\alpha+u_j+v_{\rm season}
+\]
+with unit quadratic penalties on crossed effects, equivalent to fixed unit Gaussian prior scales at the mode. This is a descriptive reporting diagnostic. It records 19,115 reporting team-games. Predicted probabilities range from 0.484 to 0.994. Clipping inverse probabilities at five gives effective size $(\sum w)^2/\sum w^2$ near 18,671. Caps of two, ten and infinity are archived. No weighting is performed for structurally absent seasons. Interpreting weights as selection correction would require conditional independence from unmeasured health and positive support. Neither is established.
+
+\section{Forecast sensitivity}
+The basketball comparison concerns the first 25 scheduled team games following an acquisition. We use the published case-level outcomes and incumbent predictions. PRA is the sum of points, rebounds and assists per team game. Minutes use the same denominator. Nonparticipation contributes zero. The economic outcome is the inherited surplus measure in millions of dollars. A completed deal reveals the chosen team alone. No regression here estimates the payoff on an unobserved roster.
+
+\paragraph{Frozen replay.}
+We join release columns on aligned case keys and check the selector cardinality. For exposure $w_i$, outcome $y_i$ and forecast $f_i$, report
+\[
+L(f)=\sqrt{\frac{\sum_i w_i(y_i-f_i)^2}{\sum_i w_i}},
+\qquad \Delta=L(f)-L(f_0),\qquad G=1-L(f)/L(f_0).
+\]
+Cases have unit weight except the inherited unseen-lineup exposure. The three focused strict controls and V13 results reproduce 13.91415 and 13.91449 for 7,793 game margins, 51.02040 and 51.02162 for 109,517 unseen lineups (effective size 57,611), and 5.72610 and 5.73683 for 1,675 arrivals. The focused lineup reference differs from the general selector. Full-panel replication also passes. The original-trade comparison retains full, strict-history and strict-outcome panels. Historical forecast columns are matched replays of the stored versions, including corrected V1. We have not retrained the original thirteen generations.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Archive & RMSE & Change & Lower & Upper\\ \midrule
+V1 & 5.72964 & 0.00354 & -0.01004 & 0.01644\\
+V2 & 5.73555 & 0.00945 & -0.01117 & 0.02831\\
+V3 & 5.73476 & 0.00865 & -0.01740 & 0.03684\\
+V4 & 5.72943 & 0.00333 & -0.02866 & 0.03350\\
+V5 & 5.74652 & 0.02042 & -0.01504 & 0.05989\\
+V6 & 5.75733 & 0.03123 & 0.00556 & 0.05625\\
+V7 & 5.72427 & -0.00183 & -0.01911 & 0.01296\\
+V8 & 5.74547 & 0.01937 & -0.01120 & 0.04829\\
+V9 & 5.73385 & 0.00775 & -0.00768 & 0.02258\\
+V10 & 5.73342 & 0.00732 & -0.01768 & 0.03372\\
+V11 & 5.73404 & 0.00794 & -0.02336 & 0.04901\\
+V12 & 5.71855 & -0.00755 & -0.02237 & 0.00641\\
+V13 & 5.73683 & 0.01073 & -0.00458 & 0.02604\\
+\bottomrule\end{tabular}\end{center}
+\noindent Strict arrival PRA relative to the frozen specialist. Intervals are paired season bootstrap percentiles. V12 has the smallest observed error in this table. Choosing it after observing this ranking would introduce selection bias.
+
+\paragraph{Incremental test.}
+D0 is the original database. D1 through D4 gate identity, movement, salary and injury corrections. D5 adds retrospective documentary decisions. These stages leave all 794 previously supported movement links on the prediction clock. D6 is an unrestricted signal stress test. It does not treat every candidate as verified. For a forecast made at $t$, count prior movement evidence on the event date and receiving team and distinct medical report game dates published in the previous year. Additional features count unrestricted 365-day movement links on previously unresolved rows and previously unlinked medical observations with a unique prior team match. Use $\log(1+x)$ for each count. Medical report dates can overlap across channels.
+
+Within each panel, let $b_i$ denote the frozen champion forecast and $x_i$ the selected count features. For each test season train on earlier seasons whose labels closed before its earliest cutoff. Estimate
+\[
+(\hat a,\hat\beta)=\arg\min_{a,\beta}
+\sum_{i\in\mathrm{train}}(y_i-b_i-a-x_i^\top\beta)^2+25\|\beta\|^2.
+\]
+Predict $b_i+\hat a+x_i^\top\hat\beta$. The fixed penalty limits variance on sparse indicators. Use the frozen prediction when fewer than 50 examples are available. The simple past-mean comparator uses the same fallback. Base includes the two original signals. Add movement only, medical only or both. The first evaluated season uses the fallback. These rolling calibrations were designed during exploration.
+
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+Outcome & Subset & N & Base & Joint & Change\\ \midrule
+actual\_pra & all & 1675 & 5.77183 & 5.77509 & 0.00326\\
+actual\_pra & claim & 5 & 6.08755 & 6.07309 & -0.01446\\
+actual\_pra & offseason & 982 & 5.94689 & 5.95377 & 0.00689\\
+actual\_pra & signing & 313 & 3.84565 & 3.84330 & -0.00236\\
+actual\_pra & trade & 375 & 6.58438 & 6.58220 & -0.00218\\
+actual\_min & all & 1675 & 7.72853 & 7.73229 & 0.00377\\
+surplus\_m & all & 1028 & 6.29708 & 6.29709 & 0.00001\\
+\bottomrule\end{tabular}\end{center}
+The strict joint PRA change is $+0.00326$ with a bootstrap interval of $[0.00099,0.00575]$. Relative gain is $-0.057\%$. The frozen specialist itself scores 5.72610, better than both refits. Movement alone changes error by $+0.00413$ and injury alone by $-0.00087$. The latter signal occurs in only four strict arrivals, compared with 225 for the extended movement signal. Re-estimated intercepts can affect all examples. Within acquisition groups, eight strict PRA ranks and fourteen minutes ranks change. Tied ranks use the average position. This measures order stability of observed players, without ranking hypothetical replacements. No new salary amount enters the economic target. Of 1,028 strict surplus cases, none have the extra movement feature and one has the medical feature. The benchmark cannot establish a benefit to contract pricing.
+
+\plot{diagnostic}{Left, nonempty calibration bins against proxy labels. Point size increases with pair count. Right, the change from the same base refit on strict arrivals with season-block percentile intervals.}
+
+\section{Uncertainty, falsification and limits}
+For proxy coverage, 10,000 resamples of identifier clusters give 95\% intervals of 69.6--74.7\% for the 365-day rule among 1,601 labelled trades, 74.4--76.3\% among 7,309 known salary records and 98.2--99.3\% among 1,168,058 identified injury observations. The rules agree on 1,156, 5,507 and 1,154,402 links respectively, with no observed proxy conflicts. Given zero errors among $n$ independent trials, solve $(1-\epsilon)^n=0.05$ for the one-sided upper error bound. Using 5,507 salary rows gives 0.0544\%, versus 0.235\% for 1,274 matched identifiers. Neither bound addresses source correlation or missing truth.
+
+The planned three-domain Holm family requires independent labels. We leave those tests unevaluated. We preselected up to three review rows per season, initial tier and NBA coverage stratum using a deterministic hash order, yielding 148 review tasks. Future adjudication should blind reviewers to scores, review whole linked packages, enrich rare mechanisms and record actual inclusion probabilities. Weight by inverse sampling probability when estimating error on the target population. The documentary cases here were selected for investigation and cannot estimate general precision.
+
+\paragraph{Dependence.}
+Forecast intervals resample the same seasons for both models 10,000 times. Exact two-sided flips use differences of annual RMSE and require sign symmetry and independent blocks. These are different summaries from pooled squared error. Repeated players and franchises across years threaten independence. Nine seasons permit a minimum two-sided probability of $2/512$, too coarse for the first Holm cutoff in a 63-test family at 5\%. The raw annual flip probability for the joint strict PRA change is 0.0391 in the adverse direction. Its approximate 80\% detectable change is 0.00418, using $(t_{.975,B-1}+0.8416)s_d/\sqrt B$ for $B$ annual differences with sample deviation $s_d$. All forecast contrasts are descriptive. The practical adoption gate requires the upper bound below $-0.01$ in the target units and acceptable subgroup outcomes.
+
+\paragraph{Uncertainty in the reconstruction.}
+For a hypothetical probability 0.95 that a whole package's candidate links hold, simulate a shared Bernoulli draw per package across 195 packages. With 10,000 draws the central 95\% range is 1,120--1,146 total links including incumbents. A separate sensitivity groups by 287 people. In 500 conditional forecast draws, use the joint prediction when an identity-level draw succeeds and the base otherwise. At 0.95, the central strict PRA change range is approximately $[0.00211,0.00393]$. This is a scenario, without calibrated posterior probabilities. The two clustering schemes do not jointly capture all dependencies. Pooling within- and between-imputation variance would require proper imputations and repeated estimation. We do not interpret fixed-fit draws as sampling intervals.
+
+\paragraph{Failure tests.}
+Reversing tokens reduces 1,156 exact links to four. Appending a spurious character reduces them to zero. Delaying evidence 90 days leaves 1,104 and delaying it 800 days leaves zero. Substituting the destination for the origin still yields 15 matches with correct proxy IDs. Identity accuracy alone would miss all 15 directional problems. Removing the NBA extracts loses 31 otherwise uncovered mentions. Removing ESPN alone loses 29 and removing Basketball Reference alone loses 660. Source duplication prevents adding these effects.
+
+\paragraph{Ethics and remaining uncertainty.}
+The observations concern professional athletes. Keep medical histories and salaries in private case files. Absence records cannot support novel diagnoses. Public availability does not settle redistribution rights. Unobserved offers, undisclosed compensation, historical eligibility, administrative absences and reporting revisions remain consequential unknowns. Errors may concentrate on international players, nonstandard names and short contracts. Individual decisions require additional review.
+
+\section{Conclusion}
+Adopt the documented corrections only in a reversible retrospective view. Retain historical forecast controls. Our next prospective test is a blind, stratified adjudication of distinct packages and players with timestamped sources. Freeze any revised linkage rule before the next untouched season. Promote it only after the precision gate and matched outcome gate both pass. We have no basis here for a production rollout or a new model generation.
+
+\appendix
+\section{Implementation and reproduction}
+Private release history\_ab\_r2 stores the design, case scores, evidence clock tests, model states, aggregation tables and SHA-256 file list. The implementation reads the historical database through a read-only attachment. An isolated companion file contains retrospective corrections, temporal queries and review queues. The aggregate exhibit builder consumes only sealed tables. The local PaperOrchestra PDF reader checks text extraction. No external writing service was used.
+
+\begin{enumerate}
+\item Verify source digests. Construct candidate blocks, prior-only observations and review strata.
+\item For every season and held ID fold, fit earlier proxy models. Reserve an unmatched state. Score against withheld descriptive sources.
+\item Resolve documented edges in a separate ledger. Maintain original forecasts and distinguish unavailable from observed zero.
+\item Replay each release on matching outcomes. Fit residual models on closed seasons and resample shared season blocks. Save rejected candidates and negative results.
+\end{enumerate}
+
+Candidate scoring is linear in the blocked pair count for a fixed number of fields. Dense assignment has worst-case cubic time in the padded group size. The duration filter costs $O(TK^2)$ for $T$ steps and $K$ states. Season bootstrap computation uses annual sufficient statistics and avoids duplicating case matrices. Annual fits, including the sample boundary and maximum training label time, are saved for inspection.
+
+\begin{thebibliography}{9}
+\bibitem{fs} I. P. Fellegi and A. B. Sunter. \href{https://doi.org/10.1080/01621459.1969.10501049}{A Theory for Record Linkage}. Journal of the American Statistical Association, 64(328), 1969.
+\bibitem{sad} M. Sadinle. \href{https://arxiv.org/abs/1601.06630}{Bayesian Estimation of Bipartite Matchings for Record Linkage}. Preprint, 2016.
+\bibitem{map} \href{https://github.com/djblechn-su/nba-player-team-ids/tree/8e831ee574060db2fee95933f978d7b047793b7a}{NBA Player and Team ID Database}. Player file, revision of January 30, 2020.
+\bibitem{pacers} Indiana Pacers. \href{https://cdn.nba.com/teams/uploads/sites/1610612754/2025/10/2025-26-Indiana-Pacers-Media-Guide-web.pdf}{2025--26 Media Guide}. Historical roster entries for Leaf and Lecque.
+\bibitem{den} Denver Nuggets. \href{https://www.nba.com/nuggets/news/nuggets-get-gary-harris-jusuf-nurkic-first-round-2014-nba-draft}{First-round draft transactions}, June 26, 2014.
+\bibitem{lal} Los Angeles Lakers. \href{https://www.nba.com/lakers/releases/190706-lakers-acquire-davis}{Lakers Acquire Anthony Davis}, July 6, 2019.
+\bibitem{sas} San Antonio Spurs. \href{https://www.nba.com/spurs/news/spurs-complete-three-team-deal-with-pacers-and-76ers}{Three-team transaction with Indiana and Philadelphia}, February 8, 2024.
+\bibitem{tor} Toronto Raptors. \href{https://www.nba.com/raptors/news/raptors-complete-trade-with-new-york}{Trade with New York}, December 30, 2023.
+\bibitem{nba} NBA. \href{https://www.nba.com/news/2023-24-nba-trade-tracker}{2023--24 official trade tracker}. Other season-specific URLs and extraction coverage are recorded in the private evidence inventory.
+\end{thebibliography}
+\end{document}

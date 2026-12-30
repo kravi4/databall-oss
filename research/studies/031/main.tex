@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{31}{Player contribution}{Estimating Player Contribution under Unequal Competition with Regularized Possession Models}{V13 / 5C}
+\begin{abstract}
+We estimate offense, defense and skill profiles using reconstructed ten-player possessions and lagged opposition. Across 5,846 strict player-season profiles, alternating-game correlations average 0.262 for offense and 0.103 for defense. Richer profiles show small forecasting gains in several next-season conversion tasks. None survives adjustment across the auxiliary contrasts. The evidence limits the precision of individual defensive rankings.
+\end{abstract}
+\section{A contribution distinct from exposure}
+A player may face a sequence of second units on an otherwise difficult schedule. Conditioning on the identity of the opposing five addresses a different question from adjusting for the club's pregame strength. We include both, then examine whether summaries of exposure improve future forecasts. We do not know who guarded whom from lineup membership.
+
+For $n$ players the sparse matrix $X$ has $2n$ columns. Each row contains five offensive and five defensive ones. The second set of coefficients measures points allowed. Report its negative as suppression. The centered response before fitting is
+\[
+ y_p=100P_p-\hat\mu_p+\hat D_{b,p}-1.25s_p,\quad s_p\in\{-1,1\}.
+\]
+$P_p$ denotes points on the possession. Strength and the league level come from earlier released team sides. Club defense already reflects the defenders. Their fitted coefficient therefore measures residual suppression relative to this offset. It cannot be added to an unadjusted estimate of those same players.
+
+\section{Hierarchical regression and identifiability}
+The objective for each season is
+\[
+ \|W^{1/2}(y-Xb)\|^2+800\|b-m\|^2 .
+\]
+Use $m$ equal to half the preceding offensive and allowance coefficients, or zero on entry. Weights are one for trusted rows and one half for other rows of the full arm. The strict arm omits the latter. Differentiation gives
+\[
+ A=X^\top WX+800I,\qquad \hat b=A^{-1}(X^\top Wy+800m).
+\]
+The carried mean is empirical shrinkage. The implementation does not propagate last year's full covariance. Conditional on fixed offsets, normal errors of variance $\sigma^2/w_p$ and prior covariance $\sigma^2I/800$, the posterior variance is $\sigma^2A^{-1}$. Use the raw residual dispersion as a scale proxy. The simulation uses the offense diagonal only. Serial dependence and measurement error make this an approximate uncertainty input.
+
+The ridge floor guarantees a unique numerical solution even when two starters always share the court. Such a pair has identical columns. The likelihood then identifies only their sum. The allocation of the difference depends on the prior. A new team can expose a player to novel combinations, but the transfer decision itself is selective. Inverting the regularized system does not identify an isolated causal effect.
+
+Build $X$ in compressed sparse row form, accumulate the Gram matrix and solve several right hand sides together. The Gram has quadratic storage and the dense solve cubic cost in the season's active players. Recenter the three-point, rim and turnover flags and fit them with zero prior mean. Reverse turnover sign to represent ball security. These coefficients describe lineup event rates per hundred. They do not assign an attempt to a particular shooter.
+
+\section{Reliability before ranking}
+Split games by alternating index within season, refit without carried priors and correlate common players. The exposure statistic averages opponent defense over the player's offensive possessions. The weak repeatability of this schedule variable is unsurprising when schedules balance out. It does not imply that opposing strength is irrelevant to a game's outcome. The lag column compares consecutive profiles, whose carried means mechanically induce persistence.
+\exhibit{Strict profile evidence. Peer is the largest absolute correlation}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+metric & n & halves & lag & peer & corr & gains\\ \midrule
+off13 & 5846 & 0.26188 & 0.50082 & pair13 & 0.77299 & 4\\
+def13 & 5846 & 0.10266 & 0.41969 & curve13 & 0.08041 & 4\\
+sos13 & 5846 & 0.01719 & 0.00447 & pair13 & 0.07622 & 1\\
+arc13 & 5846 & 0.65615 & 0.56145 & ball13 & 0.25018 & 3\\
+rim13 & 5846 & 0.43393 & 0.40528 & off13 & 0.24066 & 1\\
+ball13 & 5846 & 0.24098 & 0.28934 & off13 & 0.38836 & 1\\
+role13 & 5846 & 0.70300 & 0.53514 & depth13 & 0.31815 & 5\\
+curve13 & 5846 & 0.64463 & 0.48888 & off13 & 0.33621 & 5\\
+depth13 & 5846 & 0.60156 & 0.45216 & synergy13 & 0.88507 & 3\\
+pair13 & 5846 & 0.23640 & -0.05614 & off13 & 0.77299 & 2\\
+spread13 & 5846 & 0.34313 & 0.27997 & rim13 & 0.06647 & 3\\
+synergy13 & 5846 & 0.58287 & 0.42185 & depth13 & 0.88507 & 2\\
+\bottomrule\end{tabular}\end{center}}
+\plot{diagnostic}{Left, split reliability. Right, relative reduction in exposure-weighted RMSE. A positive bar denotes lower loss.}
+
+\section{Tracking at the grain actually observed}
+Twelve annual tracking-value files supply aggregate opportunities. For a numerator $Y$ and exposure $N>0$, forecast $r_{t+1}=Y_{t+1}/N_{t+1}$ among returning players. Start with $r_t$ and $\log(1+N_t)$. Add estimated schedule exposure alone, then include offense, suppression, rim, arc and ball security. Standardize within earlier seasons and penalize slopes by $0.1n$ with exposure weights normalized to mean one. Fit only pairs whose target year precedes the feature year. Score target years 2018--2026. This retrospective bridge assumes the completed season is accessible before the next. There are no verified historical receipt times for these files.
+
+Drive frequency uses minutes. Driving points, assists and turnovers use drives. Catch and pull-up points use attempts. Assists use passes, rebounds use chances, defended makes use defended attempts, touch points use touches and possession time uses minutes. Scoring per drive times drives per minute equals direct drive points per minute. An assist and the resulting basket require a separate attribution rule before either can be added to team value.
+
+\exhibit{Strict next-season ratios. Base and expanded profiles, marginal paired limits}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+metric & n & base & score & low & high & holm\\ \midrule
+ast & 3867 & 0.01709 & 0.01711 & -0.00003 & 0.00008 & 1.00000\\
+cs pts & 3759 & 0.14798 & 0.14710 & -0.00180 & 0.00005 & 1.00000\\
+d fgm & 3801 & 0.06044 & 0.05954 & -0.00107 & -0.00070 & 0.19531\\
+drive ast & 3748 & 0.02721 & 0.02706 & -0.00024 & -0.00008 & 0.35938\\
+drive pts & 3748 & 0.10432 & 0.10398 & -0.00114 & 0.00053 & 1.00000\\
+drive tov & 3748 & 0.01990 & 0.01955 & -0.00047 & -0.00018 & 0.65625\\
+drives & 3871 & 0.07699 & 0.07725 & -0.00019 & 0.00076 & 1.00000\\
+pu pts & 3577 & 0.12832 & 0.12656 & -0.00237 & -0.00117 & 0.19531\\
+reb & 3832 & 0.06385 & 0.06383 & -0.00014 & 0.00018 & 1.00000\\
+time of poss & 3871 & 0.02753 & 0.02760 & -0.00021 & 0.00037 & 1.00000\\
+touch pts & 3869 & 0.04592 & 0.04605 & -0.00007 & 0.00038 & 1.00000\\
+\bottomrule\end{tabular}\end{center}}
+The strict designation concerns the linked possession history. The annual tracking aggregates are provider totals, including games outside the strict subset. They cannot recover event-specific pressure, coverage or responsibility. Changes in defended conversion could reflect shot mix and assignment. Hold individual attribution until paired provider and independent annotation checks are available.
+\clearpage
+\appendix
+\section{Common registered experiment and population}
+The four V13 studies share a locked comparison family. Study 030 tests dynamic opposition. Study 031 examines player measurement. Study 032 tests lineup interactions and acquisition transfer. Study 033 defines prospective bookkeeping. The historical archive includes regular seasons ending 2015 through 2026. The ending year labels the season. Earlier papers repeatedly examined this period, including the discovery of the schedule control in study 026. Every adoption claim here is retrospective.
+
+\exhibit{Input flow. Strict counts refer to trusted history}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+season & games & strict & poss & trusted\\ \midrule
+2015 & 1230 & 1035 & 233878 & 196442\\
+2016 & 1230 & 1046 & 238228 & 202462\\
+2017 & 1230 & 1010 & 240126 & 196872\\
+2018 & 1230 & 1016 & 241730 & 199408\\
+2019 & 1230 & 1025 & 248939 & 207032\\
+2020 & 1059 & 873 & 214925 & 177101\\
+2021 & 1080 & 872 & 216576 & 174634\\
+2022 & 1230 & 982 & 244120 & 194600\\
+2023 & 1230 & 1019 & 247007 & 204566\\
+2024 & 1230 & 1013 & 245095 & 201702\\
+2025 & 1230 & 1017 & 246037 & 203671\\
+2026 & 1230 & 992 & 247585 & 199636\\
+\bottomrule\end{tabular}\end{center}}
+The full archive contains 14,439 games and 2,864,246 possessions. Strict history contains 11,900 games and 2,358,126 possessions. Restricting history changes both exposure and training information. A strict outcome subset can still inherit broader history. Team net rating uses the archived strict subset, while the other principal outcomes use the strict panel. These arms overlap and cannot be counted as independent replications.
+
+Game sides are reconstructed from possessions. Preseason player summaries close strictly before June 1 of the preceding ending year. Pregame states consume only earlier closed games. Model selection uses labels closed before the earliest evaluation cutoff in the fold. Seasons 2015--2017 initialize the histories. In 2018 a correction without support falls back to its archived control. Direct basic forecasts begin in 2019. Earlier control experiments retain their original clocks. A same-clock sort discrepancy led to a documented engineering correction and repetition of the study. The focused questions remained fixed.
+
+\section{Three paired comparisons}
+H1 compares the dynamic extension with schedule and recent net. H2 compares the full possession-weighted lineup projection with the same model excluding the three interaction terms. H3 compares the joint PRA projection against a selector using only earlier closed cases. The latter evaluates trade, signing and waiver arrivals together, counting each incoming case once. Predictions for H3 correct the named reference rather than the selector. An additional refit around the selector is stored separately.
+\exhibit{Strict hypotheses. Limits are for new minus reference loss}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+hypothesis & n & base & score & delta & low & high & holm\\ \midrule
+H1 & 7793 & 13.91415 & 13.91449 & 0.00033 & -0.00485 & 0.00513 & 0.79688\\
+H2 & 109517 & 51.02040 & 51.02162 & 0.00122 & -0.00058 & 0.00343 & 0.72656\\
+H3 & 1675 & 5.72610 & 5.73683 & 0.01073 & -0.00429 & 0.02583 & 0.72656\\
+\bottomrule\end{tabular}\end{center}}
+\plot{forest}{Annual paired differences. Each axis uses its own target units. Negative values favor the challenger.}
+
+For nonnegative exposure $w_i$ report $L=\sqrt{\sum w_i(y_i-f_i)^2/\sum w_i}$. Relative improvement is $1-L_1/L_0$. Recompute both pooled roots on each of 10,000 paired draws of seasons. Keep numerator and weight totals together. These intervals condition on archived fits. The sign test enumerates all annual signs for the equally weighted sum of annual RMSE differences. Thus the sign test and weighted bootstrap target related but distinct summaries. Kish weight size $(\sum w)^2/\sum w^2$ diagnoses concentration, without solving temporal dependence.
+
+The fixed gate requires a half-percent improvement, favorable upper paired limit, Holm-adjusted evidence below 0.05 and no increase on the full panel. No focused comparison clears it. Monetary comparisons additionally require economically meaningful changes relative to a quarter million dollars per leg. There is no automatic deployment.
+
+\section{Earlier generations and ablation}
+The broad comparison uses nine outcomes and thirteen comparators, including the named specialist and V1 through V12. Some early versions are matched refits. The control column below is the archived named specialist. The final score column is V13. Each row has its own units. Wins and surplus are historical proxy outcomes. An apparent gain relative to one reference can coexist with a loss against a stronger specialist.
+\exhibit{Paired RMSE on the inherited primary populations}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & n & base & V6 & V12 & score\\ \midrule
+expansion & 18960 & 14.03722 & 14.02814 & 14.01824 & 14.02880\\
+net rating & 743 & 4.91294 & 4.94749 & 4.93961 & 4.93262\\
+opponent & 1493 & 11.07581 & 11.12925 & 11.04401 & 11.05869\\
+relocation & 1675 & 5.72563 & 5.75733 & 5.71855 & 5.73683\\
+removal & 15542 & 9.95251 & 9.95202 & 9.93384 & 9.93946\\
+rotation & 13247 & 8.44994 & 8.45638 & 8.44248 & 8.45708\\
+surplus m & 1028 & 6.22545 & 6.28462 & 6.25479 & 6.26269\\
+unseen & 109517 & 51.02456 & 51.02605 & 51.01765 & 51.02162\\
+wins & 1271 & 1.07706 & 1.08631 & 1.08210 & 1.08037\\
+\bottomrule\end{tabular}\end{center}}
+For the player and lineup panels, standardize available columns using eligible earlier rows, clip at four standard deviations and map missing standardized values to zero. Skip constant or unsupported columns. If no usable input exists retain the reference. For training residual $r$ and normalized exposure matrix $W$ the correction is
+\[
+ \hat b=(Z^\top WZ+nI)^{-1}Z^\top Wr,\qquad
+ \hat y=f_0+Z\hat b .
+\]
+Use target-specific clipping from the parent learner. The joint model uses twelve profile features. Standalone, incremental, removal and training-shuffle experiments yield 432 metric contrasts. A training shuffle is a diagnostic of row association. It need not preserve all player dependencies. The model registry retains null and adverse outcomes.
+\section{Power and dependence}
+With nine nonzero differences even perfect agreement gives a minimum two-sided probability of $2/512$. For 117 contrasts the first Holm boundary is $0.05/117$. This makes a rejection unattainable in the broad family. For three focused contrasts the first boundary is $0.05/3$. Resolution alone does not ensure power.
+\exhibit{Simulated rejection fractions. Shift measured in annual standard deviations}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+years & rho & shift & nominal & first holm\\ \midrule
+8 & 0.00000 & 0.00000 & 0.04400 & 0.01440\\
+8 & 0.00000 & 0.50000 & 0.22040 & 0.09300\\
+8 & 0.00000 & 1.00000 & 0.66100 & 0.40560\\
+8 & 0.40000 & 0.00000 & 0.16380 & 0.07580\\
+8 & 0.40000 & 0.50000 & 0.32340 & 0.18880\\
+8 & 0.40000 & 1.00000 & 0.66200 & 0.48120\\
+9 & 0.00000 & 0.00000 & 0.04980 & 0.01880\\
+9 & 0.00000 & 0.50000 & 0.26020 & 0.12380\\
+9 & 0.00000 & 1.00000 & 0.72760 & 0.49160\\
+9 & 0.40000 & 0.00000 & 0.17380 & 0.08220\\
+9 & 0.40000 & 0.50000 & 0.35600 & 0.22240\\
+9 & 0.40000 & 1.00000 & 0.71840 & 0.55160\\
+\bottomrule\end{tabular}\end{center}}
+For each design draw 5,000 Gaussian paths with unit marginal variance and covariance $\rho^{|i-j|}$. Enumerate signs for each path. Under positive dependence even zero shifts produce inflated rejection rates. The experiment tests an assumption, without estimating the true correlation from eight seasons. Repeated players, common schedules and overlapping training sets can all induce dependence. A future study requires separate calendar blocks and a prospectively frozen analysis.
+
+\section{Related work, ethics and reproducibility}
+Possession-value modeling motivates separating action opportunities from outcomes \cite{epv}. Spatial defense models motivate caution about latent marking \cite{spatial}. Symmetric aggregation follows a principle studied in Deep Sets \cite{sets}. Calibration and policy evaluation motivate separate probability and decision tests \cite{cal,policy}. None of these references validates the Databall proxy labels.
+
+These are private research drafts. Avoid medical interpretations, contractual claims and player rankings based on imprecise conditional effects. Do not treat a missing offer as a rejection. Preserve the uncertainty of repaired games and role assignments. Source access rights and independent review remain necessary before publication.
+
+From a fresh Databall tree with the parent releases run \texttt{sh veteran/skills\_v13/replay.sh}. Use the tool environment to run \texttt{papers/build.py --v13} and \texttt{papers/verify13.py}. Each paper includes aggregate evidence hashes, editable source and local PaperOrchestra materials \cite{orchestra}. The local reader checks extraction. No external writing service or publication was used.
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{spatial} A. Franks, A. Miller, L. Bornn and K. Goldsberry. Characterizing the Spatial Structure of Defensive Skill in Professional Basketball. \arx{1405.0231}.
+\bibitem{policy} M. Dudík, J. Langford and L. Li. Doubly Robust Policy Evaluation and Learning. \arx{1103.4601}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{spatial} A. Franks, A. Miller, L. Bornn and K. Goldsberry. Characterizing the Spatial Structure of Defensive Skill in Professional Basketball. \arx{1405.0231}.
+\bibitem{policy} M. Dudík, J. Langford and L. Li. Doubly Robust Policy Evaluation and Learning. \arx{1103.4601}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{63}{Teammate shot mix}{Fewer attempts, different shots? Separating teammate shot mix, conversion and team scoring}{Private exploration}
+\begin{abstract}
+A change in scoring volume can conceal a change in opportunity. We split field-goal efficiency into expected shot value and residual conversion over twelve NBA seasons. Of 21,676 supported strict regular-season role comparisons, 19,196 also supplied enough attempts. Alongside Victor Wembanyama, Stephon Castle took 5.6 fewer attempts per 100 possessions and his modeled value rose by 0.143 points per attempt. His estimated conversion residual barely moved. Missing geometry and weak overlap under closer lineup matching limit interpretation. We find no reliable team scoring difference across the nine prespecified diagnostics after multiplicity adjustment.
+\end{abstract}
+\section*{BI18-R \quad What should an analyst investigate?}
+If a guard scores less with a star, examine where his attempts went before inferring poorer play. Study 061 measured scoring and attempts per 100 retained offensive possessions \cite{pairs}. Here we hold those case definitions fixed, model the distribution of recorded shots and test whether the five players' contributions recover team accounting. The practical decision is which film question merits attention. No recommendation or certification follows.
+
+The private sample combines archived NBA actions via Bill Mill, SportsDataverse lineups, Ramiro Bentes possession records and the alternate playoff feed under the BI17 local-use review \cite{audit}. BI01 supplies historical reconstructions. We exclude holds and preserve competition and quality strata. Legal disjoint fives, aligned actors, scoring balance, event order and exclusion of suspect credits remain necessary. Final rosters and repaired observations lack authenticated publication vintages. Historical calendar ordering supports retrospective diagnostics only.
+
+The owner authorized this session. Keep cases private, suppress unsupported rows and halt use on a rights dispute. Previously highlighted examples remain exploratory. We registered no comparison against a player-value forecast with a different outcome.
+\newpage
+\section*{BI18-A \quad What kind of shot was it?}
+For attempt $s$, let $v_s\in\{2,3\}$ be its value and $Y_s$ its make indicator. Use only earlier strict regular seasons to count makes $h$ and attempts $n$ in each cell. A binomial likelihood and beta prior of strength $k$ around parent probability $p$ yield the posterior mean
+\[
+p'=(h+kp)/(n+k),\qquad q_s=v_sp'.
+\]
+Apply this recursively with prior means .50 and .33 by value, then zone, four-foot radial band and side, period's final four seconds and family (dunk, layup, hook, other), then shooter within value and zone. Strengths are 100, 100, 60, 40 and 60. The neutral model stops before shooter. The final update reuses observations in a coarser cell and is a shrinkage heuristic. Cells use official values. Flag origin, off-court, contradictory and distance-disputed coordinates as unknown. Zone 1 covers placed twos within four feet. Other zones distinguish short and long twos, corner and arc threes and heaves.
+
+A three with $p=.36$ is worth 1.08 expected points. A make contributes a residual of 1.92. The weighted change in $2\,\mathrm{eFG}$ equals the change in mean $q$ plus the change in mean $(vY-q)$. This residual includes omitted difficulty. The difference between neutral and zone-only changes describes within-zone context and model differences. It cannot identify screening, defensive attention or a forgone alternative.
+
+\begin{center}\includegraphics[width=.86\linewidth]{diagnostic.pdf}\end{center}
+On 1,775,756 strict regular attempts after the cold start, neutral Brier loss was .22960 versus .23464 spatially and .23180 personalized. The paired neutral difference versus spatial was $-.00504$ (conditional game SE .000048). Log loss was .64923 versus .66179. Adding clock alone to spatial gave Brier .23437. Family labels carry much of the gain and may encode scorer knowledge. For dunks the observed rate was .894 versus .877 modeled. Treat label ablation as essential.
+\newpage
+\section*{BI18-B \quad Who absorbed the attempts?}
+For teammate $i$ and recipient $j$, compare possessions with $j$ on court in games where $i$ also played. Let $n_{ax}$ count retained possessions with $i$ present ($a=1$) or absent ($a=0$) in game and position-count context $x$. Each possession receives weight $w_{ax}=\min(n_{1x},n_{0x})/n_{ax}$ on common support. For weighted arm totals of outcome $Y$ and exposure $D$, compute
+\[
+\Delta(Y,D)=\frac{\sum_x w_{1x}Y_{1x}}{\sum_x w_{1x}D_{1x}}
+ -\frac{\sum_x w_{0x}Y_{0x}}{\sum_x w_{0x}D_{0x}} .
+\]
+Use possessions and multiply by 100 for points and attempts. Use weighted attempts for shot quality, including multiple shots after rebounds. TS uses points divided by twice attempts plus the conventional free-throw adjustment inside the parentheses, $2(A+.44F)$. It approximates trips. We count losses and prior offensive rebounds separately. Neither creates extra point credit.
+
+Divide player attempts by team attempts for shares $s_p$. Report $\sum s_p^2$ and $-\sum s_p\log s_p$ for roster concentration and entropy in the fifteen examples. Weighted points and attempts sum back to team totals in all 30 arms. Shares include changing roster composition. Across seven shot zones use the same functionals and total variation $\frac12\sum_z|s_{1z}-s_{0z}|$ to describe breadth and change. A turnover-inclusive usage proxy counts $A+.44F+T$ per 100 possessions. Assist text marks made baskets only. Unmarked makes cannot establish self-creation. Touches, pass chains, assisted misses, defensive geometry and opportunity sets lack verified links in these inputs.
+
+\textbf{Collective sensitivity.} Compare team output to the sum of five prior-season scoring rates with at least 200 controls each. Rebalance eligible mass within games. For Castle the restricted sample shows $+2.08$ team points per 100 against a naive additive $+23.41$. The resulting $-21.33$ residual combines role drift and selection. It cannot be interpreted as synergy. Fox failed support and Harper lacked the prior history. No additive imputation was made.
+\newpage
+\section*{BI18-C \quad Sample flow and replacements}
+All 2,434,129 shots were scored across the four strata. The table covers strict regular play. Unplaced attempts remain in the denominator. Counts after the first two columns of shots refer to directional team-season records. Role matches preserve the count of players in the source's roster position. Tight and exact comparisons also preserve two or three other teammates. Remove the source or the lowest-ID eligible alternative, then compare sorted remaining IDs. This deterministic convention can discard plausible swaps. Exact refers to the remaining offensive three. Defenders can differ.
+
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{rrrrrrrrrr}\toprule
+End & Shots & Unplaced & Raw & Game & Role & Tight & Exact & Role FGA pass & Brier\\\midrule
+2015 & 157215 & 6357 & 3889 & 3720 & 1877 & 460 & 295 & 1693 & 0.2448\\
+2016 & 165064 & 6267 & 3717 & 3521 & 2169 & 676 & 434 & 1977 & 0.2298\\
+2017 & 160244 & 5920 & 3786 & 3634 & 1886 & 460 & 309 & 1657 & 0.2304\\
+2018 & 163603 & 8843 & 3737 & 3581 & 1914 & 503 & 307 & 1715 & 0.2320\\
+2019 & 171122 & 9848 & 4004 & 3829 & 1794 & 400 & 251 & 1585 & 0.2290\\
+2020 & 144901 & 8493 & 3563 & 3448 & 1743 & 394 & 211 & 1542 & 0.2279\\
+2021 & 144627 & 12930 & 3523 & 3385 & 1580 & 254 & 138 & 1352 & 0.2312\\
+2022 & 161459 & 14771 & 3940 & 3728 & 1652 & 331 & 209 & 1442 & 0.2288\\
+2023 & 167932 & 15241 & 4093 & 3930 & 1636 & 325 & 164 & 1436 & 0.2289\\
+2024 & 168197 & 15574 & 3873 & 3674 & 1867 & 369 & 208 & 1655 & 0.2296\\
+2025 & 169824 & 16173 & 4122 & 3955 & 1700 & 333 & 184 & 1528 & 0.2293\\
+2026 & 158783 & 14946 & 4180 & 3998 & 1858 & 324 & 166 & 1614 & 0.2287\\
+\bottomrule\end{tabular}
+\end{center}
+The 2015 season uses fixed priors. The parent universe contains 50,786 team-season, competition and tier records meeting either BI17 screen. Strict regular history supplies 2,109,385 retained possessions. All comparisons require 200 controls, ten games and effective game count $(\sum_g w_g)^2/\sum_g w_g^2\ge8$ per arm with $w_g$ the game mass. Shot contrasts require 20 weighted attempts per arm. Of 46,427 strict regular raw records, 44,403 records in the parent universe passed game matching, 4,829 passed tight and 2,876 passed exact. These screens need not nest. Across strata 1,376 named replacement contrasts pass independently. The same on block may support several alternatives. Never sum them.
+
+For a noisy contrast $d$ with game variance $s^2$, a normal working prior with mean $\mu$ and variance $\tau^2$ gives $\mu+\tau^2(d-\mu)/(\tau^2+s^2)$. Use the group mean and positive part of variance less mean sampling variance within season, tier and competition with at least 20 estimates. Correlated pairs and estimated prior uncertainty preclude confirmatory use. Report raw contrasts alongside shrinkage.
+\newpage
+\section*{BI18-C \quad San Antonio, season ending 2026}
+\begin{center}\includegraphics[width=\linewidth]{forest.pdf}\end{center}
+Bars show nominal 95\% paired game bootstrap intervals conditional on retained contexts and fitted probabilities. Wembanyama on minus off, strict regular season. The same games can inform multiple rows.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Guard & FGA/100 change & $\Delta q$ & Residual change & $\Delta$eFG (pp) & Team/100 change\\\midrule
+Fox & $-12.7$ & .015 & .050 & 3.2 & 2.4\\
+Castle & $-5.6$ & .143 & $-.0002$ & 7.1 & 13.6\\
+Harper & $-6.9$ & .054 & .148 & 10.1 & 11.5\\\bottomrule
+\end{tabular}
+\end{center}
+Castle's change in expected value was .143 [.089,.195]. His execution change spanned $[-.309,.312]$. Close twos gained 16.6 percentage points and recorded dunks gained 12.2. The spatial-only difference was .073, zone-only .078 and placed-only neutral .142. Missing geometry rose from 4.1\% to 10.7\%. Allowing missing looks any expected value from zero to their official point value gives $[-.036,.325]$ with other predictions fixed. Exact overlap masses for Fox, Castle and Harper were only 26, 37 and 39. None passed.
+
+We used 2,000 paired bootstrap draws and 9,999 game arm flips (seed 1801). Holm adjustment across three guards by three endpoints leaves only Castle's quality diagnostic below .05 ($p=.0009$). His team interval [2.4,24.6] has adjusted $p=.2312$. Arm exchangeability is unverified. The .03 shot and two-point team attention margins prioritize review. They imply no intervention. Seek independently labeled dunk opportunities before interpreting a mechanism.
+
+\newpage
+\section*{Technical appendix \quad Reproduction and failure tests}
+Start with the BI17 role or raw support union. For each year, train the frozen lookup tables on prior seasons, score every retained attempt, aggregate first within player and control, then within offensive five. Preserve zero-shot controls. Match blocks within game before compressing to paired game sums. Repeat all calculations by competition and original quality tier. No regular-season substitution for sparse playoff rows. The initial inner aggregation lost 60 empty cells. A complete grid now retains all 240, including those with no qualifying recipients.
+
+For a ratio $R_a=Y_a/D_a$ the game influence is $(Y_{ag}-R_aD_{ag})/D_a$. Sum squared on-minus-off influences and multiply by $G/(G-1)$ for $G$ contributing games. Fixed support and fits omit model and selection uncertainty. The cluster estimate does not correct correlated player histories across seasons. With $s$ a standard error, a rough two-sided normal 80\% power threshold is $(1.96+.84)s$ before multiplicity. For team comparisons even errors of five points imply a threshold of fourteen, well above our two-point attention margin.
+
+The temporal audit recomputed every count and make total with a future sentinel. A synthetic arm swap reversed the contrasts, and a zero denominator withheld quality. Loss of a game, a control or effective support at the floor triggered abstention. Replaying from saved panels reproduced the directional table exactly. An extra separately hashed output initially failed the parent intermediate inventory. We verified it separately. Explicit aliases resolved ambiguous SQL identifiers in the replacement analysis.
+
+\textbf{Evidence boundaries.} Study 061 supplies the matched volume control. A make probability is scored against binary outcomes. TS and eFG describe observed efficiency and cannot substitute for independent forecasts. No prior acquisition or RAPM release supplied the identical shot endpoint, evaluation clock and support. Veteran transfer and earlier-season prediction are outside this private design. Geometry sensitivity and additive diagnostics are post-design stress tests. A prospective test should predefine a separate film sample, verify contested and uncontested looks independently and repeat the full comparison with a replacement rule fixed in advance.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{pairs} Databall. Study 061, Who takes the shots when a teammate plays? Private archive.
+\bibitem{audit} Databall. BI17 protocol, rights review and BI01 reconstruction records. Internal technical files.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{49}{Defensive transitions and identity}{Databall Research Foundations XX --- Dynamic Defensive Intelligence, Joint Trajectory Recovery and Real-World Validation}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+On 1,200 synthetic H windows, routing reduced root mean squared error to 3.927 feet from 4.093 for XVII and 4.718 for XIX. It recovered 589 complete plays, 25 fewer than XIX. Rotation continuity reached only 13\%. Two-player IDF1 reached 83.80\% with track alignment, but only 51.07\% of points matched the original names. We keep both controls. Provider interfaces passed synthetic tests. No real-game observations were accessed or evaluated.
+\end{abstract}
+\section{Decision}
+Can a tactical estimator locate a player continuously enough to review an entire possession? On exposed G we reproduced XIX at 4.077 feet and 53.67\% \cite{previous}. H uses new equations, so only within-panel comparisons measure relative performance.
+
+\exhibit{Feet and whole-window recovery H in percent}{{\small\begin{tabular}{lrrrrrrr}\toprule Panel & N & 17 ft & 17 H & 19 ft & 19 H & 20 ft & 20 H\\\midrule
+original & 1200 & 3.750 & 17.08 & 7.460 & 1.50 & 3.753 & 18.42\\
+transfer & 600 & 2.303 & 79.83 & 3.645 & 44.33 & 2.292 & 79.50\\
+zone & 300 & 4.636 & 14.67 & 6.057 & 4.33 & 4.653 & 14.67\\
+hard & 400 & 7.947 & 0.75 & 9.218 & 0.00 & 7.924 & 0.75\\
+follow & 1200 & 3.669 & 17.58 & 7.420 & 1.33 & 3.678 & 18.08\\
+H & 1200 & 4.093 & 40.33 & 4.718 & 51.17 & 3.927 & 49.08\\
+\bottomrule\end{tabular}}}
+
+Original, hard and follow reuse A. Transfer and zone reuse B. Cached controls use identical masks. Against XVII the new method lost 0.33 percentage points on transfer but recovered substantially more of the older accuracy than XIX. Against XIX it improved continuity on each older panel including hard, where it gained three plays. No historical NBA seasons, video or acquisition records enter this synthetic comparison.
+\clearpage
+\section{A. Sealed population and estimands}
+Seeds 209000 through 210199 generate independent 94 by 50 foot scenes. Offensive players pursue cubic B\'ezier targets with time fraction $z$, control points $a,b,c,f$ and weights $(1-z)^3,3z(1-z)^2,3z^2(1-z),z^3$. A lateral feint and a temporary convergence perturb the paths. Defenders follow delayed movement through velocity inertia and steering proportional to square root of remaining distance. Switch, trap, cyclic rotation and help calls occur in balanced groups of 300 with five recovery ticks. Two independent roster permutations scramble array order. The ball jumps between scripted carriers. These labels describe simulated calls and cannot certify actual defensive intent.
+
+We regenerated the arrays twice and checked uniqueness, bounds and speeds. The design, seeds, masks and generator were hashed before fitting. The same investigator designed both sides. Each primary example erases one player for all 40 ticks at five hertz. No support plays enter. There are 48,000 hidden samples and zero excluded H windows. A separate first-120 panel erases one to five teammates simultaneously.
+
+Let $e_{it}$ denote Euclidean error in feet and $u_i$ its mean square within play $i$. Estimate
+\[
+ R=\sqrt{\bar u},\qquad H=\frac1n\sum_i\ind\{\max_t e_{it}\le5\}.
+\]
+A single six-foot error fails continuity. Require $R<2.5$, $H>.65$, rotation $H>.50$, two-player IDF1 above .70 and maximum relabeling drift below .001 feet jointly. The drift test passed at .000114 feet across 1,000 relabelings before opening H. Hidden substitution left observations unchanged.
+
+\section{B and C. Assignment and tactical state}
+For each of 25 defender-attacker pairs use distance, distance between velocities, both ball distances and a missing indicator. Zero all affected geometric inputs before the recurrent step. Add a learned unmatched logit per defender. For each row normalize logits by softmax. Four times divide each player column of mass $s$ by $\max(1,s/1.35)$ and then renormalize rows. A unit mass remains feasible. A mass of five maps to 1.35 before row normalization. This last normalization may restore excess mass, so the procedure is approximate.
+
+A shared 12-dimensional GRU encodes each edge. Pool mean and maximum over all edges for six state logits. Train with assignment log loss plus inverse-frequency weighted action cross entropy. On exposed G, help and breakdown share a class and post-call ticks approximate recovery. Thus training labels do not exactly match H.
+\clearpage
+\section{E and F. Temporal memory and expert selection}
+For pooled graph state $h_t$, attention weights at lookahead $\ell$ are proportional to
+\[
+ \ind\{s\le t+\ell\}\exp(h_t^\top h_s/3-|s-t|/5).
+\]
+Use 60 percent recurrent state and 40 percent attended context. A second temporal average smooths opponent weights. The lag arm has ten ticks (two seconds) of effective lookahead. Each stage can use five future ticks. A uniform shift missed this because pair distances are translation invariant. Random future motion on 32 development plays changed the presumed five-tick prefix by up to .142 feet. The ten-tick and causal boundaries held exactly. Disabling lookahead in the first stage passed a separate five-tick development test. We preserved the locked lag arm on H. A predicted disruption moves weights toward their running mean. Sharpen weights by power 1.8 and average opponent locations shifted three feet toward or away from the rim. Project to court and 3.6 feet per tick. The offline router alone also uses frozen XVII and XIX \cite{control,previous}.
+
+Fit each memory on 900 exposed G plays with seeds 17, 27 and 41 for six epochs of AdamW at .012. Average probabilities and action logits across seeds. Fit routing on 180 A validation, 180 B validation and 180 disjoint G plays. For standardized observable speed, expert disagreement, path motion and side features $Z$ with intercept, let $Y_{ik}=\log(1+u_{ik})$. Minimizing squared residual plus $20\|\beta\|_F^2$ gives
+\[
+ (Z^\top Z+20I)\hat\beta=Z^\top Y,\qquad
+ w_i=\operatorname{softmax}(-3Z_i\hat\beta).
+\]
+Weights are relative reliability scores. They do not estimate calibrated posterior probabilities. Averaging paths minimizes weighted squared distance to the experts but can fall between plausible cuts.
+
+\exhibit{Scripted actions. R in feet and H in percent}{{\small\begin{tabular}{lrrrrrr}\toprule Action & 17 R & 17 H & 19 R & 19 H & 20 R & 20 H\\\midrule
+Switch & 3.194 & 54.33 & 3.963 & 63.00 & 2.974 & 64.33\\
+Trap & 5.008 & 41.33 & 4.118 & 66.33 & 4.693 & 54.00\\
+Rotate & 4.160 & 11.33 & 6.611 & 3.00 & 4.225 & 13.00\\
+Help & 3.799 & 54.33 & 3.556 & 72.33 & 3.601 & 65.00\\
+\bottomrule\end{tabular}}}
+
+Average weights were 64.88\% XVII, 27.31\% XIX and 7.81\% new expert. The system relied primarily on the controls. It won on switch continuity while trailing XIX on traps and help. Only 39 rotation plays survived. The full menu took 5.12 seconds after 18.05 seconds constructing both controls. These single local wall times exclude scoring.
+\clearpage
+\section{Ablations and adverse effects}
+\exhibit{Feet except H and physical breach rates in percent}{{\small\begin{tabular}{lrrrrrrr}\toprule Arm & R & H & Tail & Fixed & ADE & FDE & Breaches\\\midrule
+causal & 8.339 & 16.42 & 13.785 & 10.293 & 6.523 & 4.715 & 0.00\\
+lag & 8.258 & 18.83 & 13.762 & 10.232 & 6.398 & 4.691 & 0.00\\
+B & 8.509 & 0.67 & 13.679 & 10.134 & 7.187 & 5.731 & 0.00\\
+C & 4.583 & 23.75 & 9.691 & 8.434 & 2.532 & 0.979 & 0.00\\
+E & 4.222 & 38.58 & 9.232 & 8.311 & 2.456 & 1.007 & 0.00\\
+BC & 8.500 & 0.67 & 13.682 & 10.133 & 7.181 & 5.736 & 0.00\\
+BCE & 8.246 & 19.33 & 13.744 & 10.227 & 6.422 & 4.692 & 0.00\\
+BE & 8.198 & 15.83 & 13.722 & 10.173 & 6.425 & 4.658 & 0.00\\
+CE & 4.332 & 43.92 & 9.204 & 8.206 & 2.552 & 1.046 & 0.00\\
+none & 4.611 & 23.33 & 9.726 & 8.447 & 2.550 & 0.984 & 0.00\\
+F & 3.845 & 48.67 & 8.187 & 8.139 & 2.625 & 2.170 & 0.00\\
+BF & 3.922 & 47.83 & 8.274 & 8.240 & 2.734 & 2.361 & 0.00\\
+CF & 3.846 & 48.75 & 8.187 & 8.139 & 2.625 & 2.169 & 0.00\\
+EF & 3.877 & 48.58 & 8.250 & 8.186 & 2.643 & 2.160 & 0.00\\
+BCF & 3.922 & 47.83 & 8.274 & 8.240 & 2.734 & 2.362 & 0.00\\
+BEF & 3.928 & 48.58 & 8.344 & 8.288 & 2.699 & 2.245 & 0.00\\
+CEF & 3.911 & 49.00 & 8.310 & 8.249 & 2.663 & 2.185 & 0.00\\
+all & 3.927 & 49.08 & 8.353 & 8.294 & 2.695 & 2.250 & 0.00\\
+prior & 4.093 & 40.33 & 8.271 & 8.271 & 3.020 & 2.837 & 0.00\\
+old & 4.718 & 51.17 & 9.826 & 8.143 & 2.959 & 1.595 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Prior is XVII and old is XIX. None uses nearest visible teammate separation. B replaces it with learned assignment weights, C adds tactical modulation, E enables recurrent attention and F applies the same fitted gate to the resulting expert. All is BCE with F. D operates separately on joint masks. The causal and lag arms refer to BCE alone. The no-memory variant runs individual recurrent steps independently. Shared layers and a fixed gate limit interpretation of removals. F alone reached lower R but slightly worse continuity than all. BCE alone failed to beat either frozen control.
+
+ADE averages distance, FDE averages the final distance and breaches count out-of-court or excessive-speed points. Tail roots mean $u$ over each estimator's worst 120. Fixed uses XVII's hardest 120. Tail risk rose slightly versus XVII. A reduction in average error cannot guarantee improvement on extreme misses.
+\clearpage
+\section{D. Multiple competing tracks}
+Score all $5!=120$ permutations by the sum of mean distances from shifted opponent candidates to visible teammates. Missing teammates contribute zero cost. For gaps over ticks 8 through 31 add endpoint distances at ticks 7 and 32 weighted by 1.4. Normalize negative half costs by softmax. Keep the top eight, introducing forward or backward displacement variants. Blend endpoint residuals linearly in gaps and alternate separation with speed projection. The leading assignment is deployed. The oracle uses the least named error over retained paths and has access to truth. A single full loss also includes the primary estimate.
+
+\exhibit{First 120 windows. R named, IDF1 in percent}{{\small\begin{tabular}{lrrrrrr}\toprule Hidden & Return & R & IDF1 & Oracle R & 19 IDF1 & Cross IDF1\\\midrule
+1 & 0 & 3.377 & 90.81 & 2.807 & 86.23 & --\\
+1 & 1 & 6.770 & 78.30 & 5.871 & 87.92 & --\\
+2 & 0 & 12.510 & 83.80 & 5.559 & 34.90 & 82.44\\
+2 & 1 & 7.282 & 75.09 & 6.051 & 82.01 & 71.29\\
+3 & 0 & 14.409 & 83.63 & 5.929 & 24.31 & 82.64\\
+3 & 1 & 7.384 & 75.25 & 6.241 & 79.04 & 71.86\\
+4 & 0 & 15.326 & 82.90 & 9.789 & 18.64 & 81.92\\
+4 & 1 & 7.352 & 74.40 & 6.298 & 74.74 & 72.21\\
+5 & 0 & 15.011 & 82.62 & 11.833 & 11.48 & 82.87\\
+5 & 1 & 7.273 & 75.31 & 6.786 & 81.51 & 76.18\\
+\bottomrule\end{tabular}}}
+
+Return one uses both endpoints. Crossings indicate a reversal in horizontal order of the first two targets. At each tick match valid five-foot pairs, then maximize agreement under one global identity permutation. With equal predicted and reference counts, IDF1 equals that match count divided by total player ticks. Anonymous trajectories can therefore score highly even when their names are swapped. Full two-player losses produced 83.80\% IDF1 versus 34.90\% for XIX's fallback. Named hits reached only 51.07\% and named R was 12.510 feet. Mean candidate spread was 6.90 feet. With endpoint returns, named hits rose to 75.00\% but IDF1 trailed XIX.
+
+Unanchored permutations can tie. Their ordering does not identify players. The single-player drift test cannot establish named multi-player equivariance. Retain this limitation for future work. Exhaustive matching is reasonable for five players and scales factorially.
+
+\section{Calibration}
+On 240,000 defensive assignments accuracy was 82.60\%, falling to 55.33\% on edges involving the hidden player. Multiclass Brier loss averaged .229. Ten-bin expected calibration error, the weighted absolute gap between confidence and accuracy, was .035. Null recall reached just .95\%. Macro F1 across six tactical states was .377. Within two ticks, 45.04\% of 5,400 assignment changes and 40.06\% of 3,600 tactical boundaries had a predicted change. This proximity statistic allows alarm reuse.
+\clearpage
+\section{Provider interfaces and uncertainty}
+SportVU moments and Game Pulse records enter separate adapters. Both use the maintained coordinate contract, supplied direction, known lineup order, physical millisecond bins and distinct game and shot clocks. Take the first valid frame per 200 ms bin. Reject incomplete identity, flagged periods and moving-clock discontinuities. Hidden coordinates are removed before camera cropping and proximity masking. The present single-player runner excludes additional losses. Such attrition could selectively remove difficult possessions.
+
+Both synthetic interfaces produced identical normalized paths in both directions. A three-window fixture per format included two and rejected one. Their known artificial geometry yielded no continuous recoveries. This exercises plumbing only. Game-level resampling first computes within-game means then samples whole games equally. No signed provider clearance was found. Require a written provider-specific review scope, signed independent split and exceptions, resolved orientation and clocks and authorized evaluation eligibility. No real-data performance claim follows.
+
+For H, 10,000 paired possession bootstrap draws gave descriptive 95\% intervals of $[-.197,-.133]$ feet and $[7.00,10.58]$ percentage points versus XVII. Against XIX they were $[-.932,-.652]$ feet and $[-4.17,0.00]$ points. Absolute intervals were 3.769 to 4.089 feet and 46.25 to 51.92\%. At worst Bernoulli variance, marginal precision is about $1.96/(2\sqrt{1200})=2.83$ percentage points. These estimates condition on fitted seeds and one generator. No familywise inference or selection among the 20 arms is warranted.
+
+\textbf{Decision.} Two of five thresholds passed. Preserve both controls, investigate rotation timing, identity anchors and missed null assignments. H is now exposed. No promotion, training clearance or publication follows.
+
+\appendix
+\section{Reproduction}
+Use the local register for commands, versions, checkpoints, per-play predictions and validation logs. A rehearsal failed on timing tensor dimensions and was corrected before evaluation. An empty rehearsal subgroup is excluded from exhibits. All scored H paths reconciled against their saved rows.
+\begin{thebibliography}{9}
+\bibitem{control} Databall. Research Foundations XVII. Study 046, local working paper, 2026.
+\bibitem{previous} Databall. Research Foundations XIX. Study 048, local working paper, 2026.
+\end{thebibliography}
+\clearpage\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.67\linewidth]{forest.pdf}\\[5pt]
+\includegraphics[width=.67\linewidth]{diagnostic.pdf}
+\caption{First H query above and first familiar A query below at 4.4 seconds. Each line connects the reconstructed position to the erased target. Films additionally show the largest miss in each panel.}
+\end{figure}
+\end{document}

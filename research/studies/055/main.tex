@@ -1,0 +1,140 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{55}{How quickly should the camera return?}{Databall Research Foundations XXVI --- High-Frequency Basketball Perception, Occlusion Recovery and Joint Spatiotemporal Reconstruction}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+On 1,200 synthetic possessions, uniform acquisition at five frames per second recovered both original names within five feet throughout 83.75 percent of possessions. This was the lowest tested rate meeting all three goals. Twenty-five frames per second reached 93.50 percent with short optical flow and an offline graph decoder. Uniform timing beat two adaptive policies at a common budget. Live recovery remains unresolved.
+\end{abstract}
+\section{A. Simulator N and the decision}
+Can we recover two named teammates throughout a rotation reliably enough to reconstruct a possession offline? The decision is which acquisition rate to test next. In study 054 \cite{m}, 266 of 278 pairs with no gap above one second succeeded. Easier plays could explain that conditional result. Here we change acquisition rates within each play while preserving geometry and identities. Replaying M from its saved detections reproduced 52.42 percent whole, 95.74 percent named, 2.27 feet pooled error and 46.31 percent rotation continuity. Study 053 \cite{l} provides the earlier anchor design.
+
+N supplies one eight-second possession per fresh roster. Seeds 726000 through 727199 draw initial layouts, speeds, matchups, permutations and timed tactical changes. A staggered weave converges near the paint and reverses. Call three rotates responsibilities three times. Other calls switch, trap, help or shade a zone. At each 20 millisecond step cap acceleration toward a moving goal, update velocity under a player speed limit and integrate position. Bounds clip positions. The ball interpolates between handlers. The two target teammates are chosen before scoring. The 1,200 distinct trajectories regenerated exactly.
+
+All methods receive a named starting lineup and a starting image. One image fills the initial context for the historical control, without its earlier play. The ball starts at its true location for the new models. No later coordinates enter the perception interface. We froze the generator and endpoints before training, hashed the frame streams and fixed the models before scoring. The roster is the independent unit conditional on these synthetic laws. There are no seasons, transactions or real people in this experiment.
+\clearpage
+\section{B. Measuring what the camera can see}
+A 480 by 288 renderer pans with the ball, changes zoom, shears across a cut, partially covers the jersey glyph, reduces contrast between headbands and varies horizontal and vertical blur and JPEG quality. Body overlap follows depth order. Every sixth roster lacks artificial calibration markers. The fallback fits a synthetic camera family from visible sideline endpoints and the painted key, with known vertical projection. This simplifies a broadcast substantially. Full landmark calibration uses the V27 projective routines via the earlier reader.
+
+At $f$ frames per second the uniform arm observes every $50/f$ ticks including the final one. Evaluate at $3+10j$ for $j=0,\ldots,39$. None of these ticks lies on any acquisition schedule. Thus each possession contributes 80 withheld name-points. This measures missing samples even for players visible in adjacent images. It does not restrict scoring to physically hidden bodies.
+
+\exhibit{Common withheld targets. Rates in percent and radial RMSE in feet}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & CPU s\\\midrule
+XXV & 33.50 & 83.62 & 5.63 & 26.91 & 82.94 & 21.7\\
+rate2 & 55.08 & 96.63 & 2.02 & 41.37 & 95.98 & 35.6\\
+rate5 & 83.75 & 99.18 & 1.06 & 75.10 & 98.78 & 82.6\\
+rate10 & 89.00 & 99.52 & 0.88 & 84.34 & 99.20 & 161.0\\
+rate25 & 93.50 & 99.66 & 0.79 & 89.96 & 99.39 & 443.4\\
+\bottomrule\end{tabular}}}
+For error $e_{ijt}=\|\hat x_{ijt}-x_{ijt}\|_2$ define a hit by $e_{ijt}\le5$ for original identity $j$. Named averages hits and whole takes their minimum within a possession, then averages across rosters. One miss fails the pair. Feet is the square root of the mean squared radial error. Rotation uses whole on the rotation calls. The inherited IDF1 proxy matches positions framewise, then counts hits under the better consistent two-player orientation. Reassignment never changes named or whole. The frozen M control runs at two Hz and its outputs are linearly resampled from ten Hz.
+
+\exhibit{Pixel and target-track diagnostics by acquisition rate}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule FPS & Recall & Error & Seen/s & P95 gap & Switches & Return\\\midrule
+2 & 78.18 & 0.18 & 1.41 & 3.00 & 122 & 1.28\\
+5 & 78.51 & 0.18 & 3.56 & 2.00 & 213 & 0.59\\
+10 & 78.55 & 0.18 & 7.14 & 1.70 & 430 & 0.37\\
+25 & 78.56 & 0.18 & 17.86 & 1.52 & 960 & 0.21\\
+\bottomrule\end{tabular}}}
+Recall requires a detection within two feet per lineup member, with no uniqueness condition. Error averages distance from each detection to its nearest player. Seen counts accepted sightings per second per target. P95 is the 95th percentile of each target's longest gap including the final boundary. Switches count changes of nearest player between consecutive accepted frames. Return measures elapsed seconds since the last sighting for resumed tracks, excluding unrecovered tails.
+\clearpage
+\section{C. When to reacquire}
+Compare forty purchases from two hundred opportunities, plus initialization. A uniform schedule and a random schedule reserving the final frame provide controls. At each step let $a$ be seconds since a confident jersey candidate, $h$ its categorical entropy and $v$ a visibility estimate resetting to one upon detection and decaying by a factor of 0.65 on purchased misses. The maximum of $a^2+0.3h+0.25v$ across players shortens the waiting threshold as risk rises. Squared age approximates displacement variance under uncertain velocity. It is a heuristic.
+
+The learned variant adds a ridge prediction of movement from mean template scores and counts, fitted to M displacement across half-second intervals. Its horizon differs from the scheduling interval. Multiply remaining mean spacing by the resulting urgency factor bounded between 0.45 and 1.5. Force purchases when remaining opportunities equal remaining budget. No policy receives missed frames or their optical flow. Replacing skipped frames with missing values preserved schedules in development.
+
+\exhibit{Equal budget with the integrated decoder. Suffixes denote seeds}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & CPU s\\\midrule
+uniform17 & 83.67 & 99.18 & 1.05 & 75.10 & 98.78 & 85.3\\
+random17 & 70.08 & 98.30 & 1.47 & 60.64 & 97.82 & 85.0\\
+random27 & 71.75 & 98.42 & 1.42 & 62.25 & 97.91 & 85.2\\
+random41 & 71.42 & 98.35 & 1.48 & 57.83 & 97.92 & 84.9\\
+deadline17 & 79.25 & 98.99 & 1.17 & 72.69 & 98.63 & 84.3\\
+learned17 & 64.08 & 98.15 & 1.43 & 61.04 & 97.69 & 85.7\\
+\bottomrule\end{tabular}}}
+Uniform acquisition recovered 83.67 percent in the policy harness. Deadline scheduling recovered 79.25 and movement prediction 64.08. Retaining skipped times as empty rows changes the camera smoother and explains why this uniform control differs slightly from the compact five Hz schedule. The learned score proved poorly suited to allocating the limited budget. Retain uniform timing.
+
+\section{D. Association under occlusion}
+Team color limits candidates. A cosine jersey score competes with motion extrapolation and the distance to an exponential average of headband appearance. At 25 Hz sparse pyramidal Lucas--Kanade flow matches each torso backward to the preceding purchased image. A Gaussian pixel kernel rewards agreement with an existing track. Two rounds of probability scaling impose competition across all detections and roster slots with slack for missed observations. Accept a slot above 0.69 within a time-dependent travel radius. The previous velocity persists through misses, with extrapolation limited to a quarter second. This is global competition within a frame. No full-game track solver or manual identities enter the calculation.
+\clearpage
+\section{E. Joint trajectory learning}
+The baseline interpolates each player and the ball between their own accepted measurements. Missing future endpoints lead to a hold. Provide the network with normalized positions, local displacements, ages, time to next observation, ball offset, nearest opposing player offset and team. Nearest opponent approximates responsibility. The shuffle replaces the defensive half of the input across rosters after interpolation while keeping the base path fixed. This is a destructive sensitivity test.
+
+Project eleven inputs to width 24. Three attention heads aggregate the ten players at a tick using $\mathrm{softmax}(QK^\top/\sqrt{8})V$. A residual connection and two temporal convolutions of width five give nine ticks of local support. The correction scales with age capped at one second. Each model emits a joint Gaussian with covariance $D+uu^\top$, where $D$ contains squared positive scales in twenty coordinates. Setting $v=D^{-1/2}u$ and $r=D^{-1/2}(x-\mu)$ gives
+\[
+2L_{\rm NLL}=\log|D|+\log(1+v^\top v)+r^\top r-
+\frac{(r^\top v)^2}{1+v^\top v}
+\]
+up to constants before dimension normalization. This allows one shared mode of error.
+
+Use mean squared distance plus weights 0.2 for log-sum-exp over time, 0.3 for mean of the worst four distances per name, 0.2 for identity cross-entropy under negative pairwise distance, 0.15 for squared excess travel above 3.6 feet per step and 0.15 for normalized Gaussian loss. The smooth maximum uses a one-foot temperature. These surrogate terms use numerical feet and fixed coefficients. The travel penalty cannot enforce noncollision.
+
+Each of seeds 17, 27 and 41 trains six AdamW epochs on 1,000 exposed M rosters, monitoring the remaining 200. Random deletion and contiguous gaps provide supervision. M targets interpolate onto the new scoring grid. AdamW uses step size 0.004 and batches of 40. Average the three predicted residuals. Report marginal intervals from mean within-model variances, excluding between-model variation. They can be too narrow. Development tests altered hidden coordinates before feature construction and truncated future inputs for the live and fixed-lag controls. Offline attention and smoothing intentionally see the future.
+\clearpage
+\section{F. Joint camera and path refinement}
+Let $H_t$ map pixels into court coordinates and $b_t$ denote a shared translation in feet. Apply the translation after projective division. Reconstruct each path from corrected measurements. Use the average of adjacent reconstructed locations as its motion prediction. For each visible player compute the residual $r_i$ of that prediction against the original mapped foot. Minimize the local surrogate
+\[
+ 2\|b\|^2+\sum_i w_i\|b-r_i\|^2,\qquad
+ w_i=(1+\|r_i\|^2/0.55^2)^{-1}.
+\]
+Differentiation gives $b=\sum_i w_i r_i/(2+\sum_i w_i)$. The penalty anchors the solution to the landmark estimate. Use 80 percent of this correction and ten percent from each adjacent previous correction. Endpoints stay fixed. Compare no adjustment, one update and three passes. This limits the optimized camera degrees of freedom to translation. It cannot repair wrong zoom, large cuts or a missing court transform.
+
+\exhibit{Individual additions and removals at 25 Hz}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Arm & Whole & Named & Feet & Rotation & IDF1 & CPU s\\\midrule
+jersey & 59.58 & 98.46 & 1.81 & 61.45 & 98.10 & 393.3\\
+raw & 60.33 & 98.55 & 1.82 & 61.85 & 98.27 & 396.1\\
+noflow & 91.83 & 99.56 & 0.89 & 88.76 & 99.29 & 396.2\\
+linear & 90.67 & 99.52 & 0.86 & 87.55 & 99.20 & 441.2\\
+camera & 90.67 & 99.52 & 0.86 & 87.55 & 99.20 & 442.1\\
+independent & 93.67 & 99.66 & 0.79 & 89.96 & 99.40 & 442.9\\
+alternate & 93.50 & 99.66 & 0.79 & 89.96 & 99.39 & 443.3\\
+rate25 & 93.50 & 99.66 & 0.79 & 89.96 & 99.39 & 443.4\\
+live & 30.50 & 96.64 & 1.96 & 28.51 & 95.96 & 441.2\\
+lag & 75.17 & 99.00 & 1.12 & 75.50 & 98.67 & 441.3\\
+shuffle & 89.67 & 99.48 & 0.89 & 86.35 & 99.14 & 443.7\\
+\bottomrule\end{tabular}}}
+Jersey uses template association and interpolation. Raw adds refinement and the network to that baseline. Linear uses full tracking without refinement or learning. Camera adds refinement alone. Independent uses the graph without camera updates. Alternate uses a single update. Rate25 is the prespecified full system. Noflow removes optical flow. Shuffle perturbs the defensive inputs. Live holds the latest accepted measurement and lag allows interpolation with a future endpoint within half a second. Neither uses the offline graph or camera smoothing.
+
+Three passes repaired no complete possessions relative to independent calibration and damaged two. Removing flow reduced continuity to 91.83 percent. The graph improved on linear interpolation, but denser timing already recovered most possessions. Attribution between blur, court calibration and tactical differences requires additional controlled interventions.
+\clearpage
+\section{Sampling uncertainty and basketball consequences}
+All 1,200 rosters contributed 96,000 withheld points. The integrated arm recovered 1,122 pairs, 224 of 249 rotations and 419 of 456 pairs coming within three feet on the evaluation grid. Relative to XXV on N, 724 failures became successes and four successes became failures. The 60.00 point gain has a paired 95 percent percentile interval of 57.17 to 62.75 points using 5,000 roster bootstrap draws with seed 41. This exceeds the two-point design margin. With binary paired differences bounded by one in magnitude, the worst-case normal 95 percent half-width at this size is about 5.66 points. Small ablation differences remain exploratory.
+
+The primary gain combines more purchases with changes to the algorithms. At the same two Hz the new model gained 21.58 points. On 200 marker-free rosters the frozen detector had zero complete pairs, versus 44 percent for the new two Hz system and 91 percent at 25 Hz. Camera difficulty is deterministic by roster index. These subsets cannot establish transfer to actual broadcasts.
+
+Five Hz reached 1,005 successes. Its marginal 95 percent intervals were 81.58 to 85.83 percent whole, 99.04 to 99.32 named and 0.96 to 1.17 feet. The corresponding intervals at 25 Hz were 92.08 to 94.83, 99.54 to 99.77 and 0.61 to 0.98. Targets were above 75 and 97 percent and below two feet respectively. We did not test rates between two and five. These are descriptive intervals conditional on fixed models. No subgroup, schedule or component is a further confirmatory test.
+
+At 25 Hz the point error's 95th percentile was 0.77 feet, but the corresponding percentile of possession maxima was 5.78 feet. Nominal 90 percent marginal coordinate intervals covered 97.13 percent at mean width 1.21 feet. They appear conservative on average. The tracker recorded 31,376 target returns following a miss and 33,055 candidate times with both targets missing. At this rate 99.38 percent of accepted target detections matched the nearest correct name within two feet. Nearest-player diagnostics can fail at crossings.
+
+CPU entries combine per-frame process measurements for purchased frames with downstream compute. They exclude rendering and most disk access. XXV includes a separate read pass. Cost estimates from shared caches are not end-to-end latency. Five Hz consumed about 83 CPU seconds compared with 443 at 25 Hz. Use five Hz for the next cost control. Test whether a causal model can reduce the large live deficit before real-time use.
+\clearpage
+\section{Reproduction and limits}
+The study register records commands, environment, sealed inputs, run ledger and individual predictions. Labels enter training on M and scoring on N. The camera prior is specific to the renderer. Player sprites, team colors, fixed roster digits, exact starting locations and deterministic ball transfers simplify recognition. No private video or provider data entered training or evaluation. These results cannot clear official gates. Keep V17 as the historical video reference.
+\begin{thebibliography}{9}
+\bibitem{l} Databall. Foundations XXIV, local study 053, 2026.
+\bibitem{m} Databall. Foundations XXV, local study 054, 2026.
+\end{thebibliography}
+\appendix\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.59\linewidth]{forest.pdf}\\[3pt]
+\includegraphics[width=.59\linewidth]{diagnostic.pdf}
+\caption{At 4.06 seconds, the largest named-hit gain and the first rotation. The upper left image illustrates the withheld instant after scoring. The other panels show the historical estimate, integrated estimate and truth. Films also include the largest loss and the second rotation.}
+\end{figure}
+\end{document}

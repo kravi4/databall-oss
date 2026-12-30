@@ -1,0 +1,157 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{50}{Named players and possession recovery}{Databall Research Foundations XXI --- Persistent Player Identity, Hierarchical Defensive Intelligence and Continuous Possession Recovery}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+Eight preceding observations raised two-player named accuracy from 45.23\% to 84.44\% on 120 synthetic windows. A simple distance rule tied the learned ranker. Only 48 plays remained correct throughout. Without history, the integrated model had the lowest RMSE among the four primary systems on 1,200 windows but lost 53 complete plays against Sprint 20. Two of six criteria passed. We preserve all controls.
+\end{abstract}
+\section{Can a tactical analyst trust the player name?}
+On exposed H we reproduced Sprint 20 at 3.927 feet RMSE, 49.08\% continuous accuracy and 13.00\% rotation continuity. Two-player IDF1 was 83.80\%, while only 51.07\% of points matched the original names \cite{xx}. A plausible path assigned to the wrong player can reverse an analyst's interpretation of a defensive switch.
+
+\exhibit{Single-player RMSE in feet and continuity H in percent}{{\footnotesize\begin{tabular}{lrrrrrrrrr}\toprule Panel & N & 17 ft & 17 H & 19 ft & 19 H & 20 ft & 20 H & 21 ft & 21 H\\\midrule
+original & 1200 & 3.750 & 17.08 & 7.460 & 1.50 & 3.753 & 18.42 & 3.785 & 15.92\\
+transfer & 600 & 2.303 & 79.83 & 3.645 & 44.33 & 2.292 & 79.50 & 3.473 & 55.00\\
+zone & 300 & 4.636 & 14.67 & 6.057 & 4.33 & 4.653 & 14.67 & 4.953 & 5.33\\
+hard & 400 & 7.947 & 0.75 & 9.218 & 0.00 & 7.924 & 0.75 & 7.918 & 0.75\\
+follow & 1200 & 3.669 & 17.58 & 7.420 & 1.33 & 3.678 & 18.08 & 3.704 & 17.00\\
+I & 1200 & 5.154 & 32.92 & 5.744 & 44.83 & 5.156 & 42.83 & 5.048 & 38.42\\
+\bottomrule\end{tabular}}}
+
+The first five panels use earlier cached controls with identical masks. Only I is new. Against XX the transfer loss was 24.50 percentage points. Even the best cold continuity on I was 44.83\% from XIX. No real-game or historical acquisition records enter this experiment. Earlier video estimators require different information.
+
+\clearpage
+\section{A. Population and protocol}
+Seeds 221000 through 222199 define 1,200 unique synthetic rosters with stable names, role preferences, initial spacing, individual speed limits, inertia and preferred opponents. Each roster supplies three earlier 40-tick encounters, an eight-tick prelude and a 40-tick query at five hertz. The four encounters share attributes, so we resample at roster level. No roster crosses development and evaluation. We hashed arrays, name maps, masks, code and design before fitting. Repeat generation, speed, bounds and uniqueness passed. The same investigator designed both sides. Recurring formations and preferred matchups can make identity easier than in real games.
+
+Attackers follow staggered moving goals with a sinusoidal fake and a crossing pair. Velocity follows $v_{t+1}=C_s(\rho v_t+.28(g_t-p_t))$, where $C_s$ caps step length at individual speed $s$. Defenders use coefficient .34, pursuing a rimward offset from their assignment. Balanced calls create switches, traps, two successive cyclic rotations and help, followed by recovery. A scripted ball jumps between carriers. This tests changes of responsibility without estimating biomechanics or actual play calls.
+
+\textbf{Two distinct decisions.} The cold test erases one player throughout each query. For Euclidean error $e_{it}$ in feet, let $u_i=\sum_t e_{it}^2/40$, $R=\sqrt{\bar u}$ and $H$ average $\ind\{\max_t e_{it}\le5\}$. A six-foot miss loses a complete play. Require $R<2.5$, $H>.65$ and $H>.50$ among 300 rotation plays. Maximum drift over 1,000 independent development relabelings must stay below .001 feet. Observed drift was .000197.
+
+The first 120 rosters also lose one through five teammates for the entire query. With two missing and the preceding eight frames, require
+\[
+ N=\frac{1}{120\cdot40\cdot2}\sum_{i,t,j}
+ \ind\{\|\hat p_{itj}-p_{itj}\|\le5\}>.75
+\]
+using the original identity $j$, and IDF1 above .85. IDF1 first matches valid pairs per frame then finds a global track mapping maximizing agreements. The equal counts of predicted and true points make its denominator the number of player ticks. It can fall below $N$ when close players exchange frame-level matches. All six conditions must hold jointly. The information sets are fixed separately. A memory-assisted estimate cannot claim a cold-start win.
+
+\clearpage
+\section{B and E. Memory and hypothesis selection}
+Construct a role descriptor from coordinate means and dispersions, mean speed and mean acceleration magnitude. A shared nonlinear scorer embeds these differences along with separation from visible teammates, initial motion compatibility, spacing and earlier matchup distances. Earlier possessions are concatenated, so boundary jumps enter their velocity summaries. A trainable score for each candidate pairing allows comparison without treating numeric identifiers as features.
+
+For each permutation $\pi$ of five opponent paths define
+\[
+ P(\pi\mid O)=\frac{\exp\{\sum_i s_\theta(\pi(i),i)\}}
+ {\sum_\sigma\exp\{\sum_i s_\theta(\sigma(i),i)\}} .
+\]
+For development, use 600 B training windows with histories and 600 exposed H windows with their first eight ticks as anchors and repeated terminal frames to retain length. Form 12,000 examples by changing memory availability and the number of erasures. Minimize cross entropy to target permutation weights proportional to $\exp(-D/3)$ where $D$ sums mean distances and three times miss frequency across pairings. Use three seeds, five epochs of AdamW at .01. Average scores before normalization. Keep eight assignments, shift opponent paths three feet relative to the rim, decay endpoint residuals over three ticks and project spacing, speed and bounds. Several permutations can encode the same hidden path. Enumeration scales factorially.
+
+\exhibit{Original-name hits within five feet, percent}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Players & Cold & Pre & Earlier & Both & Wrong & Swap & Rule & XX\\\midrule
+1 & 82.54 & 83.19 & 82.54 & 82.58 & 82.00 & 83.19 & 83.19 & 81.13\\
+2 & 45.23 & 84.44 & 83.94 & 84.14 & 50.61 & 6.84 & 84.44 & 51.24\\
+3 & 35.53 & 83.58 & 83.16 & 83.38 & 35.18 & 32.69 & 83.47 & 29.24\\
+4 & 22.77 & 83.21 & 82.95 & 83.21 & 28.49 & 6.32 & 83.27 & 22.73\\
+5 & 19.57 & 82.93 & 82.70 & 82.93 & 24.14 & 21.48 & 82.67 & 19.57\\
+\bottomrule\end{tabular}}}
+
+Pre uses eight preceding frames. Earlier uses three prior plays. Wrong shifts entire histories across rosters. Swap reverses missing identities in the prelude. Rule uses visible mean distances and the anchor distance. XX uses frozen cold reconstruction. Cold random tie ordering cannot resolve exchangeable names. Shuffling may accidentally improve a particular cold comparison.
+
+\exhibit{Preceding frames. R in feet, other columns in percent}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Players & R & Strict & IDF1 & Oracle & Regret\\\midrule
+1 & 6.346 & 57.50 & 83.19 & 83.31 & 0.12\\
+2 & 5.989 & 40.00 & 83.72 & 84.44 & 0.00\\
+3 & 6.172 & 23.33 & 82.16 & 83.58 & 0.00\\
+4 & 6.204 & 10.83 & 81.05 & 83.36 & 0.15\\
+5 & 6.284 & 1.67 & 80.38 & 82.93 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Strict requires every hidden player correct throughout. Oracle selects by hindsight named hits within the retained set. Regret subtracts the deployed hit rate. At two losses the cold oracle reached 84.27\%, yet with preceding frames no retained alternative improved the average. Rule and learner tied on each of 120 two-player cases. No two-player rotation window survived with the prelude.
+
+\clearpage
+\section{C and D. Team dynamics and unmatched assignments}
+Initialize the player-edge GRU from XX. A second GRU consumes six event logits, mean row confidence and maximum opponent load. Team logits then condition an unmatched head for each defender. We train on 800 exposed H cases for six epochs at .008 with assignment log loss, class-balanced event cross entropy and binary null loss with positive weight 25. On another 150 H windows fit a sigmoid slope and intercept to the null logit by unweighted log loss. Scale the five remaining probabilities to sum to one minus null probability. Evaluate against withheld simulated labels. The model has no supervision from I.
+
+\exhibit{Matched tactical calls, 300 plays each}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Action & 17 R & 17 H & 19 R & 19 H & 20 R & 20 H & 21 R & 21 H\\\midrule
+Switch & 4.193 & 37.67 & 5.333 & 47.67 & 4.274 & 49.00 & 4.088 & 45.00\\
+Trap & 5.594 & 39.67 & 5.137 & 61.67 & 5.301 & 54.67 & 5.460 & 46.33\\
+Rotate & 5.996 & 2.33 & 7.834 & 1.00 & 6.504 & 1.33 & 5.996 & 2.33\\
+Help & 4.627 & 52.00 & 3.972 & 69.00 & 4.205 & 66.33 & 4.411 & 60.00\\
+\bottomrule\end{tabular}}}
+
+Assignment accuracy was 79.53\%, multiclass Brier loss .263 and confidence calibration error .016. Brier sums squared probability errors against one-hot truth. Calibration averages weighted absolute confidence versus accuracy differences in ten equal-width bins. Null precision was 21.05\% and recall 1.24\%, with 180 false null calls. Small overall calibration error hides the rare-class failure. Trap recall was 1.47\% and help recall 3.66\%. The detector missed most double teams and help calls.
+
+Macro F1 averaged .464 across six states. Rotation recall was 81.45\%. Only seven rotation plays survived in the cold primary. Of 3,600 tactical boundaries, 68.44\% had an alarm within two ticks. Mean nearest distance was .410 seconds, coding no alarm as eight seconds. There were 4,167 alarms and no one-to-one matching requirement. For 6,900 individual assignment changes the corresponding hit rate was 51.09\%. Recognition alone did not recover intermediate player locations.
+
+\textbf{Information tests.} Random replacement of future motion left the causal and true five-tick development prefixes unchanged. The offline estimate changed. We limited lookahead to the first temporal stage in the lag test. The deployed comparison uses the entire query, including both early and late anchor evidence. Hidden coordinates were replaced before feature construction. No target-derived position or activity label entered routing at inference.
+\clearpage
+\section{F. Optimizing uninterrupted recovery}
+Fit the router on the final 250 H cases. A standardized 15-feature vector includes observable speeds, expert disagreement, rotation and null probabilities and anchor confidence. A hidden layer with 16 units outputs weights over frozen XVII, XIX, XX and an opponent anchor derived from early and late vacancy mass. C adjusts this anchor toward local geometry or XVII during rotations. D mixes in XIX using null probability and excess assignment load. Average three seed weights, then project to feasible speed. The final mean weights were 79.65, 7.29, 4.47 and 8.60 percent respectively.
+
+For mean squared distance $u$, closest visible teammate distance $d$ from a prediction and maximum frame error $m$, minimize
+\[
+ \bar u+\overline{\tfrac12\log\sum_t\exp(2e_t)}
+ +.1\operatorname{CVaR}_{.9}(u)
+ +\overline{\operatorname{softplus}(e-d+1)}
+ +12\overline{\sigma(2(m-5))}.
+\]
+The second term upper bounds $m$ within $\log(40)/2$ feet. The top 25 of 250 episode losses estimate tail risk. The fourth term penalizes estimates closer to another player than their own label. The last term approximates whole-play failure. Coefficients absorb units. Train 60 full-batch AdamW steps at .015. Averaging can reduce square loss yet place a path between two plausible cuts.
+
+\exhibit{I ablations. H and breaches in percent, distances in feet}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & R & H & Tail & Fixed & ADE & FDE & Breaches\\\midrule
+none & 6.354 & 52.17 & 14.375 & 10.838 & 3.371 & 1.014 & 0.00\\
+F & 5.072 & 38.25 & 10.401 & 10.372 & 3.418 & 1.836 & 0.00\\
+C & 6.003 & 52.17 & 13.644 & 10.530 & 3.224 & 1.014 & 0.00\\
+CF & 5.059 & 37.83 & 10.362 & 10.345 & 3.434 & 1.872 & 0.00\\
+D & 6.077 & 51.33 & 13.545 & 10.584 & 3.326 & 1.035 & 0.00\\
+DF & 5.058 & 38.83 & 10.381 & 10.346 & 3.409 & 1.828 & 0.00\\
+CD & 5.829 & 51.42 & 13.046 & 10.380 & 3.222 & 1.035 & 0.00\\
+all & 5.048 & 38.42 & 10.349 & 10.322 & 3.426 & 1.864 & 0.00\\
+prior & 5.154 & 32.92 & 10.339 & 10.339 & 3.661 & 2.079 & 0.00\\
+old & 5.744 & 44.83 & 12.148 & 10.660 & 3.719 & 1.866 & 0.00\\
+xx & 5.156 & 42.83 & 10.775 & 10.606 & 3.392 & 1.680 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Prior, old and xx denote XVII, XIX and XX. None is the anchor alone. The letters enable C, D and routing F with fixed fitted parameters. B and E are tested on the separate named task. Tail roots mean $u$ among the worst 120 per system. Fixed uses XVII's hardest cases. ADE averages distances, FDE uses the last tick and breaches count speed or bounds violations. The unrouted anchor had higher continuity but considerably worse tail risk.
+\clearpage
+\section{Uncertainty and decision}
+We resampled whole rosters in 10,000 paired draws. The 95\% percentile interval for two-player preceding-frame accuracy was 81.33 to 87.34\%. Its improvement over cold ranged from 31.84 to 46.74 percentage points. This contrast changes available information. Relative to the distance rule the paired interval was exactly zero. With only 120 independent cases, worst-case marginal binary precision is approximately $1.96/(2\sqrt{120})=8.95$ percentage points, despite observing 9,600 correlated player ticks.
+
+Cold paired RMSE differences versus XVII, XIX and XX spanned $[-.129,-.082]$, $[-.850,-.538]$ and $[-.166,-.052]$ feet, respectively. Continuity differences were $[4.25,6.83]$, $[-8.42,-4.33]$ and $[-6.00,-2.83]$ percentage points. The absolute interval for R was 4.849 to 5.244 feet and for H was 35.67 to 41.17\%. Intervals condition on one simulator and the fixed ensemble. No familywise claim or post-hoc promotion follows from exploratory comparisons.
+
+Only named accuracy and drift passed. Keep frozen controls and the simple identity anchor. Next test hypotheses with within-play counterpart changes, since reranking the present eight paths cannot repair the prelude oracle's misses.
+
+\appendix
+\section{Audit and limitations}
+Synthetic SportVU and Game Pulse records were reordered, normalized and aligned to preceding frames. A fixture clock advanced while coordinates reset. After correcting the constructed positions, both adapters returned identical hypotheses and rejected mismatched games, time gaps and duplicate identities. Real evaluation still requires written scope, resolved clocks and direction, a signed split and independent eligibility. No real data were processed.
+
+The register links commands, sealed hashes, private prediction digests and tests. Checkpoints use seeds 17, 27 and 41. The cold candidate menu took 2.97 seconds after constructing controls. Joint diagnostics took 12.67 seconds. All saved paths were reconciled to named scores. No publication or deployment is authorized.
+\begin{thebibliography}{9}
+\bibitem{xx} Databall. Research Foundations XX. Study 049, local working paper, 2026. Frozen controls also use studies 046 and 048.
+\end{thebibliography}
+\clearpage\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.67\linewidth]{forest.pdf}\\[5pt]
+\includegraphics[width=.67\linewidth]{diagnostic.pdf}
+\caption{First I query above and first familiar A query below at 4.4 seconds. Each line connects the reconstructed position to the erased target. Films additionally show the largest miss in each panel.}
+\end{figure}
+\end{document}

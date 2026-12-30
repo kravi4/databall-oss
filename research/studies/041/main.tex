@@ -1,0 +1,174 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{41}{Dynamic defensive intelligence}{Databall Research Foundations XII --- Dynamic Defensive Intelligence and Robust Basketball World Models}{Exploratory}
+\begin{abstract}
+How accurately can one reconstruct a basketball player who never appears in an eight-second window? On 1,200 synthetic possessions with shuffled lineups, our primary estimator reached 5.686 feet root mean squared error. The strongest frozen comparator reached 15.211. Only 2.53\% of possession and seed pairs stayed within five feet throughout. The five-foot error objective remains open for the primary system. Under simultaneous gaps, delayed observations and heavy camera cropping, recovery deteriorates.
+\end{abstract}
+
+\section{Question and prior evidence}
+Study 039 \cite{pilot} established synthetic reconstruction controls. Study 040 \cite{rel} showed that changing the assumed counterpart could more than double the error of a role model. We ask whether observable geometry can recover the missing player after independent roster permutations. A defender tracking a cutter may expose the cutter's location. A defender helping on the ball may instead draw the prediction away from the missing player.
+
+We compare seven interventions and a validation-selected route. The frozen decision requires invisible-player RMSE strictly below five feet and higher whole success than each historical system on the same new cases. Report both conditions even when only one holds. Results are synthetic engineering research. There are no NBA subjects, awards of production status, independent gate decisions or causal claims about roster changes.
+
+\section{G · Generator and partitions}
+We extend Study 040's bounded steering simulator on a $94\times50$ foot court with random changes of intent, delayed defensive recoveries, cuts behind a defender, repeated screens, traps and late three-player rotations. Each side has its own permutation. Scripted switches change who follows whom. Their start times are intended tactical changes, not visual contact labels. The ball travels in two planar passes without altitude. Physical cases are discretized at 5 Hz. We reject speeds over 18 feet per second for players or 70 for the ball, player acceleration over 32 feet per second squared, sampled player spacing below 1.5 feet and court exits.
+
+\clearpage
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Partition & Configurations & Accepted & Rejected draws\\\midrule
+Training & 40 & 6,000 & 10,793\\
+Validation & 8 & 1,200 & 6,383\\
+Primary test & 8 & 1,200 & 7,066\\\bottomrule
+\end{tabular}
+\end{center}
+The three panels begin at seeds 1,100,000, 2,200,000 and 3,300,000. Configuration groups do not overlap. Test adds late cuts and defensive rotations. There are 92,400 distinct exact track hashes. Similar plays can share templates. At test time 85.5\% of draws were rejected, so the sample describes feasible draws under these checks. No accepted case was dropped. We assess legacy panels separately.
+
+\section{A · Inferring assignments}
+For each defender score five attackers using distance, distance to projected position, relative velocity, two distances to the ball, proximity of another attacker and lagged defender displacement. A shared twelve-unit network adds a correction to negative distance divided by three. A sixth logit permits leaving the assignment for help, trapping or losing coverage. With logits $z$ and frame $t$ the differentiable rule is
+\[
+ P_t=\operatorname{softmax}(z_t+1.4\operatorname{softmax}(z_{t-1})).
+\]
+Repeat the first frame at the left boundary. Fit cross-entropy on training labels only. Each row sums to one. Multiple defenders may cover one player. For a missing defender, look for an attacker with little assigned mass. For a missing attacker, use the counterpart's unmatched probability. Combine with distance from the nearest available player on the missing side. No simulator assignment goes to the reconstructor.
+
+On fully observed test frames the three fits attained 78.2--78.5\% accuracy. The script had 7,159 ordinary switches. Models called 18,810--20,162. Only 2,464--2,541 scripted changes had the same defender and ordered assignment change within five ticks. Median matched delay in absolute value was 0.4 seconds. This local matching can reuse an event. Unmatched recall was at most 0.05\%. Grouping help with broken coverage limits interpretation. We used the first assignment seed across reconstruction runs, so their spread excludes variation in that module.
+
+\clearpage
+\section{B and C · Equivariance and anchoring}
+Replace positional correspondence with shared message weights over visible players. For opposite player $j$, let $d_j$ be distance to the nearest visible player on the missing side, capped at 18 feet. Weight by $\exp(d_j/2)$ for spatial separation alone. With unclaimed mass $u_j$, use weights proportional to $\max(u_j,10^{-4})^{1.4}\exp(d_j/4)$. If no counterpart is visible use the basic anchor. The attack axis uses the observed first 30 frames, appropriate only for offline recovery or the fixed 30-frame forecast prefix. A shorter live horizon would need its own estimator.
+
+For a permutation $P$ within either team, pairwise features permute with the players. Normalized sums are invariant to reordering neighbors. Moving the target query with its identity therefore gives $f(PX)=Pf(X)$ up to arithmetic error. Independent team permutation tests yielded at most 0.000027 feet difference. A fixed role correspondence is present only in designated ablations and earlier controls.
+
+Let $b$ be interpolation, endpoint carry or the visible centroid for an absent track. The model normalizes offsets by 15 feet. Six softmax weights combine a prior observation, velocity extrapolation capped at 0.8 seconds, visible teammate centroid, two relational summaries and a learned offset. The weights are nonnegative and sum to one. Candidate values can coincide in an ablation. The decoder adds branch residuals. The effect of removing C measures the convex combination relative to using the spatial head alone.
+
+\section{D · Forward and reverse smoothing}
+Three paths share a softmax over branch logits averaged over the window and across missing queries. Each branch has a positive scale floor of 0.6 feet. Let $a_t$ be a branch proposal. On gaps set $s_t=0.55a_t+0.45s_{t-1}$ and reset to direct observations when available. Repeat in reverse and average. Future sightings can revise earlier estimates in repair. No future observation enters forecasting. This is a fixed smoother, not exact posterior inference. A mixture likelihood over missing samples trains coherent within-query branches. Across-player branch alignment is imposed at inference and has no direct joint likelihood supervision.
+
+\clearpage
+\section{E · Latent dynamics and collapse}
+We adapt the latent prediction principle of V-JEPA 2 \cite{vj} to a small coordinate model. A shared encoder maps 20 channels to 16 via 24 hidden units. A predictor combines the frame, five-tick local average and window mean. The moving teacher receives clean target coordinates with the missing flag reset and retains context features. Update teacher parameters by $0.99\bar\theta+0.01\theta$ after each student step. For pooling scales 1, 5 and 40 ticks, average squared distances between unit-normalized student and detached teacher embeddings.
+
+The basic loss is coordinate MSE divided by 225 on hidden samples plus 0.02 times mean absolute tick-to-tick change in residuals scaled by 15 feet. D adds 0.05 times negative log mixture likelihood per hidden tick up to a constant. For covariance $S$ of the centered 16-dimensional predicted embeddings, E adds
+\[
+ .035L_{\rm latent}+.2\operatorname{mean}_j[.4-\sqrt{S_{jj}+10^{-5}}]_+
+ +.012\|S-\operatorname{diag}(S)\|_F^2/16.
+\]
+Variance discourages constant outputs and the covariance term discourages redundant channels. We inspect effective rank $\exp(-\sum p_j\log p_j)$ using normalized squared singular values. The three full-model validation ranks were 2.34, 2.91 and 3.11, above two but far below 16. Removing E slightly improved primary RMSE. The intervention bundles the teacher and regularizers, so their separate contributions are unresolved.
+
+\section{F · Specialists and compute}
+Train separate offline and fixed-prefix decoders. The pooled alternative mixes repairs with ten-frame suffix forecasts. For each task choose minimum validation MSE among the specialist, anchor, persistence, Sprint 10, Sprint 11 and prior D. Both specialists won. The forecast predicts every suffix point from the 30-frame prefix, with no online updates. Perturbing the hidden future left predictions identical. On new forecast cases the specialist reached 6.606 feet against 7.529 pooled and 7.481 frozen Sprint 10. Whole success was 0.86\%.
+
+The 63 compact runs cover 20 variants and one forecasting specialist with seeds 17, 27 and 41. Each uses 5,000 examples for three epochs of 32 batches with AdamW at 0.005 and gradient clipping at one. G changes the training source for these matched fits. The assignment module and expanded refits use all 6,000. Refits retain earlier recipes and differ in compute. The full comparison is conditional on the shared assignment model.
+
+\clearpage
+\section{One player hidden for the entire possession}
+{\small\begin{tabular}{lrrrrrrr}\toprule Model & RMSE & ADE & FDE & Hit & Whole & Viol. & First\\\midrule
+anchor & 15.213 & 13.789 & 15.623 & 8.85 & 0.00 & 0.00 & 0.00\\
+linear & 28.331 & 27.132 & 31.831 & 0.82 & 0.00 & 0.00 & 0.01\\
+hold & 28.331 & 27.132 & 31.831 & 0.82 & 0.00 & 0.00 & 0.01\\
+CV & 28.331 & 27.132 & 31.831 & 0.82 & 0.00 & 0.00 & 0.01\\
+filter & 28.331 & 27.132 & 31.831 & 0.82 & 0.00 & 0.00 & 0.01\\
+smooth & 28.331 & 27.132 & 31.831 & 0.82 & 0.00 & 0.00 & 0.01\\
+Sprint 10 & 15.211 & 13.792 & 15.614 & 8.70 & 0.00 & 0.08 & 0.00\\
+Sprint 11 & 17.687 & 15.546 & 17.504 & 10.40 & 0.00 & 3.19 & 0.15\\
+Prior D & 18.437 & 15.927 & 17.641 & 13.75 & 0.00 & 4.17 & 0.22\\
+Refit 10 & 15.811 & 14.419 & 15.848 & 8.23 & 0.00 & 4.22 & 0.01\\
+Refit 11 & 15.256 & 13.781 & 15.521 & 9.71 & 0.00 & 0.35 & 0.01\\
+Refit D & 15.222 & 13.842 & 15.599 & 8.96 & 0.00 & 0.30 & 0.01\\
+base & 16.792 & 14.182 & 15.823 & 19.39 & 0.19 & 0.45 & 0.58\\
+A & 16.982 & 14.310 & 15.871 & 19.70 & 0.19 & 0.37 & 0.65\\
+B & 6.793 & 5.529 & 7.025 & 54.21 & 0.89 & 2.77 & 1.94\\
+C & 16.848 & 14.246 & 15.706 & 20.11 & 0.19 & 0.37 & 0.64\\
+D & 17.265 & 14.599 & 16.277 & 19.54 & 0.17 & 0.06 & 0.65\\
+E & 16.770 & 14.167 & 15.838 & 19.51 & 0.19 & 0.40 & 0.57\\
+F & 16.696 & 14.100 & 15.740 & 19.26 & 0.19 & 0.45 & 0.59\\
+G & 6.583 & 5.212 & 6.012 & 59.13 & 0.61 & 5.50 & 1.91\\
+AB & 6.386 & 5.198 & 6.605 & 57.96 & 1.44 & 2.24 & 2.17\\
+ABC & 6.892 & 5.271 & 6.606 & 59.33 & 1.19 & 4.57 & 2.02\\
+ABCD & 6.090 & 4.778 & 5.765 & 63.60 & 2.42 & 3.18 & 2.40\\
+ABCDE & 6.134 & 4.927 & 5.959 & 61.02 & 1.50 & 3.76 & 2.20\\
+ABCDEF & 5.804 & 4.535 & 5.260 & 66.14 & 1.72 & 4.39 & 2.38\\
+All seven & 5.686 & 4.285 & 4.730 & 69.20 & 2.53 & 5.08 & 2.35\\
+BCDEFG & 6.473 & 4.972 & 5.941 & 61.40 & 0.83 & 5.90 & 2.21\\
+ACDEFG & 5.734 & 4.208 & 4.209 & 71.20 & 3.33 & 6.26 & 2.50\\
+ABDEFG & 5.830 & 4.539 & 5.215 & 65.97 & 2.97 & 2.08 & 2.65\\
+ABCEFG & 6.048 & 4.609 & 5.206 & 65.77 & 0.97 & 10.33 & 2.22\\
+ABCDFG & 5.673 & 4.298 & 4.957 & 68.90 & 2.67 & 4.95 & 2.49\\
+ABCDEG & 5.831 & 4.375 & 4.640 & 69.02 & 3.22 & 5.61 & 2.39\\
+\bottomrule\end{tabular}}
+
+Distances are feet. Hit, Whole and Viol. are percentages. First is mean seconds to first failure, censored at eight. Letters indicate included components. All seven denotes the full model. Prior D is the Sprint 11 role estimator. Refit models use the new training population. A bare model still has the unmasked anchor features and a fixed counterpart. The F intervention controls training mix. Removing B reintroduces the fixed slot. Simpler controls revert to midcourt without a sighting. Each error statistic includes every attempted prediction.
+\clearpage
+\section{Accuracy and uncertainty}
+\plot{forest}{First fresh test play at 4.4 seconds. Red rings denote inferred points and lines show errors. Models use seed 17.}
+For every possession compute mean squared Euclidean distance on hidden samples. Average across possessions and fitted seeds before the square root. ADE averages distance and FDE averages the last hidden error per affected entity. A hit requires distance at most five feet. Whole requires every hidden sample to hit. A single six-foot miss can invalidate 39 successes. Violations count hidden positions beyond court limits or arriving faster than the speed cap with 0.01 feet per second tolerance. Collision and outgoing-step errors are excluded.
+
+Resample paired possession indices 10,000 times retaining the seed block. Against frozen Sprint 10, the RMSE change was $-9.52$ feet with a 95\% percentile interval of $[-9.76,-9.29]$. Whole success increased 2.53 percentage points with interval $[1.83,3.31]$. Of 1,200 cases, 55 passed for at least one seed and 14 for all three. The first failure occurred after 2.35 seconds on average. The intervals condition on eight related play configurations. No multiplicity-adjusted claim follows from the secondary diagnostics. No probability of NBA success is estimable.
+
+\clearpage
+\section{Failure modes and retention}
+\plot{diagnostic}{Interior gap from frames 8 through 31. Both sides of the gap provide evidence.}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Population & Sprint 10 & Sprint 12 & Whole, Sprint 12 (\%)\\\midrule
+Prior 1,000 invisible cases &14.543&5.304&8.97\\
+Original 64 mixed cases &10.471&12.734&0.00\\
+Interior gap &7.633&5.378&9.06\\
+Two missing tracks &12.959&7.847&0.11\\
+Defender observations delayed 0.4 s &15.276&7.741&0.33\\\bottomrule
+\end{tabular}
+\end{center}
+The retained 64 cases combine missing identities, camera masks and other corruptions. Their original fully invisible component measured 17.557 feet for Sprint 10. On this older mixed regime retain the simpler role model at 8.931 feet for diagnosis. Stable performance under relabeling does not establish that the method correctly identifies a switched assignment. The absence of two tracks removes a cue the single-player estimator needs.
+
+For each seed, calibrate the maximum absolute standardized coordinate residual on validation at the empirical 90th percentile. Nominal 90\% bands covered 91.14\% of full test paths at a mean width of 34.34 feet. These bands are too wide to certify five-foot recovery. The mixture mean beats the most probable branch at 5.741 feet. Even choosing a branch with truth reached only 5.452. Energy score was 3.87 feet, averaging twelve draws of $\|X-y\|-\|X-X'\|/2$ with path distances divided by the square root of the number of missing ticks.
+
+\clearpage\section{Follow-up experiment on complete disappearance}
+After scoring the primary study we froze a separate test of whether a fully missing player can be reconstructed from motion across the entire window. We drew 1,200 new cases starting at seed 4400000 from the same held-out tactical families. This is a new sample from a familiar simulator. It cannot supply independent confirmation of generalization to different basketball dynamics.
+
+For each opponent $j$, encode twenty channels of observable geometry and motion, including sorted distances to teammates of the missing player. Shared residual temporal convolutions with kernel size three and dilations $1,2,4,8$ provide a local receptive field of $1+2(1+2+4+8)=31$ ticks. Pool across players and time for context. Predict scores $s$ and displacements $d$ to obtain
+\[
+ \hat p_t=\sum_{j=1}^{5}\frac{\exp s_{jt}}{\sum_k\exp s_{kt}}(p_{jt}+d_{jt}).
+\]
+Weights describe predictive usefulness. They cannot identify a tactical assignment without further validation. Six AdamW epochs at 0.003 with batches of 128 use one erased player per training case, coordinate MSE divided by 100 and a 0.01 penalty on absolute changes in residuals. The optimizer sees no evaluation labels.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Model & RMSE & ADE & FDE & Hit (\%) & Whole (\%)\\\midrule
+Sprint 10 &15.271&13.853&15.598&9.43&0\\
+Sprint 11 &17.730&15.574&17.680&10.59&0\\
+Motion prior &18.483&15.931&17.879&13.58&0\\
+Integrated &5.712&4.314&4.796&69.11&2.67\\
+Temporal &3.597&2.663&3.021&86.09&15.61\\\bottomrule
+\end{tabular}
+\end{center}
+Seed errors were 3.522, 3.643 and 3.623 feet. Paired 95\% bootstrap intervals against integration were $[-2.246,-1.984]$ feet and $[11.25,14.75]$ percentage points. The censored first miss averaged 5.03 seconds versus 2.34. Violation rates were 3.71\% versus 5.13\%. Of 1,200 cases, 283 succeeded for at least one seed and 96 for all three. Most still fail. Next test the method on weaker defensive coupling and two missing players before choosing a route.
+
+\paragraph{Reproduction.} Follow the Study 041 register in \texttt{foundation/sprint12}. Compact training, historical refits, primary scoring and follow-up took 118.83, 48.36, 58.04 and 140.89 wall seconds respectively on local CPU. The register preserves failure logs and the two separate evaluation plans.
+\begin{thebibliography}{9}
+\bibitem{pilot} Databall. Synthetic basketball dynamics. Study 039.
+\bibitem{rel} Databall. Relational basketball world models. Study 040.
+\bibitem{vj} M. Assran et al. V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning. 2025. arXiv:2506.09985.
+\end{thebibliography}
+\end{document}

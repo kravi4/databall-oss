@@ -1,0 +1,247 @@
+[
+  {
+    "id": "bi-bi01a",
+    "title": "Historical events, controls and lineups",
+    "pages": 2
+  },
+  {
+    "id": "bi-bi01b",
+    "title": "Event recovery and shot attribution",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi01c",
+    "title": "Historical input release candidate",
+    "pages": 3
+  },
+  {
+    "id": "bi-bi10",
+    "title": "Recounting recorded attempts",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi11",
+    "title": "Reconciling attempt definitions",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi12",
+    "title": "What can we measure next?",
+    "pages": 3
+  },
+  {
+    "id": "bi-bi13",
+    "title": "Testing the evidence chain",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi14",
+    "title": "Who owns a shot?",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi15",
+    "title": "Activating a teammate contrast",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi16",
+    "title": "When a clock hides an exchange",
+    "pages": 4
+  },
+  {
+    "id": "bi-bi22",
+    "title": "Basketball intelligence program through collective offense",
+    "pages": 35
+  },
+  {
+    "id": "bi-boston",
+    "title": "Reading the scoreboard across a cut",
+    "pages": 3
+  },
+  {
+    "id": "bi-c10",
+    "title": "Which basketball observations stand on their own?",
+    "pages": 5
+  },
+  {
+    "id": "bi-c11",
+    "title": "Reconstruction and exploratory readiness",
+    "pages": 4
+  },
+  {
+    "id": "bi-c12",
+    "title": "Can pooling support lineup comparisons?",
+    "pages": 4
+  },
+  {
+    "id": "bi-c13",
+    "title": "How much comparison support survives?",
+    "pages": 5
+  },
+  {
+    "id": "bi-c14",
+    "title": "Continuous defensive environments",
+    "pages": 5
+  },
+  {
+    "id": "bi-c15",
+    "title": "When is a comparison credible?",
+    "pages": 5
+  },
+  {
+    "id": "bi-c3",
+    "title": "Possession reconstruction and reassessment",
+    "pages": 4
+  },
+  {
+    "id": "bi-c4",
+    "title": "Possession and player attribution",
+    "pages": 6
+  },
+  {
+    "id": "bi-c5",
+    "title": "Boundaries under incomplete evidence",
+    "pages": 6
+  },
+  {
+    "id": "bi-c6",
+    "title": "Possession semantics and attribution",
+    "pages": 5
+  },
+  {
+    "id": "bi-c7",
+    "title": "What a second event stream can recover",
+    "pages": 5
+  },
+  {
+    "id": "bi-c8",
+    "title": "Shot survival under uncertain possession",
+    "pages": 4
+  },
+  {
+    "id": "bi-c9",
+    "title": "Joint evidence checks",
+    "pages": 3
+  },
+  {
+    "id": "bi-paper",
+    "title": "Initial reconstruction design",
+    "pages": 20
+  },
+  {
+    "id": "bi-remediation",
+    "title": "Conflicting reconstruction evidence",
+    "pages": 5
+  },
+  {
+    "id": "bi-review01",
+    "title": "Independent reconstruction checks",
+    "pages": 3
+  },
+  {
+    "id": "bi-verification",
+    "title": "Verification before attribution",
+    "pages": 4
+  },
+  {
+    "id": "intelligence",
+    "title": "Mathematical framework for basketball intelligence",
+    "pages": 417
+  },
+  {
+    "id": "readiness",
+    "title": "Historical support for 26 measures",
+    "pages": 3
+  },
+  {
+    "id": "foundation-1",
+    "title": "Accountable trials and game files",
+    "pages": 3
+  },
+  {
+    "id": "foundation-2",
+    "title": "Event-sourced experiment management",
+    "pages": 2
+  },
+  {
+    "id": "foundation-3",
+    "title": "Dataset isolation and experiment planning",
+    "pages": 3
+  },
+  {
+    "id": "foundation-4",
+    "title": "Independent verification and automation",
+    "pages": 4
+  },
+  {
+    "id": "foundation-5",
+    "title": "Automated independent review",
+    "pages": 4
+  },
+  {
+    "id": "foundation-6",
+    "title": "Autonomous scientific review",
+    "pages": 4
+  },
+  {
+    "id": "foundation-7",
+    "title": "Independent reviewer isolation",
+    "pages": 4
+  },
+  {
+    "id": "foundation-8",
+    "title": "Data remediation and prospective evidence",
+    "pages": 4
+  },
+  {
+    "id": "foundation-9",
+    "title": "Operational independent review",
+    "pages": 4
+  },
+  {
+    "id": "metric-platform",
+    "title": "Metric definitions, provenance and serving",
+    "pages": 3
+  },
+  {
+    "id": "multi-agent",
+    "title": "When should a second researcher review a result?",
+    "pages": 51
+  },
+  {
+    "id": "recursive-research",
+    "title": "Learning which tracking experiment to run",
+    "pages": 33
+  },
+  {
+    "id": "veteran-fit",
+    "title": "Estimating player–team fit in the NBA",
+    "pages": 111
+  },
+  {
+    "id": "research-engine",
+    "title": "Learning from a failed basketball possession",
+    "pages": 45
+  },
+  {
+    "id": "player-value",
+    "title": "The science of player value · combined reader",
+    "pages": 203
+  },
+  {
+    "id": "science",
+    "title": "The science of player value · methods",
+    "pages": 118
+  },
+  {
+    "id": "specification",
+    "title": "Player value in context · mathematical specification",
+    "pages": 45
+  },
+  {
+    "id": "world-model",
+    "title": "Recovering possessions from broadcasts",
+    "pages": 65
+  }
+]

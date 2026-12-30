@@ -1,0 +1,1084 @@
+{
+ "entities": [
+  {
+   "domain": "competition",
+   "key": "league_id",
+   "name": "league",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "season_id",
+   "name": "season",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "competition_id",
+   "name": "competition",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "game_id",
+   "name": "game",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "period_id",
+   "name": "period",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "clock_interval_id",
+   "name": "clock_interval",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "stint_id",
+   "name": "stint",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "possession_id",
+   "name": "possession",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "control_id",
+   "name": "control",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "competition",
+   "key": "phase_id",
+   "name": "phase",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "player_id",
+   "name": "player",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "team_id",
+   "name": "team",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "lineup_id",
+   "name": "lineup",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "coach_id",
+   "name": "coach",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "role_id",
+   "name": "role",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "archetype_id",
+   "name": "archetype",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "matchup_id",
+   "name": "matchup",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "people",
+   "key": "assignment_id",
+   "name": "assignment",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "action_id",
+   "name": "action",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "subaction_id",
+   "name": "subaction",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "opportunity_id",
+   "name": "opportunity",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "decision_id",
+   "name": "decision",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "outcome_id",
+   "name": "outcome",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "advantage_id",
+   "name": "advantage",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "threat_id",
+   "name": "threat",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "response_id",
+   "name": "response",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "rotation_id",
+   "name": "rotation",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "coverage_id",
+   "name": "coverage",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "scheme_id",
+   "name": "scheme",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "process",
+   "key": "adjustment_id",
+   "name": "adjustment",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "space",
+   "key": "frame_id",
+   "name": "frame",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "space",
+   "key": "court_region_id",
+   "name": "court_region",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "space",
+   "key": "trajectory_id",
+   "name": "trajectory",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "space",
+   "key": "visibility_id",
+   "name": "visibility",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "space",
+   "key": "segment_id",
+   "name": "segment",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "injury_id",
+   "name": "injury",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "availability_id",
+   "name": "availability",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "contract_id",
+   "name": "contract",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "transaction_id",
+   "name": "transaction",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "roster_state_id",
+   "name": "roster_state",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "administrative",
+   "key": "scenario_id",
+   "name": "scenario",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "observation_id",
+   "name": "observation",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "reconstruction_id",
+   "name": "reconstruction",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "estimate_id",
+   "name": "estimate",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "counterfactual_id",
+   "name": "counterfactual",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "claim_id",
+   "name": "claim",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "review_id",
+   "name": "review",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "source_id",
+   "name": "source",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  },
+  {
+   "domain": "scientific",
+   "key": "revision_id",
+   "name": "revision",
+   "provenance": [
+    "source_id",
+    "revision",
+    "method",
+    "confidence",
+    "alternatives"
+   ],
+   "temporal": [
+    "effective_from",
+    "effective_until",
+    "known_from",
+    "known_until"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "pass_to",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "screen_for",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "defend",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "help_against",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "switch_onto",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "rotate_to",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "create_space",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "draw_attention",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "deny_access",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "enable_opportunity",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "transfer_advantage",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "enable",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "constrain",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  },
+  {
+   "from_type": "player or team",
+   "index": [
+    "game",
+    "start",
+    "end",
+    "source",
+    "hypothesis"
+   ],
+   "multiplicity": "many to many",
+   "name": "exploit",
+   "probability": "conditional posterior or null",
+   "to_type": "player, team or opportunity"
+  }
+ ]
+}

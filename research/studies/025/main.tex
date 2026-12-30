@@ -1,0 +1,551 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\renewcommand{\exhibit}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\textbf{#1}\par #2\end{minipage}\par}
+\study{25}{Measurement and transfer}{Measurement Science for Professional Basketball Intelligence. Clock Alignment, Tracking Uncertainty and Defensive Responsibility}{V12 / 4Z}
+\begin{abstract}
+We measure the effect of a local timing correction on cross-provider shot prediction. Among 23,844 later strict attempts the Brier change is $-0.000059$ with a game-block interval of $[-0.000231,0.000114]$. Soft defensive attention helps within the later provider yet loses across providers. In controlled ten-player matching, constant velocity achieves 96.6 percent individual accuracy at one step and only 18.4 percent perfect ten-player recovery at four steps. We examine why precise coordinates do not necessarily identify a defensive assignment.
+\end{abstract}
+\section{What a contest measures}
+A late closeout and a defensive breakdown can end with a defender four feet away. A time displacement of 0.20 seconds at twelve feet per second moves a player 2.4 feet. The difference between the two provider means in study 021 was 2.084 feet. The similarity in scale motivates a test. It does not establish clock error as the cause. The attacker also moves, and motion perpendicular to the line of separation contributes little to the first derivative of distance.
+
+We extend the spatial defense perspective of Franks et al. \cite{spatial} by asking whether an explicit measurement adjustment improves forecasts beyond the average distance to all defenders. Preserving identity and predicting the final shot are separate problems. The registered contrast concerns conversion. We also investigate controlled tracking errors, assignment ambiguity and statistical attenuation.
+\section{The population and the information clock}
+We use season ending years. The twelve regular seasons from 2015 through 2026 contain 14,439 games and 2,864,246 reconstructed possessions. The inherited strict arm contains 11,900 games and 2,358,126 possessions. The strict restriction removes observations judged less reliable under the parent reconstruction. Its changing membership can alter the mixture of opponents, availability and exposure. A difference between arms is a sensitivity diagnostic. We cannot treat it as randomized assignment to better data.
+
+\exhibit{Strict archive. The last three columns count historical matchup records and two novelty flags.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+season & games & possessions & matchups & unseen & novel\\ \midrule
+2015 & 1035 & 196442 & 52621 & 56161 & 11071\\
+2016 & 1046 & 202462 & 53467 & 48839 & 19004\\
+2017 & 1010 & 196872 & 51213 & 49586 & 11540\\
+2018 & 1016 & 199408 & 50937 & 56549 & 12107\\
+2019 & 1025 & 207032 & 52670 & 58452 & 10820\\
+2020 & 873 & 177101 & 46649 & 56685 & 22056\\
+2021 & 872 & 174634 & 43453 & 60906 & 24086\\
+2022 & 982 & 194600 & 49811 & 69015 & 11035\\
+2023 & 1019 & 204566 & 51769 & 67126 & 18852\\
+2024 & 1013 & 201702 & 50735 & 64923 & 14893\\
+2025 & 1017 & 203671 & 52323 & 71223 & 14314\\
+2026 & 992 & 199636 & 54627 & 75864 & 21343\\
+\bottomrule\end{tabular}\end{center}}
+An acquisition can enter a team panel, an individual production panel and several games. Conversely, many possessions never enter a relocation panel. We preserve the original units. Add rows across disjoint seasons of the same table only. Separate quality filters can affect historical features, outcomes or both. We retain the archived strict outcome subset for net rating.
+
+\subsection{Versioned evidence}
+We checked the eleven earlier research releases, the numbered library and the frozen V11 forecasts. The reconciliation ledger contains 232 comparisons, including recomputation of both losses in each of 99 V11 primary rows. This tests linked cases and arithmetic. Historical training jobs were not rerun for every generation. V1 through V4 use matched refits where the archive designates them. V5 uses its ensemble. Later releases supply their archived joint predictions on eligible rows.
+
+We use 2015--17 for initialization, point forecasts from 2018, distributions of acquisition value from 2019 and matched economic selection from 2020. Spatial observation is much narrower. Two providers contribute positions in different seasons. Reconstructed action histories have wider support. The analysis labels these two kinds of evidence separately.
+
+For decision time $c_i$, response availability $l_i$ and season $s_i$, the expanding residual learner uses
+\[
+ T_s=\{i:s_i<s,\ l_i<\min_{j:s_j=s} c_j\}.
+\]
+The player summaries freeze the previous June 1. The possession classifier uses one previous season. Pregame moving averages can use completed games within the current season. Each update requires the release timestamp of the record, not simply a smaller game identifier. All current-game possession classifications remain offline or conditional diagnostics. We never use those realized lineups as the current game's pregame forecast.
+
+\section{Paired inference and what would change a decision}
+For a reference $b_i$ and candidate $f_i$ define the weighted square loss, its root and signed change by
+\[
+ M(f)=\frac{\sum_i w_i(f_i-y_i)^2}{\sum_i w_i},\quad
+ L(f)=\sqrt{M(f)},\quad D=L(f)-L(b).
+\]
+Weights are inherited case or exposure weights and nonnegative. For a binary outcome use $M$ directly on probabilities. A negative $D$ favors the candidate. Report $1-L(f)/L(b)$ only when $L(b)>0$. The effective weighted sample size $(\sum w)^2/\sum w^2$ reflects unequal exposure but cannot correct dependence among players sharing a game.
+
+\exhibit{Registered contrasts. H1 uses shot Brier loss. H2 uses game margin RMSE in points. Limits describe the signed change and probabilities precede Holm correction.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+test & arm & n & control & score & low & high & p\\ \midrule
+H1 & full & 29097 & 0.23386 & 0.23383 & -0.00019 & 0.00012 & 0.44728\\
+H1 & strict & 23844 & 0.23410 & 0.23404 & -0.00023 & 0.00011 & 0.17524\\
+H2 & full & 10749 & 14.08130 & 13.97717 & -0.14755 & -0.05962 & 0.00781\\
+H2 & strict & 8809 & 14.21564 & 14.07856 & -0.17940 & -0.08976 & 0.00781\\
+\bottomrule\end{tabular}\end{center}}
+The two strict hypotheses form one family. H1 requires at least 0.001 Brier improvement, at most 0.005 additional absolute bias and no loss within the later provider. H2 requires at least 0.5 percent lower margin RMSE with no adverse full-history change. Both require paired limits below zero and Holm rejection at 0.05. H3 concerns ledger integrity and does not consume an additional predictive test. This plan preceded V12 scoring. It follows considerable earlier research on the same historical years. Confirmation still requires future evidence.
+
+\subsection{Two different weighting questions}
+Sample 10,000 bootstrap vectors of block counts. For each vector replace $w_i$ by $w_im_{b(i)}$, recompute both pooled losses and difference them. This preserves the larger influence of blocks with more cases. For the sign test use equal-block differences $d_j$. With $J$ exchangeable signs the two-sided probability is
+\[
+ 2^{-J}\sum_{\epsilon\in\{-1,1\}^J}
+ \ind\{|\epsilon^\top d|\geq|\mathbf{1}^\top d|\}.
+\]
+We enumerate seasons exactly. For the 450 strict held-out tracking games use 20,000 sampled sign vectors and a one-count correction. Sign symmetry is a modeling assumption. Games can share coaches, personnel and measurement artifacts. Seasons share careers and overlapping training sets. Neither resampling scheme estimates uncertainty across an unobserved population of providers.
+
+The approximate 80 percent detection scale is
+\[
+ (t_{.9875,J-1}+\Phi^{-1}(.8))\,s_d/\sqrt J,
+\]
+using the observed standard deviation $s_d$. This gives 0.000293 for H1 and 0.08844 points for H2. It is a planning approximation. With eight nonzero annual changes after one fallback the smallest two-sided probability is 0.0078125. H2 attained this value and adjusted to 0.015625. H1 adjusted to 0.17524. For the larger 108-comparison family, even nine nonzero annual differences cannot beat the first Holm cutoff of $0.05/108$. We preserve that family as exploratory evidence. These thresholds constrain claims regardless of the number of possessions inside each year.
+\section{A paired measurement model}
+Write $Y_{itd}=M_dX_i(t-\delta_d)+b_d+u_{gd}+\epsilon_{itd}$ for position in feet, clock offset in seconds and provider-specific linear, translational and game effects. Without a fixed reference coordinate system, an invertible transformation of every latent position can be absorbed by the provider matrices. A common anchor is essential. Court lines constrain coordinates. They cannot identify which player passed through a court location at a specific moment.
+
+For matched row coordinates $X,Y$ and diagonal weights $W$ normalized to sum one, minimize $\|W^{1/2}(XR+\mathbf1 b^\top-Y)\|_F^2$ for orthogonal $R$. Differentiating in $b$ gives $\bar y-\bar x R$ in row notation. After centering, maximize $\operatorname{tr}(R^\top X_c^\top WY_c)$. If the cross-product is $U\Lambda V^\top$, the optimizer is $UV^\top$. The implementation allows a reflection to test court orientation. We recovered a known synthetic transformation. There is no contemporaneous dual-provider fit here.
+
+\subsection{Trial alignment}
+SportVU supplied 22,277 linked attempts from 2016 and Game Pulse 29,097 from 2026. Require agreement on the ten players and the shooter. The inherited linkage chooses a frame 0.2 to 1.9 seconds before the event, with ball proximity below four feet and height at most ten. It needs another comparable frame 0.4 to 1.25 seconds earlier. Requiring both frames selects favorable observation conditions. The strict later set includes 450 games.
+
+Let $\ell$ be the measured lag. Estimate $v=(x-x^-)/\Delta t$ and correct each position by
+\[
+ x^*=x+v\,\operatorname{clip}(\ell-.85,-.20,.20).
+\]
+At lag 1.25 the procedure advances the location by only 0.20 seconds. At lag 0.75 it backtracks by 0.10. It changes all ten positions before computing gaps. A common translation cancels. The two fixed-shift alternatives move every frame by the same signed duration using individual velocities. These are retrospective perturbations because the eventual shooter is required.
+
+\section{Motion under missed observations}
+Use a half-second step $h$. Per axis let $z=(x,v,a)^\top$. Integrating acceleration gives the transition below. Integrating the outer product of $(u^2/2,u,1)$ from zero to $h$ yields the white-jerk covariance.
+\[
+ F=\begin{pmatrix}1&h&h^2/2\\0&1&h\\0&0&1\end{pmatrix},
+ Q=q\begin{pmatrix}
+ h^5/20&h^4/8&h^3/6\\h^4/8&h^3/3&h^2/2\\h^3/6&h^2/2&h
+ \end{pmatrix}.
+\]
+Use $q=36$ and stress values 4 and 144. Predict $m^-=Fm$ and $P^-=FPF^\top+Q$. For observation vector $H=(1,0,0)$ and unit measurement variance, innovation $e=y-Hm^-$ has variance $S=HP^-H^\top+1$. The gain $K=P^-H^\top/S$ gives update $m=m^-+Ke$ and $P=P^--KHP^-$. Suppress gain at missing values. A robust sensitivity increases $S$ by $\max(0,e^2/S-1)/4$. This heuristic has no fitted degrees of freedom. Smoothing adds the backward correction $P_t F^\top(P^-_{t+1})^{-1}(m^*_{t+1}-m^-_{t+1})$. Future frames make the resulting trajectory unsuitable for live evaluation.
+
+\exhibit{Controlled corruption. Average game errors in feet. Gap measures the two affected time steps across all tracks.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+model & mae & rmse & p95 & gap\\ \midrule
+fast & 2.09451 & 4.01683 & 7.74896 & 6.79747\\
+hold & 1.94814 & 3.48175 & 5.83273 & 4.20101\\
+jerk & 2.02938 & 3.65434 & 6.80642 & 5.66107\\
+linear & 1.74119 & 3.14290 & 2.95056 & 2.04774\\
+offline11 & 1.52442 & 2.30998 & 4.59001 & 2.22436\\
+robust & 2.03225 & 3.99394 & 6.77241 & 5.41024\\
+slow & 2.00472 & 3.35330 & 6.69148 & 4.83215\\
+smooth & 1.51485 & 2.30211 & 4.79052 & 2.16503\\
+v11 & 1.96649 & 3.35935 & 6.29779 & 4.77826\\
+\bottomrule\end{tabular}\end{center}}
+\plot{forest}{Coordinate error by estimator. The gap statistic includes coordinates still visible at those frames.}
+Sample every tenth archived SportVU game and every fifteenth eligible start of a stable twelve-frame sequence. Add independent one-foot axis noise, erase two frames of every third coordinate and add a fifteen-foot displacement on the ninth frame to every fifth coordinate. Reuse the same contamination across controls. The V11 filter here is rerun on these draws. The offline smoother improves RMSE only from 2.3100 to 2.3021 feet. The default forward model loses to V11. Nominal 90 percent axis intervals cover roughly 86 percent. The imposed contamination violates Gaussian assumptions.
+
+For relative position $u=X_i-X_j$, the distance gradient is $(u,-u)/\|u\|$. Its variance is approximately $g^\top\Sigma g$. Two independent one-foot errors along this axis imply 1.414 feet standard deviation. Shared camera error may cancel. At zero distance the gradient fails, and nearest-player changes make the minimum nonsmooth. Our simulation therefore recomputes the nearest of five after perturbing all positions in 24 draws. The assumed noise scale is a scenario.
+
+\section{Identity after a gap}
+Randomly permute ten known detections and add half-foot noise. Extrapolate from the last two true frames or hold the last location. Solve the minimum total Euclidean distance assignment in cubic time in player count. Independently normalize $\exp(-d/2)$ over possible detections per row as a confidence heuristic. It is not the posterior marginal of a joint permutation. Record the number retained at probability above 0.5 and correct among those retained.
+
+\exhibit{Controlled matching. Perfect requires every identity in the ten-player frame.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+model & step & accuracy & perfect & kept & correct & logloss\\ \midrule
+hold & 1 & 0.94786 & 0.78906 & 7.85156 & 7.66146 & 0.51829\\
+hold & 2 & 0.83135 & 0.44740 & 5.98854 & 5.40833 & 1.20857\\
+hold & 4 & 0.59781 & 0.12396 & 4.35417 & 3.12865 & 2.83437\\
+velocity & 1 & 0.96557 & 0.86615 & 9.05521 & 8.93125 & 0.32016\\
+velocity & 2 & 0.88828 & 0.60990 & 7.75417 & 7.33281 & 0.61904\\
+velocity & 4 & 0.66115 & 0.18438 & 5.51406 & 4.31667 & 1.70125\\
+\bottomrule\end{tabular}\end{center}}
+\plot{diagnostic}{Perfect recovery after one, two or four sampled steps. Measurements condition on stable known identities.}
+\exhibit{Archived broadcast validation. Each row includes the same 80 legacy spans.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+model & clips & hits & issued & spans & success & precision pct\\ \midrule
+v17 & 84 & 32673 & 64080 & 80 & 5 & 50.98783\\
+v22 & 84 & 32905 & 64093 & 80 & 5 & 51.33946\\
+v18 & 84 & 33038 & 66080 & 80 & 5 & 49.99697\\
+v19 & 84 & 32951 & 66116 & 80 & 5 & 49.83816\\
+v20 & 84 & 32594 & 64140 & 80 & 5 & 50.81696\\
+v21 & 84 & 30070 & 64081 & 80 & 5 & 46.92499\\
+\bottomrule\end{tabular}\end{center}}
+At step four a velocity predictor retains 66.1 percent individual accuracy while recovering the entire frame only 18.4 percent of the time. Ten independent 90 percent decisions would yield only $0.9^{10}=0.349$ joint accuracy. Actual assignment errors are dependent. Broadcast uncertainty includes camera cuts, invisibility and roster changes absent here. No evidence raises legacy continuity above five spans. Preserve V17 offline and require at least nine spans with precision within half a percentage point and independent provider improvement.
+
+\section{A defender budget with soft attacker constraints}
+Let $D_{ij}$ measure the distance of attacker $i$ from defender $j$. Initialize $K_{ij}=\exp(-D_{ij}/3)$. Perform forty alternating divisions by column and row sums raised to 0.75, then restore unit column sums. This is a finite, partially balanced heuristic inspired by entropic transport \cite{ot}. Unlike exact doubly stochastic scaling it permits varying attacker mass. It does not solve a fitted tactical likelihood.
+\[
+ m_i=\sum_jK_{ij},\quad p_{ij}=K_{ij}/m_i,\quad
+ H_i=-\sum_jp_{ij}\log p_{ij}/\log 5 .
+\]
+Two defenders devoting weights .8 and .7 imply at least 1.5 units of attention. A low entropy column may still concentrate on the wrong attacker. Fit weighted gap, total mass and entropy together against location. Independent assignment labels are essential to interpret any predictive gain as validated help defense.
+
+\exhibit{Transfer from SportVU to strict Game Pulse. Bias is mean prediction minus observed rate.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+model & n & brier & bias & logloss\\ \midrule
+location & 23844 & 0.23520 & 0.00949 & 0.66342\\
+mean & 23844 & 0.23410 & 0.03431 & 0.65980\\
+nearest & 23844 & 0.23707 & 0.03285 & 0.66855\\
+corrected & 23844 & 0.23404 & 0.03288 & 0.65975\\
+early & 23844 & 0.23466 & 0.03851 & 0.66113\\
+late & 23844 & 0.23374 & 0.03047 & 0.65906\\
+balanced & 23844 & 0.23485 & 0.02100 & 0.66272\\
+attention & 23844 & 0.23693 & 0.05264 & 0.66659\\
+integrate & 23844 & 0.23576 & 0.03562 & 0.66483\\
+shuffle & 23844 & 0.23517 & 0.00652 & 0.66339\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Broader linked population.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+model & n & brier & bias & logloss\\ \midrule
+location & 29097 & 0.23518 & 0.00930 & 0.66354\\
+mean & 29097 & 0.23386 & 0.03446 & 0.65926\\
+nearest & 29097 & 0.23671 & 0.03273 & 0.66792\\
+corrected & 29097 & 0.23383 & 0.03305 & 0.65927\\
+early & 29097 & 0.23443 & 0.03871 & 0.66060\\
+late & 29097 & 0.23355 & 0.03065 & 0.65864\\
+balanced & 29097 & 0.23474 & 0.02139 & 0.66259\\
+attention & 29097 & 0.23661 & 0.05201 & 0.66602\\
+integrate & 29097 & 0.23551 & 0.03530 & 0.66445\\
+shuffle & 29097 & 0.23514 & 0.00702 & 0.66348\\
+\bottomrule\end{tabular}\end{center}}
+Fit standardized Bernoulli logits with inverse penalty strength 0.1 on the earlier feed. Base inputs include attempt distance, its square, indicators for rim and three and a distance by three interaction. The score equations balance residual covariation against quadratic shrinkage. The corrected mean improves bias slightly but misses the 0.001 target. Both soft attention and noise-integrated nearest distance lose to mean gap.
+
+\exhibit{Expanding later-provider histories.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+model & n & brier & bias\\ \midrule
+location & 21570 & 0.22321 & -0.00258\\
+mean & 21570 & 0.22189 & -0.00521\\
+nearest & 21570 & 0.22177 & -0.00478\\
+corrected & 21570 & 0.22204 & -0.00499\\
+early & 21570 & 0.22176 & -0.00546\\
+late & 21570 & 0.22210 & -0.00492\\
+balanced & 21570 & 0.22187 & -0.00487\\
+attention & 21570 & 0.22110 & -0.00520\\
+integrate & 21570 & 0.22133 & -0.00482\\
+shuffle & 21570 & 0.22322 & -0.00255\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Chronological evaluation blocks after initial training.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+fold & mean & corrected & nearest & attention & integrate\\ \midrule
+1 & 0.21906 & 0.21927 & 0.21912 & 0.21832 & 0.21841\\
+2 & 0.21961 & 0.21976 & 0.21962 & 0.21855 & 0.21869\\
+3 & 0.22392 & 0.22389 & 0.22345 & 0.22317 & 0.22337\\
+4 & 0.22391 & 0.22412 & 0.22382 & 0.22319 & 0.22360\\
+\bottomrule\end{tabular}\end{center}}
+\plot{mechanisms}{Conversion loss within the later provider. The four training histories overlap.}
+Soft attention reaches 0.22110 versus 0.22189 for the mean. The correction worsens the mean to 0.22204. This reversal rules out a universal alignment recommendation. An independently paired camera and provider sample would allow calibration of timing on basketball landmarks before validation on held-out shots.
+
+\section{Attenuation and limits of correction}
+Under $X^*=X+U$ with independent centered error and $Y=\alpha+\beta X+e$, the population slope on $X^*$ equals $\beta\Var(X)/(\Var(X)+\Var(U))$. At reliability .60 a measured .30 implies .50 only under these restrictions. Simulate 100 repetitions with 2,000 records each, standard normal signal and slope .30. Compare division by known reliability with quadratic SIMEX extrapolation to noise multiplier $-1$ from five grid points.
+\exhibit{Synthetic slopes. Noise is the axis standard deviation of the simulated regressor.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrr}\toprule
+noise & naive & calibrated & simex\\ \midrule
+0.25000 & 0.27943 & 0.29689 & 0.29564\\
+0.50000 & 0.23982 & 0.29978 & 0.29089\\
+1.00000 & 0.14973 & 0.29947 & 0.22450\\
+2.00000 & 0.05951 & 0.29757 & 0.10166\\
+\bottomrule\end{tabular}\end{center}}
+At noise two the true reliability is .20. Known calibration recovers .298 while extrapolation gives .102. The latter misses the curvature near the unobserved extrapolation point. In genuine tracking the error can depend on speed, camera and player overlap. The experiment does not license dividing basketball coefficients by estimated temporal correlations.
+
+The release contains 80 blinded game keys and two empty reviewer rows per key. Reviewers should label overlapping responsibilities and visibility independently. Compare interval overlap, per-role agreement and adjudication. The consensus code uses a diagonal-favoring confusion prior. With two raters the latent truth can be weakly identified. No human accuracy or coverage result is claimed.
+\clearpage
+\section{Error localization on the held-out shots}
+We now analyze saved predictions without refitting. These are exploratory comparisons after observing the aggregate reversal. For each experiment form equal-frequency groups separately on the evaluated shots. The local comparison excludes the initial Game Pulse training period. Matching group numbers across experiments does not match the same shots. These group boundaries are diagnostic and would require freezing on earlier data before any routing decision.
+
+\subsection{Is excess defensive attention actually visible?}
+\exhibit{Across providers, by attacker mass. Mean refers to mass. Rate is conversion. The final four columns are Brier losses.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4769 & 0.99627 & 0.44747 & 0.24395 & 0.25342 & 0.24316 & 0.24732\\
+1 & 4769 & 1.00000 & 0.53869 & 0.23125 & 0.23439 & 0.23141 & 0.23622\\
+2 & 4768 & 1.00061 & 0.51237 & 0.23532 & 0.23549 & 0.23518 & 0.23626\\
+3 & 4769 & 1.00307 & 0.48312 & 0.23626 & 0.23630 & 0.23656 & 0.23733\\
+4 & 4769 & 1.01223 & 0.49654 & 0.22371 & 0.22503 & 0.22388 & 0.22164\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Within Game Pulse, by attacker mass.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4314 & 0.99632 & 0.44831 & 0.22263 & 0.22272 & 0.22271 & 0.22226\\
+1 & 4314 & 1.00000 & 0.54288 & 0.22520 & 0.22454 & 0.22545 & 0.22485\\
+2 & 4314 & 1.00061 & 0.51484 & 0.22608 & 0.22472 & 0.22610 & 0.22485\\
+3 & 4314 & 1.00304 & 0.47867 & 0.22440 & 0.22332 & 0.22454 & 0.22365\\
+4 & 4314 & 1.01210 & 0.49397 & 0.21115 & 0.21019 & 0.21139 & 0.21104\\
+\bottomrule\end{tabular}\end{center}}
+The lowest and highest transfer groups have mean masses of 0.99627 and 1.01223. The earlier illustration of 1.5 units under a double-team is theoretically possible with column normalization alone. This estimator's repeated scaling drives the observed distribution close to the balanced case. An improvement in the joint model therefore cannot be advertised as detection of meaningful extra defenders.
+
+For an attacker with mass $m=\sum_jK_{ij}$, scaling the row by $m^{-.75}$ leaves $m^{.25}$ before the next column operation. Four isolated row updates would map $1.5$ to about 1.0016. Column updates interact with this contraction. Even so, it explains why relaxing the exponent is not equivalent to fitting a genuinely unbalanced transport model. A future experiment should measure empirical mass dispersion and agreement with independently coded traps before interpreting the attention total.
+
+\subsection{Ambiguity and the failure of a confidence gate}
+\exhibit{Cross-provider shot prediction by normalized attacker entropy.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4769 & 0.14836 & 0.42273 & 0.24733 & 0.25733 & 0.24671 & 0.23927\\
+1 & 4769 & 0.33275 & 0.48396 & 0.23335 & 0.23733 & 0.23346 & 0.23905\\
+2 & 4768 & 0.45903 & 0.50461 & 0.23160 & 0.22920 & 0.23160 & 0.23368\\
+3 & 4769 & 0.57090 & 0.53282 & 0.23080 & 0.22986 & 0.23058 & 0.23409\\
+4 & 4769 & 0.72242 & 0.53407 & 0.22740 & 0.23090 & 0.22784 & 0.23270\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Same-provider later-block shot prediction by normalized attacker entropy.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4314 & 0.14780 & 0.41887 & 0.21635 & 0.21647 & 0.21657 & 0.21698\\
+1 & 4314 & 0.33192 & 0.48308 & 0.22198 & 0.22231 & 0.22215 & 0.22280\\
+2 & 4314 & 0.45861 & 0.50556 & 0.22427 & 0.22293 & 0.22428 & 0.22252\\
+3 & 4314 & 0.57126 & 0.53500 & 0.22405 & 0.22266 & 0.22401 & 0.22259\\
+4 & 4314 & 0.72207 & 0.53616 & 0.22282 & 0.22111 & 0.22318 & 0.22175\\
+\bottomrule\end{tabular}\end{center}}
+Low entropy gives the apparently easiest assignments. Yet in the lowest transfer group soft attention worsens Brier loss by 0.01000, larger than the overall disadvantage. In the highest group it worsens by about 0.00350. On the local test the highest group instead benefits by 0.00171. A policy that abstains on all ambiguous matchups would discard the most promising local stratum.
+
+The quantity $-\sum p_j\log p_j$ measures concentration of weights. It cannot tell whether the true primary responsibility lies among the most heavily weighted people. An attacker at the rim can have several equally plausible nearby defenders and a higher shot conversion rate because of location. Compare the transfer observed rates of 0.423 and 0.534 from lowest to highest entropy. A contrast of those rates mixes shot selection with geometry.
+
+\subsection{Conditional sensitivity to position noise}
+\exhibit{Across providers, by simulated nearest-distance uncertainty in feet.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4769 & 0.89386 & 0.52862 & 0.23059 & 0.22685 & 0.23057 & 0.22861\\
+1 & 4769 & 1.08842 & 0.51898 & 0.23017 & 0.23116 & 0.23043 & 0.22740\\
+2 & 4768 & 1.21603 & 0.50545 & 0.23018 & 0.23343 & 0.22999 & 0.22926\\
+3 & 4769 & 1.34349 & 0.47494 & 0.23773 & 0.24303 & 0.23768 & 0.23808\\
+4 & 4769 & 1.54915 & 0.45020 & 0.24183 & 0.25016 & 0.24152 & 0.25544\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Within provider, by the same simulated standard deviation.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+bin & n & mean & rate & raw & soft & clock & noise\\ \midrule
+0 & 4314 & 0.89284 & 0.52689 & 0.22919 & 0.22602 & 0.22940 & 0.22743\\
+1 & 4314 & 1.08803 & 0.52364 & 0.22078 & 0.22023 & 0.22099 & 0.22096\\
+2 & 4314 & 1.21537 & 0.50695 & 0.21771 & 0.21687 & 0.21781 & 0.21722\\
+3 & 4314 & 1.34318 & 0.47079 & 0.21914 & 0.21913 & 0.21924 & 0.21827\\
+4 & 4314 & 1.54867 & 0.45039 & 0.22265 & 0.22324 & 0.22274 & 0.22276\\
+\bottomrule\end{tabular}\end{center}}
+In the highest transfer uncertainty stratum, integrating nearest distance gives Brier loss 0.25544 and the raw average gives 0.24183. The low stratum instead shows a modest advantage for integration. The estimator uses dispersion over artificially perturbed observations. That dispersion need not estimate the true tracking noise. The minimum of five distances is a selection operator. When several defenders are near the same distance, adding noise can repeatedly change who wins the minimum and introduce a downward bias.
+
+If $D_1,D_2$ are centered errors at equal true distances, then $\min(D_1,D_2)=(D_1+D_2-|D_1-D_2|)/2$. Its expectation is negative whenever the difference has positive absolute mean. Under independent normal errors of standard deviation $\sigma$ the bias is $-\sigma/\sqrt{\pi}$. Conditioning on a measured nearest defender can therefore change the error distribution even if every coordinate error is centered.
+
+\subsection{Where conversion probabilities fail}
+\exhibit{Transfer reliability groups defined by soft attention forecasts.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+bin & n & observed & soft & mean & near\\ \midrule
+0 & 2385 & 0.33627 & 0.30801 & 0.36064 & 0.36100\\
+1 & 2384 & 0.39849 & 0.38238 & 0.40000 & 0.39406\\
+2 & 2384 & 0.39555 & 0.42878 & 0.42462 & 0.41558\\
+3 & 2385 & 0.40922 & 0.47164 & 0.45477 & 0.44028\\
+4 & 2384 & 0.40730 & 0.51596 & 0.48893 & 0.48049\\
+5 & 2384 & 0.46770 & 0.56474 & 0.53716 & 0.54328\\
+6 & 2385 & 0.51572 & 0.61273 & 0.58501 & 0.60030\\
+7 & 2384 & 0.59606 & 0.66183 & 0.62701 & 0.63990\\
+8 & 2384 & 0.66527 & 0.71819 & 0.66554 & 0.67232\\
+9 & 2385 & 0.76478 & 0.81848 & 0.75578 & 0.73763\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Local reliability groups, recomputed on later blocks only.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+bin & n & observed & soft & mean & near\\ \midrule
+0 & 2157 & 0.32360 & 0.28855 & 0.32478 & 0.30034\\
+1 & 2157 & 0.34307 & 0.32498 & 0.34434 & 0.32634\\
+2 & 2157 & 0.35049 & 0.35051 & 0.36054 & 0.35154\\
+3 & 2157 & 0.39407 & 0.37651 & 0.37736 & 0.37986\\
+4 & 2157 & 0.41493 & 0.40369 & 0.39502 & 0.40785\\
+5 & 2157 & 0.43440 & 0.43476 & 0.41924 & 0.43254\\
+6 & 2157 & 0.47798 & 0.49380 & 0.45909 & 0.47472\\
+7 & 2157 & 0.63190 & 0.70383 & 0.71278 & 0.73077\\
+8 & 2157 & 0.74502 & 0.73840 & 0.73374 & 0.74056\\
+9 & 2157 & 0.84191 & 0.79030 & 0.77837 & 0.76503\\
+\bottomrule\end{tabular}\end{center}}
+The strongest transfer group forecasts 0.81848 and realizes 0.76478. The local high group forecasts 0.79030 and realizes 0.84191. A provider-invariant intercept adjustment would move the two in the same direction. The opposite signs argue for external calibration checks. Means for other forecasts in each row refer to the soft model's group membership. They do not form independent calibration bins for those forecasts.
+
+A useful follow-up would compare paired predictions on exactly the same possession. Freeze camera transforms on held landmarks, estimate release offsets using independent ball cues, then score the calibrated and raw shots on another arena. Preserve shots lost to alignment in the coverage denominator. The present results justify that measurement experiment but do not justify a new player ranking.
+\clearpage
+\appendix
+\section{Player measurement and the common transfer experiment}
+The companion benchmark asks whether a measured property of past games reduces errors on future player, lineup and team outcomes. This is a separate test from the focal mechanism. A better shot predictor need not improve an acquisition forecast. Including a spatial prediction trained on the final season throughout the earlier archive would make that test invalid. Instead we use a common set of ten lagged measurements available from reconstructed possessions and recorded player games.
+
+\subsection{Regularized adjusted player contrasts}
+For $n$ possessions and $p$ players let $A$ contain $2p$ columns. A row contains five offensive and five defensive indicators. Define $r_t$ as points, $a_t$ as a coarse action class and $I_t$ as the indicator that the preceding two offensive actions by the team matched. Reset history at game boundaries. Construct three outcomes
+\[
+ Y_t=(r_t,\ \ind\{\text{three flag}\},\ I_t(r_t-1.1)).
+\]
+Subtract weighted column means. Use unit weights on trusted rows and half weight on remaining rows in the broad arm. The strict arm excludes the latter. For diagonal $W$ solve
+\[
+ \min_B\|W^{1/2}(Y-AB)\|_F^2+800\|B\|_F^2,\quad
+ \widehat B=(A^\top WA+800I)^{-1}A^\top WY.
+\]
+The formula follows by setting the matrix derivative $2A^\top W(AB-Y)+1600B$ to zero. Under equal residual variance the ridge penalty corresponds to a centered Gaussian prior with coefficient variance equal to the noise variance divided by 800. This is a working regularizer. Half weighting is an explicit quality assumption, not a measured inverse variance. Sparse multiplication uses ten entries per possession and the dense system has cubic solve cost in $2p$.
+
+Scale by 100 and negate defensive coefficients. Attack and stop are point contrasts. Space and deny describe three-point attempt incidence. The names do not establish physical spacing. Repeat and counter describe reward after repeated flags. They mix incidence with effectiveness. A pair that always shares the floor remains unidentified individually in the likelihood. The penalty assigns stable numerical coefficients even then.
+
+\subsection{Within-player behavior}
+For player $i$ on known game records and covariate $x$, let $x^c=x-\bar x_i$. The slope
+\[
+ b_i=\frac{\sum_t x^c_{it} y^c_{it}}{\lambda+\sum_t(x^c_{it})^2}
+\]
+is a penalized within-player association. For role use minutes and PRA (points plus rebounds plus assists) with penalty 600. Fatigue uses decayed three-day minutes and current minutes with penalty 4,000. Depth uses the number of other active players and minutes with penalty 30. Lift uses minutes and total recorded teammate PRA with penalty 600. Zero-fill missing production within the known rows as in the implementation. Conditioning on recorded participation can select a different population from the complete roster.
+
+For example a centered minute sum of squares of 600 and cross-product of 300 gives an unregularized role slope of 0.5 and a fitted slope of 0.25 PRA per minute. This illustrates why a player with little role variation receives a conservative estimate. It cannot distinguish a coach increasing minutes after strong performance from improvement caused by additional opportunity.
+
+\exhibit{Profile count, average game-split correlation, annual lag correlation, closest absolute peer and favorable additions across nine outcomes.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+metric & n & halves & lag & peer & corr & gains\\ \midrule
+attack12 & 5846 & 0.26426 & 0.28373 & repeat12 & 0.56745 & 4\\
+stop12 & 5846 & 0.15777 & 0.20422 & counter12 & 0.53437 & 4\\
+space12 & 5846 & 0.65615 & 0.56145 & attack12 & 0.12359 & 3\\
+deny12 & 5846 & 0.27719 & 0.29364 & space12 & 0.05195 & 2\\
+repeat12 & 5846 & 0.06469 & 0.10822 & attack12 & 0.56745 & 4\\
+counter12 & 5846 & 0.03215 & 0.05527 & stop12 & 0.53437 & 3\\
+role12 & 5846 & 0.70300 & 0.53514 & lift12 & 0.50379 & 5\\
+fatigue12 & 5846 & 0.65941 & 0.25950 & depth12 & 0.38071 & 4\\
+depth12 & 5846 & 0.43237 & 0.14940 & fatigue12 & 0.38071 & 5\\
+lift12 & 5846 & 0.32035 & 0.16534 & role12 & 0.50379 & 7\\
+\bottomrule\end{tabular}\end{center}}
+The strongest lag correlation among the possession summaries belongs to three incidence on offense. The two repetition measures have very weak half-sample associations. Shared context and shrinkage complicate the interpretation of a correlation as measurement reliability. Variability in supporting minutes is itself persistent. We do not divide observed slopes by empirical repeatability.
+
+\section{Transport and falsification}
+Use the previous profile on player rows. For a roster move use $\sum_i(m_i^+-m_i^-)b_i/48$, filling missing profiles with available arm and season means. For lineups take offensive sums minus defensive sums and average with exposure weights. These pooled measurements are invariant to permutations within each side, a simple special case of set aggregation \cite{sets}. The same sum can describe lineups with very different pair relationships.
+
+For a reference prediction $b$ and training feature matrix $X$, remove constants and columns with fewer than 30 measurements. Standardize on eligible history, clip to four standard deviations and fill unavailable standardized components with zero. Normalize exposure weights to mean one. Estimate
+\[
+ \widehat\theta=(X^\top WX+nI)^{-1}X^\top W(y-b),\quad
+ f=b+X\widehat\theta.
+\]
+Use the parent prediction on unsupported rows and the first test year. Respect inherited nonnegative bounds. For a proposed adjustment $u=f-b$ the change in squared loss equals $\E_w[u^2]-2\E_w[u(y-b)]$. A highly repeatable measurement can lose if the reference already accounts for it.
+
+\exhibit{Endpoint-specific challenger versus each archived reference. Loss changes are on the original scale.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+scope & base & score & delta & low & high\\ \midrule
+incumbent & 11.07581 & 11.04401 & -0.03180 & -0.06308 & 0.00239\\
+V1 & 11.06723 & 11.04401 & -0.02323 & -0.10157 & 0.05255\\
+V2 & 11.09256 & 11.04401 & -0.04856 & -0.13611 & 0.03411\\
+V3 & 11.07010 & 11.04401 & -0.02610 & -0.13380 & 0.07373\\
+V4 & 11.06003 & 11.04401 & -0.01602 & -0.07066 & 0.04211\\
+V5 & 11.08059 & 11.04401 & -0.03658 & -0.06880 & -0.00466\\
+V6 & 11.12925 & 11.04401 & -0.08525 & -0.16037 & -0.01183\\
+V7 & 11.06491 & 11.04401 & -0.02090 & -0.06270 & 0.02221\\
+V8 & 11.09048 & 11.04401 & -0.04647 & -0.11062 & 0.02748\\
+V9 & 11.04268 & 11.04401 & 0.00133 & -0.04009 & 0.05077\\
+V10 & 11.03188 & 11.04401 & 0.01213 & -0.03186 & 0.08009\\
+V11 & 11.02915 & 11.04401 & 0.01485 & -0.02120 & 0.06033\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Family restrictions and controls for the same endpoint.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+model & score & delta & low & high & p flip\\ \midrule
+incumbent.v12 defense & 11.09705 & 0.02124 & -0.01068 & 0.04867 & 0.35156\\
+incumbent.v12 opportunity & 11.03470 & -0.04111 & -0.06536 & -0.01164 & 0.03906\\
+incumbent.v12 economic & 11.05104 & -0.02477 & -0.05087 & -0.00150 & 0.05469\\
+incumbent.v12 def role & 11.05463 & -0.02117 & -0.04230 & 0.00552 & 0.19531\\
+incumbent.v12 def risk & 11.06943 & -0.00638 & -0.05248 & 0.03585 & 0.46875\\
+incumbent.v12 role risk & 11.02439 & -0.05141 & -0.07662 & -0.02728 & 0.00781\\
+incumbent.v12 joint & 11.04401 & -0.03180 & -0.06308 & 0.00239 & 0.07812\\
+incumbent.v12 shuffle & 11.09950 & 0.02369 & -0.02488 & 0.07481 & 0.25781\\
+\bottomrule\end{tabular}\end{center}}
+The code names defense, opportunity and economic denote inherited slots. In V12 their contents are the four point and attempt coefficients, the two repeat coefficients plus role and workload, and the two remaining team context slopes. The final pair contains no contract price. A missingness control identical to an existing forecast can be recorded as an alias.
+\exhibit{Individual diagnostics. The final column permutes training observations within year.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+metric & add & alone & drop & permute\\ \midrule
+attack12 & 0.00433 & -0.13107 & -0.00242 & 0.00472\\
+counter12 & -0.00090 & 0.00098 & -0.00076 & -0.00235\\
+deny12 & 0.01526 & 0.01066 & -0.01398 & 0.00274\\
+depth12 & -0.02602 & -0.05111 & 0.01559 & -0.00014\\
+fatigue12 & 0.00407 & -0.00259 & -0.00011 & -0.00579\\
+lift12 & -0.00012 & -0.08804 & -0.00500 & 0.00267\\
+repeat12 & 0.00230 & -0.06165 & -0.00415 & 0.00061\\
+role12 & -0.04482 & -0.16583 & 0.03007 & 0.00570\\
+space12 & 0.00315 & -0.01155 & -0.00534 & 0.02036\\
+stop12 & -0.00337 & -0.03309 & 0.00039 & -0.00511\\
+\bottomrule\end{tabular}\end{center}}
+Add compares one feature with the incumbent. Alone uses the earlier weighted mean when estimable. Drop compares the remaining joint features with the intact model, so a positive drop favors retaining the feature. Permutation breaks the feature association while preserving its annual marginal distribution. The 360 comparisons are correlated. A single shuffle does not establish conditional independence.
+
+\section{Cross-generation benchmark}
+\exhibit{Strict matched outcomes versus named controls. Each row has its own unit.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+target & n & base & score & delta & low & high\\ \midrule
+expansion & 18960 & 14.03722 & 14.01824 & -0.01898 & -0.03144 & -0.00563\\
+net rating & 743 & 4.91294 & 4.93961 & 0.02668 & -0.00066 & 0.05459\\
+opponent & 1493 & 11.07581 & 11.04401 & -0.03180 & -0.06308 & 0.00239\\
+relocation & 1675 & 5.72563 & 5.71855 & -0.00708 & -0.02030 & 0.00581\\
+removal & 15542 & 9.95251 & 9.93384 & -0.01867 & -0.02655 & -0.00913\\
+rotation & 13247 & 8.44994 & 8.44248 & -0.00746 & -0.01658 & 0.00325\\
+surplus m & 1028 & 6.22545 & 6.25479 & 0.02933 & -0.02178 & 0.08328\\
+unseen & 109517 & 51.02456 & 51.01765 & -0.00691 & -0.01178 & -0.00140\\
+wins & 1271 & 1.07706 & 1.08210 & 0.00504 & -0.00304 & 0.01446\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{The same candidate versus V11 on matched cases.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & base & score & delta & low & high\\ \midrule
+expansion & 13.99222 & 14.01824 & 0.02602 & 0.01383 & 0.04175\\
+net rating & 4.94768 & 4.93961 & -0.00807 & -0.03217 & 0.01226\\
+opponent & 11.02915 & 11.04401 & 0.01485 & -0.02120 & 0.06033\\
+relocation & 5.73404 & 5.71855 & -0.01549 & -0.05926 & 0.01300\\
+removal & 9.91708 & 9.93384 & 0.01676 & 0.00959 & 0.02476\\
+rotation & 8.42025 & 8.44248 & 0.02223 & 0.01089 & 0.03388\\
+surplus m & 6.28038 & 6.25479 & -0.02559 & -0.08655 & 0.04250\\
+unseen & 51.02199 & 51.01765 & -0.00434 & -0.00982 & 0.00081\\
+wins & 1.08208 & 1.08210 & 0.00002 & -0.00908 & 0.01226\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Earlier closed selector versus V12. Selection is repeated independently at each origin.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & base & score & delta & low & high\\ \midrule
+expansion & 13.94727 & 14.01824 & 0.07097 & 0.02908 & 0.11009\\
+net rating & 4.93192 & 4.93961 & 0.00769 & -0.02931 & 0.04090\\
+opponent & 11.10218 & 11.04401 & -0.05817 & -0.13798 & 0.00351\\
+relocation & 5.72610 & 5.71855 & -0.00755 & -0.02228 & 0.00673\\
+removal & 9.90709 & 9.93384 & 0.02675 & 0.01403 & 0.03695\\
+rotation & 8.38619 & 8.44248 & 0.05629 & 0.03017 & 0.08729\\
+surplus m & 6.26848 & 6.25479 & -0.01370 & -0.05620 & 0.03674\\
+unseen & 51.00927 & 51.01765 & 0.00838 & -0.00488 & 0.02340\\
+wins & 1.08303 & 1.08210 & -0.00093 & -0.00977 & 0.00975\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Broader history versus corresponding named references.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrr}\toprule
+target & n & base & score & delta & low & high\\ \midrule
+expansion & 23239 & 13.93459 & 13.90935 & -0.02524 & -0.03639 & -0.01317\\
+net rating & 743 & 4.56678 & 4.60161 & 0.03483 & -0.00139 & 0.07337\\
+opponent & 1886 & 10.77598 & 10.78272 & 0.00675 & -0.01189 & 0.02505\\
+relocation & 1675 & 5.73035 & 5.73262 & 0.00227 & -0.00689 & 0.01352\\
+removal & 18022 & 9.80693 & 9.78640 & -0.02053 & -0.02857 & -0.01253\\
+rotation & 13312 & 8.39062 & 8.38333 & -0.00729 & -0.01685 & 0.00350\\
+surplus m & 1028 & 7.40330 & 7.43962 & 0.03632 & -0.01691 & 0.10701\\
+unseen & 133522 & 51.05388 & 51.04873 & -0.00515 & -0.00958 & 0.00106\\
+wins & 1271 & 1.34473 & 1.35633 & 0.01159 & -0.00000 & 0.02746\\
+\bottomrule\end{tabular}\end{center}}
+The joint correction lowers strict error six times against named controls and four times each against V11 and the earlier selector. Different baselines answer different operating questions. An improvement against an older generic model may disappear against a specialist. The earlier selector itself makes errors when a short history favors a volatile forecast. We do not select the best final-table row and pretend it was available at the decision time.
+
+\section{Veteran transferability}
+\exhibit{PRA after relocation. Nested age, injury, timing and role restrictions can overlap.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & n & base & score & low & high\\ \midrule
+arrivals & 1675 & 5.72563 & 5.71855 & -0.02030 & 0.00581\\
+offseason & 982 & 5.94142 & 5.92315 & -0.05552 & 0.00839\\
+injury & 751 & 6.23015 & 6.22668 & -0.03300 & 0.01623\\
+low minutes & 848 & 4.72322 & 4.75428 & 0.00322 & 0.06194\\
+coach unknown & 53 & 7.14888 & 6.98772 & -0.41466 & -0.00040\\
+large projected role gain & 289 & 4.76644 & 4.74663 & -0.08247 & 0.02929\\
+large projected role loss & 177 & 6.75549 & 6.71293 & -0.10176 & 0.02166\\
+limited history & 313 & 3.61093 & 3.60832 & -0.02616 & 0.02090\\
+high salary & 336 & 7.99299 & 8.01106 & -0.02290 & 0.06028\\
+low salary & 1339 & 4.99776 & 4.98033 & -0.02926 & -0.00653\\
+large change & 489 & 6.21468 & 6.21336 & -0.02445 & 0.02691\\
+small change & 1051 & 5.63873 & 5.62795 & -0.03616 & 0.00837\\
+high minutes & 183 & 8.19911 & 8.22508 & -0.03559 & 0.08453\\
+age30 & 520 & 6.27630 & 6.30271 & -0.00787 & 0.05978\\
+age32 & 308 & 6.42383 & 6.49302 & 0.03027 & 0.11597\\
+age35 & 106 & 6.40380 & 6.51680 & 0.03150 & 0.18960\\
+trade & 668 & 6.81839 & 6.78435 & -0.06422 & -0.00498\\
+inseason trade & 375 & 6.45629 & 6.44481 & -0.06181 & 0.04038\\
+signing & 984 & 4.86532 & 4.88518 & -0.00230 & 0.04037\\
+inseason signing & 313 & 3.75576 & 3.82076 & 0.01033 & 0.11182\\
+claim & 23 & 4.94772 & 4.87322 & -0.29294 & 0.13613\\
+inseason claim & 5 & 6.32062 & 5.97348 & -0.52416 & 0.03190\\
+\bottomrule\end{tabular}\end{center}}
+\exhibit{Arrival minute forecasts from the general point bridge. The separate rotation experiment has a different denominator.}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & n & base & score & low & high\\ \midrule
+arrivals & 1675 & 7.68423 & 7.67096 & -0.02985 & 0.00198\\
+offseason & 982 & 7.96040 & 7.93723 & -0.06379 & 0.00992\\
+injury & 751 & 8.24821 & 8.24838 & -0.02315 & 0.02109\\
+low minutes & 848 & 6.68933 & 6.72106 & -0.01853 & 0.07420\\
+coach unknown & 53 & 9.20616 & 9.04478 & -0.43031 & -0.02769\\
+large projected role gain & 289 & 6.49008 & 6.45986 & -0.10458 & 0.02932\\
+large projected role loss & 177 & 8.97604 & 8.91663 & -0.10612 & -0.01137\\
+limited history & 313 & 5.31082 & 5.28614 & -0.07499 & 0.02100\\
+high salary & 336 & 9.77216 & 9.79450 & -0.01116 & 0.06851\\
+low salary & 1339 & 7.06410 & 7.03824 & -0.04388 & -0.00802\\
+large change & 489 & 8.24279 & 8.22383 & -0.05856 & 0.02327\\
+small change & 1051 & 7.60635 & 7.59454 & -0.04429 & 0.01277\\
+high minutes & 183 & 9.86635 & 9.86273 & -0.05645 & 0.04992\\
+age30 & 520 & 8.37739 & 8.40697 & -0.02501 & 0.08311\\
+age32 & 308 & 8.80264 & 8.87190 & 0.00904 & 0.12012\\
+age35 & 106 & 8.77793 & 8.94490 & 0.04807 & 0.28499\\
+trade & 668 & 8.79027 & 8.75185 & -0.07584 & -0.00178\\
+inseason trade & 375 & 8.40298 & 8.37063 & -0.08140 & 0.02696\\
+signing & 984 & 6.84547 & 6.85664 & -0.02001 & 0.03671\\
+inseason signing & 313 & 5.60129 & 5.67313 & -0.02567 & 0.14219\\
+claim & 23 & 7.15704 & 7.02883 & -0.39405 & 0.10270\\
+inseason claim & 5 & 8.69655 & 8.34762 & -0.72658 & 0.02253\\
+\bottomrule\end{tabular}\end{center}}
+Among 668 trades the PRA change is $-0.03405$ with marginal interval $[-0.06423,-0.00498]$. Among 984 signings it is $+0.01986$ with limits $[-0.00230,0.04037]$. Only 23 claims contribute to the waiver comparison. Their interval admits substantial harm and benefit. A subgroup improvement after searching many related groups does not justify a new routing rule. Freeze the distinction between trades and signings beforehand in a future comparison.
+
+\section{Algorithm and review checklist}
+\begin{enumerate}
+\item Identify release, outcome, eligibility, horizon and timestamp. Verify unique paired keys and the source digest before joining historical profiles.
+\item Freeze the training set. Estimate transformations, weights and model parameters only from eligible history. Save predictions including fallback rows.
+\item After label closure compute paired differences, annual diagnostics, exposure and missingness. Retain adverse outcomes and compare stricter populations.
+\item Check the primary contrast against the registration, evaluate practical thresholds and record alternatives discovered after scoring as exploratory.
+\item Preserve the previous model until independent data and an authorized review support a change. Do not infer work ethic, health or entitlement from opportunity estimates.
+\end{enumerate}
+\section{Replication and research use}
+This is a private working paper. All figures and tabulated estimates come from aggregated evidence of the local V12 release. The experiment manifest records the plan and release digest. Each exhibit has a corresponding entry in the experimental log. The evidence ledger identifies source files by SHA-256. Case-level forecasts, model objects and outcome records stay in the private results tree. Do not infer health, work ethic or contractual entitlement from recorded absences or estimated opportunities. Historical selection may encode unequal access to playing time.
+
+Rebuild with \texttt{sh veteran/skills\_v12/replay.sh} in a fresh output tree with the pinned inputs. Compare the results with the registered case and fold ledgers. Regenerate exhibits with \texttt{papers/build.py --v12} using the local PaperOrchestra environment. A standalone source bundle requires only its flattened manuscript, three vector graphics and a TeX installation. The build uses PaperOrchestra's local PDF extraction utility \cite{orchestra}. It makes no external writing requests. Automated extraction and hash checks leave scientific review to the reader.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{cqr} Y. Romano, E. Patterson and E. Candès. Conformalized Quantile Regression. \arx{1905.03222}.
+\bibitem{shift} I. Gibbs and E. Candès. Adaptive Conformal Inference Under Distribution Shift. \arx{2106.00170}.
+\bibitem{spatial} A. Franks, A. Miller, L. Bornn and K. Goldsberry. Characterizing the Spatial Structure of Defensive Skill in Professional Basketball. \arx{1405.0231}.
+\bibitem{ot} M. Cuturi. Sinkhorn Distances: Lightspeed Computation of Optimal Transport. \arx{1306.0895}.
+\bibitem{policy} M. Dudík, J. Langford and L. Li. Doubly Robust Policy Evaluation and Learning. \arx{1103.4601}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}

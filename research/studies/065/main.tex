@@ -1,0 +1,115 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\input{#2}}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{65}{League-wide teammate discovery}{Can a league-wide search rediscover Castle? A private analyst for NBA finishing relationships}{Exploratory}
+\begin{abstract}
+We searched 23,075 ordered teammate records across twelve NBA seasons for changes in five recorded finishes. Of 115,375 hypotheses, 89,346 supported a directional test. No relationship survived the full dependent-test correction. The locked ranking recovered the known Wembanyama--Castle contrast at position 8,322 overall and 991 among dunks. Of the top 50 candidates, 49 involved close twos. Only 23 repeated in the same direction by at least one event per 100 held-out possessions. The analyst is useful for retrieving plays. Its ranking needs further validation before it can prioritize rarer mechanisms reliably.
+\end{abstract}
+\section*{BI20-R \quad The scouting decision}
+Should a scout review a pair's possessions before committing film time? Studies 061 and 063 defined on/off shot volume and shot quality \cite{volume,mix}. Study 064 traced one pair's dunk contrast to individual plays \cite{castle}. Here we ask whether a procedure without player names in its score would have found that pair. We knew its historical outcome before designing the search. Its recovery is a regression check, never independent confirmation.
+
+The local evidence includes NBA events via Bill Mill, SportsDataverse lineups, Ramiro Bentes possessions, an alternate playoff feed, roster positions and team-season staff records. We verified 56 BI19 hashes, all 78 prior outputs and the inherited evidence chain. No optical tracking or footage was authorized. Final revisions, season rosters and retrospective pair eligibility constrain the information set. This is a private archive study. No publishing or gate authority follows.
+
+The user-facing outputs are a local question interpreter, a searchable results page and ten evidence bundles with exact event IDs, counterexamples and abstentions. Our main contribution is separating whether an analyst can retrieve a pattern from whether that pattern repeats.
+\newpage
+\section*{BI20-A \quad Counting observations}
+Keep the recipient $j$ on court. Compare source $i$ present versus absent within team, season, competition and quality tier. An eligible context $x$ fixes game and count of players in $i$'s primary position. Require legal disjoint lineups, balanced scoring and known roles. Use the BI18 roster of eligible records with at least 200 controls per arm, ten games and eight effective games. Holds remain excluded. Retain possessions with zero attempts.
+
+For $n_{ax}$ controls and $Y_{ax}$ finishes in arm $a$, let $m_x=\min(n_{1x},n_{0x})$. A game contributes mass $M_g=\sum_{x\in g}m_x$ and signed count
+\[
+D_g=\sum_{x\in g}m_x(Y_{1x}/n_{1x}-Y_{0x}/n_{0x}),\qquad
+d=100\sum_g D_g/\sum_g M_g.
+\]
+For example, two dunks in 20 possessions versus one in ten give zero difference and mass ten. The standard error is $100\sqrt{G\sum_g(D_g-dM_g/100)^2/(G-1)}/\sum_g M_g$ for $G$ games. Effective games equal $(\sum M_g)^2/\sum M_g^2$. Attempt share and conversion have separate denominators. Below 20 weighted attempts we withhold fine-grained shooting rates.
+
+\textbf{Cutting and finishing.} Count cutting-labeled attempts, dunk attempts, alley-oop attempts, assist-marked made layups and placed two-point attempts within four feet. Labels overlap. There were no cutting labels in 2015. Treat that endpoint as unavailable. Its 1,935 reserved hypotheses stay in the correction with $p=1$. Close perimeter defenders, unsuccessful cuts and unattempted openings cannot be inferred.
+
+\textbf{Passing and connectivity.} Of 686,066 assist marks on 2,434,129 shots, 648,363 uniquely matched a different teammate on the floor by normalized name. Keep unmatched marks unknown. Estimate target entropy, mean neutral value on credited makes, and share remaining after removing the top target. The 113,688 aggregated links count credited finishes only. Two-edge paths indicate possible brokerage across games. A path is never a second assist. The possession graph joins prior score changes once per event and retains 2,593,507 field-goal points.
+\newpage
+\section*{BI20-B \quad Locked search and validation}
+Partition entire padded game IDs by SHA-256 of the prefix BI20 followed by a vertical bar and the ID, modulo ten. Folds zero through five form discovery. Use four games, effective count three and mass 30 as discovery floors. Let $p$ be the fraction of games agreeing strictly with the estimated direction, $u$ mark a first eligible franchise pairing and $M$ denote total mass. With rates expressed in events per 100, rank by
+\[
+ S=\frac{|d|}{1+\mathrm{SE}}\sqrt{\frac{M}{M+100}}
+ (.5+.5p)(1+.1u)\min(1,|d|).
+\]
+Each event type uses the same one-event relevance threshold. This choice favors common outcomes. Ties resolve by ID then metric. The discovery file was frozen before the executor read confirmation outcomes. An exact repeat regenerated the same discovery bytes.
+
+For confirmation require at least three games, effective count two and mass 20. Test whether a majority of nonzero held game differences agree with the discovery sign using a one-sided exact binomial tail at probability .5. The test assumes conditionally independent signs within each candidate. It tests direction persistence, not equality of means. Set untestable $p$ to one. Apply Benjamini--Yekutieli over all $N=115375$ tests. For ordered $p_{(r)}$ use
+\[
+q_{(r)}=\min\left(1,\min_{k\ge r}p_{(k)}NH_N/k\right),
+\qquad H_N=\sum_{k=1}^N1/k .
+\]
+Require $q\le .05$ and held difference at least one in the locked direction. There were 2,057 nominal tails at .05, but minimum raw $p=2^{-16}$ and minimum adjusted $q=1$. The first step-up threshold is approximately $3.54\times10^{-8}$, requiring 25 unanimous informative games for that first threshold. Correlated lineups, scarce positive plays and ties sharply limit power. Reversing the chosen direction yielded zero adjusted passes as well.
+
+The score is a retrieval heuristic. Conditional game bootstrap intervals reuse selected data. No interval in the analyst output corrects for the search. Treat every item as a lead.
+\newpage
+\section*{BI20-B \quad How often did leads repeat?}
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+End & Family & Score support & Tested & Repeated & Passed\\\midrule
+2015 & 9675 & 9650 & 5896 & 1428 & 0\\
+2016 & 11400 & 11390 & 8769 & 1777 & 0\\
+2017 & 9950 & 9930 & 7568 & 1649 & 0\\
+2018 & 9995 & 9980 & 7900 & 1670 & 0\\
+2019 & 9530 & 9515 & 7555 & 1693 & 0\\
+2020 & 9265 & 9265 & 7433 & 1754 & 0\\
+2021 & 8300 & 8275 & 6438 & 1496 & 0\\
+2022 & 9150 & 9130 & 7338 & 1667 & 0\\
+2023 & 9020 & 9005 & 7195 & 1647 & 0\\
+2024 & 9730 & 9725 & 7803 & 1776 & 0\\
+2025 & 9175 & 9160 & 7271 & 1641 & 0\\
+2026 & 10185 & 10145 & 8180 & 1876 & 0\\
+\bottomrule\end{tabular}
+\end{center}
+All competitions and both permitted quality tiers are included. Score support uses exposure only, including zero-score rows. Repeated means the held direction met the magnitude floor. Across 115,170 exposure-supported rows, 90,360 scored above zero. Among the 50 highest scores, 23 repeated, seven retained direction below the floor and 20 were zero or reversed. An absolute-magnitude ranking yielded 29 repeats and all 50 were close twos. No gain in retrieval quality was established. The strict regular-season shortlist also produced 23 repeats.
+
+\begin{center}\includegraphics[width=.94\linewidth]{diagnostic.pdf}\end{center}
+Each dot represents one shortlisted record. Opposite signs are orange. Only one was a dunk contrast. Large observed changes can come from changes in attempts, a compositional shift or roster selection. An assisted-make rate also depends on conversion and scoring practice. Compare these separately before interpreting a mechanism.
+\newpage
+\section*{BI20-C \quad What the analyst found}
+\begin{center}\includegraphics[width=.98\linewidth]{forest.pdf}\end{center}
+These ten post-ranking investigations include a known pair, a reversal and category leaders. Rates refer to different recorded mechanisms. Report-specific support, seasons and witnesses accompany each bundle.
+
+\textbf{San Antonio, 2026.} Castle's dunk estimate with Wembanyama was $+1.62$ in discovery, $+2.59$ held out and $+2.03$ combined. The analyst recovered all eight recorded source assist credits. It missed the shortlist. Matching period as well gave $+2.53$ with 197 mass per arm. Matching two additional teammates left only 36 and failed support.
+
+\textbf{Houston.} In 2017 Harden to Capela led the alley-oop category at rank 110 overall. The two differences were $+6.30$ and $+2.83$ with 22 directly matched credits across both partitions. In 2018 Harden's close-two differences were $+6.90$ alongside Gordon and $-6.52$ alongside Paul. Holding Gordon status fixed left the Paul comparison at $-4.51$. The reverse adjustment failed support. These are overlapping rotation comparisons.
+
+\textbf{Other leads.} Conley to Gobert led cutting labels in 2021 at $+3.62$ then $+2.35$. The 2021 playoff Portis to Antetokounmpo close-two contrast reversed from $+8.97$ to $-2.85$. The leading dunk score involved Prince and Davis in sensitivity-only games. Its held difference was just $+.25$. Stronger discovery effects did not ensure better replication.
+\newpage
+\section*{BI20-B/C \quad Portability and implementation}
+Estimate a normal working prior for each season, tier, competition, metric and ordered position combination with at least 20 records. Let $\tau^2$ be the positive part of group variance less mean squared standard error. With group mean $\mu$, shrink $d$ to $\mu+\tau^2(d-\mu)/(\tau^2+\mathrm{SE}^2)$. Next-season testing retains pairs unique in each adjacent season. This is a selected survivor population.
+
+On 24,689 strict regular pair-endpoint transfers, RMSE was 1.035 for zero change, 1.416 for raw prior and 1.045 for pooled prior. For 263 franchise-changing rows the same scores were 1.069, 1.597 and 1.123. Staff comparisons omit ambiguous coaches from known transitions. A season roster position is a coarse role proxy. No coaching effect is identified.
+
+As a post-design comparison, fit ridge coefficients with penalty one on prior-year pooled close and dunk edge sums divided by 400 to predict the BI19 additive residual. Learn only on earlier strict seasons. Missing edges contribute zero. Across 1,756,395 held controls in 2017--26, RMSE was 1.185662 for additive, 1.185763 for BI19 pooled edges and 1.185659 for the new extension. Retain additive. Prior acquisition models lack the same target.
+
+\textbf{Technical appendix.} Resolve constrained natural-language requests to a typed mechanism and cohort. Only the verifier can render a report. Reconstruct controls from BI17 keys, rejoin BI18 and event marks, recompute every game rate, sign test and rank, and resample paired games 2,000 times with seed 2001. Hash-gated local evidence, tamper tests and archived refusals guard the workflow. The verifier shares sources and operator with the search. Independent human review and verified observational opportunities remain open. The next proposed test is a prospectively balanced shortlist across mechanisms.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{volume} Databall 061. Who takes the shots when a teammate plays?
+\bibitem{mix} Databall 063. Fewer attempts, different shots?
+\bibitem{castle} Databall 064. Where did Castle get his dunks?
+\end{thebibliography}
+\end{document}

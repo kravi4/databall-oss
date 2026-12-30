@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{47}{Adaptive trajectory reconstruction}{Databall Research Foundations XVIII --- Adaptive Trajectory Reconstruction and Tail-Risk Optimization}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+We tested a recurrent defensive graph, failure alerts, particle smoothing and tail-aware learning on 1,200 sealed synthetic possessions. The locked system recovered 341 whole plays, 35 fewer than Sprint 17. RMSE rose from 4.099 to 4.381 feet. On the incumbent's hardest plays RMSE fell from 7.701 to 6.668 feet, yet the new worst decile reached 7.765 feet. Half of that decile consisted of newly difficult cases. We retain Sprint 17.
+\end{abstract}
+\section{What changed}
+An exposed replay of E \cite{prior} gives 5.149 feet with 37.83\% continuous recovery for XVII and 5.128 feet with 37.92\% for direct regression. The worst tenth accounts for 48.73\% of total squared error. We tested whether a warning head could redirect estimates during breakdowns. We report both a changing and a fixed tail to detect displacement of errors.
+
+\exhibit{Matched panels. H is whole possessions in percent}{{\small\begin{tabular}{lrrrrrrr}\toprule Panel & N & 17 ft & 17 H & Direct ft & Direct H & 18 ft & 18 H\\\midrule
+original & 1200 & 3.750 & 17.08 & 3.689 & 18.58 & 8.295 & 0.33\\
+transfer & 600 & 2.303 & 79.83 & 2.303 & 80.33 & 6.949 & 9.67\\
+zone & 300 & 4.636 & 14.67 & 4.669 & 14.67 & 8.032 & 1.67\\
+hard & 400 & 7.947 & 0.75 & 7.877 & 1.00 & 9.862 & 0.25\\
+follow & 1200 & 3.669 & 17.58 & 3.628 & 19.25 & 8.086 & 0.08\\
+F & 1200 & 4.099 & 31.33 & 4.133 & 31.25 & 4.381 & 28.42\\
+\bottomrule\end{tabular}}}
+
+Only F was unseen. Original, hard and follow reuse simulator A. Transfer and zone reuse B. Archived controls use identical masks on these panels. Both controls ran afresh on F. All 1,200 F queries scored with no exclusions or corrections. The largest loss of continuity against XVII occurred on transfer, down 70.16 percentage points. The new estimator regressed on all five exposed panels.
+\clearpage
+\section{What was hidden}
+One independent possession per seed, 188000 through 189199, yields 48,000 hidden points. One slot cycles through ten players with equal frequency. Each example contains the other nine and a ball on a $94\times50$ foot rectangle for 40 samples at 5 Hz. No support plays enter inference. The full estimate uses both earlier and later observations within those eight seconds. We ask whether it supports uninterrupted tactical reconstruction. A six-foot miss in one frame defeats continuity even if all other errors vanish.
+
+\textbf{Simulator F.} Sample a formation, its permutation, speed limits, pursuit coefficients and two delayed calls. Between nodes use $w(z)=10z^3-15z^4+6z^5$ for phase $z\in[0,1]$. This is the quintic solution with endpoints zero and one and both derivatives through order two zero at either end. Add sinusoidal feints, limit displacement and alternate ball targets. A defender moves toward goal $g$ by
+\[
+ v'=C_s(v+C_{.85}(\kappa(g-d)-.64v)),\quad d'=\Pi(d+v'),
+\]
+where $C$ caps vector length and $\Pi$ clips to the interior. A call changes the pursuit target after one to six ticks. A temporary fourth-index breakdown can override it. Labels describe the call, including when motion contradicts it. This abstraction permits contacts and does not simulate fouls or full biomechanics.
+
+\textbf{Independence limits.} We hashed the generator, fixed masks, protocol for success and sealed inputs before development. Duplicate, repeatability, speed and boundary tests passed. The same author designed development and test. Both use slot-aligned opponents and a common call vocabulary. F is independent of fitting but these structural assumptions narrow the experiment. We used no historical seasons, providers or transactions. Acquisition strata and real identities therefore have no support. No historical model with a different video input is a matched control.
+
+\section{Estimands and decision}
+For error $e_{it}=\|\hat x_{it}-x_{it}\|_2$ in feet let $u_i=\sum_t e_{it}^2/40$. Completing the square makes the conditional mean optimal for this loss, but it can average incompatible cuts. Define
+\[
+ R=\sqrt{\bar u},\quad H=\overline{\ind\{\max_t e_{it}\le5\}},
+ \quad T=\sqrt{120^{-1}\sum_{r=1081}^{1200}u_{(r)}} .
+\]
+Require $R<2.5$, $H>.65$ and $1-T/T_{17}\ge .30$ simultaneously. Ranking separately tests marginal risk. Holding the worst 120 from XVII fixed measures repair of its mistakes. Selection on high reference error favors apparent repair.
+\clearpage
+\section{Learning and filtering}
+Development uses three sets of 1,800 noisy pursuit walks. Seeds 17, 27 and 41 initialize separate six-epoch AdamW fits at .009. For each visible opponent a shared 24-unit GRU ingests ten features including position, displacement, nearest visible teammate distance, ball offset, side and matching slot. Mask first. Let $q_j$ denote a three-foot rim-directed adjustment to opponent $j$ with sign reversed for an attacker. The network computes
+\[
+ p=\sum_j {\rm softmax}_j(a_j+3\ind_{\rm slot})(q_j+2b_j).
+\]
+The slot prior multiplies prior odds by $e^3$. A separate edge classifier predicts the defender's nominal opponent. In D we blend its expected anchor into the path with weight .35 times switch, trap and rotation probability on defense. Edge labels omit help deviations. Shared heads predict six call classes with inverse frequency weighting, delay in ticks and a two-tick exceedance probability by binary cross entropy. The latter targets the evolving raw estimator. Calibration for the final blend is a transfer question.
+
+\textbf{F.} Refits compare mean square, $4\sqrt{1+e^2}$, a tail objective, repetition of the hardest 360 training examples and adaptive weights. The tail objective adds .12 times the top batch decile mean, .4 times mean log-sum-exp of frame distances and .2 times mean squared excess over 3.6 feet per tick. The top fraction estimates the empirical upper conditional mean \cite{risk}. Log-sum-exp exceeds the maximum by at most $\log40$ in numerical foot units. Adaptive training weights $u$ by its detached ratio to running training difficulty clipped to $[.5,2]$. Coefficients absorb units. The tail gradient emphasizes observations that may be unidentifiable.
+
+\textbf{B, C and E.} Each of 24 particles retains or redraws its opponent from the learned graph with redraw probability $.025+.35h$ for risk $h$. Move .62 toward that anchor with Gaussian noise of scale $.12+.42h$. Multiply weights by $\exp(-\|x-p\|^2/[2(3+7h)^2])$. This is a compatibility score using shared observations, so interpreting it as an independent sensor likelihood would double-count evidence. Normalize in log space and resample systematically below $1/\sum w^2=13.2$ \cite{smc}. Record weighted means immediately, after five ticks and from terminal ancestry. Ancestry storage uses $O(24T)$ space and naive path copying takes quadratic time in horizon $T$.
+
+The integrated arm uses 36 percent backward particles and 64 percent adaptive regression before D, then mixes in 32 percent centered seven-tick smoothing. Risk raises the direct control weight from .12 to at most .54. Project to feasible speed and court with spacing adjustments. B removed fixes the low weighting and branching rates. E removed uses online particles without the centered filter. The embedded direct control remains offline. Only the standalone causal and lag arms bound future access.
+\clearpage
+\section{Risk and ablation results}
+\exhibit{F. Feet except H in percent. Quantiles use episode RMS}{{\small\begin{tabular}{lrrrrrrr}\toprule Arm & R & H & Tail & Fixed & Median & P90 & P99\\\midrule
+refit & 5.185 & 23.83 & 9.626 & 6.969 & 4.253 & 7.678 & 12.037\\
+robust & 5.573 & 33.00 & 10.990 & 7.210 & 4.055 & 8.710 & 13.100\\
+tail & 5.168 & 21.17 & 9.424 & 6.846 & 4.318 & 7.464 & 11.431\\
+mine & 5.253 & 14.75 & 9.216 & 6.909 & 4.492 & 7.433 & 11.275\\
+adaptive & 5.339 & 13.00 & 9.313 & 6.858 & 4.604 & 7.467 & 11.641\\
+causal & 5.385 & 26.67 & 10.444 & 7.112 & 4.068 & 8.080 & 12.635\\
+lag & 5.402 & 26.33 & 10.492 & 7.150 & 4.070 & 8.086 & 12.806\\
+back & 5.429 & 25.08 & 10.512 & 7.162 & 4.135 & 8.085 & 12.822\\
+noalert & 5.790 & 25.08 & 11.110 & 7.347 & 4.479 & 8.819 & 13.338\\
+none & 4.863 & 24.25 & 8.845 & 6.817 & 4.038 & 7.134 & 11.044\\
+B & 4.465 & 28.17 & 7.958 & 6.751 & 3.782 & 6.383 & 9.897\\
+C & 4.928 & 28.92 & 9.274 & 6.831 & 3.914 & 7.499 & 11.387\\
+D & 4.859 & 24.08 & 8.829 & 6.823 & 4.032 & 7.180 & 11.044\\
+E & 4.851 & 24.33 & 8.811 & 6.799 & 4.041 & 7.123 & 10.970\\
+F & 5.002 & 16.25 & 8.598 & 6.736 & 4.337 & 6.940 & 10.735\\
+BC & 4.460 & 30.75 & 8.145 & 6.734 & 3.685 & 6.569 & 10.103\\
+BCD & 4.455 & 30.17 & 8.122 & 6.743 & 3.691 & 6.562 & 10.103\\
+BCDE & 4.439 & 31.33 & 8.090 & 6.726 & 3.683 & 6.490 & 10.066\\
+BCDEF & 4.381 & 28.42 & 7.765 & 6.668 & 3.734 & 6.238 & 9.535\\
+CDEF & 4.883 & 24.42 & 8.896 & 6.710 & 4.067 & 7.160 & 11.054\\
+BDEF & 4.464 & 24.58 & 7.636 & 6.680 & 3.891 & 6.177 & 9.534\\
+BCEF & 4.383 & 28.17 & 7.761 & 6.662 & 3.726 & 6.163 & 9.535\\
+BCDF & 4.396 & 28.00 & 7.790 & 6.684 & 3.744 & 6.268 & 9.699\\
+prior & 4.099 & 31.33 & 7.701 & 7.701 & 3.354 & 6.048 & 9.419\\
+base & 4.133 & 31.25 & 7.745 & 7.743 & 3.424 & 6.072 & 9.510\\
+\bottomrule\end{tabular}}}
+
+Prior denotes XVII and base its frozen direct readout. None uses a projected mean-square refit with fixed direct weight. Letters select components with shared heads. A is always the evaluation design. BCDE doubles as the omission of F. Matched refits vary loss or example sampling. Adding F to BCDE reduced tail error but lost 35 complete plays. Robust training gave 33\% continuity at substantial tail cost. These are diagnostics and cannot replace the prespecified candidate.
+
+\clearpage
+\section{Where the possessions failed}
+\exhibit{Distance in feet, point hits and violations in percent}{{\small\begin{tabular}{lrrrrr}\toprule Arm & ADE & FDE & Hit & Violation & First (s)\\\midrule
+prior & 3.162 & 3.423 & 82.65 & 0.00 & 5.186\\
+base & 3.196 & 3.442 & 82.20 & 0.00 & 5.151\\
+BCDEF & 3.492 & 4.466 & 79.18 & 0.00 & 5.039\\
+causal & 3.982 & 5.127 & 77.12 & 0.21 & 5.012\\
+lag & 3.990 & 5.132 & 77.09 & 0.46 & 4.981\\
+back & 4.020 & 5.132 & 76.89 & 0.90 & 4.848\\
+adaptive & 4.356 & 5.844 & 69.30 & 0.01 & 3.758\\
+\bottomrule\end{tabular}}}
+
+ADE averages distances and FDE uses the last sample. First miss time is capped at eight seconds. Violations count court or speed breaches. Projection removes these violations while leaving tactical errors. Offense RMSE was 4.775 feet against 3.948 on defense. Among 859 failures the first miss occurred at 3.86 seconds on average, 1.67 seconds after the first scheduled response. The next hit took 1.87 seconds with 200 censored at the boundary. A one-tick rise above one foot triggered the change detector in 905 plays. First failures coincided with 306 rotations, 154 switches and 152 traps. Timing does not establish causation.
+
+\textbf{Calibration.} At a .5 alert threshold we saw 24,008 alerts across 45,600 opportunities. Precision was 24.07\% and recall 57.91\% for a miss two ticks later. First alert preceded first miss by 1.57 seconds on average among 687 plays with both, including late warnings. Mean squared probability error was .258 versus .171 for a retrospective prevalence oracle. In the highest occupied bin the mean prediction .673 exceeded the observed .257. A raw model warning does not transfer reliably to the blended estimator.
+
+\exhibit{Scheduled defense. Recall in percent}{{\small\begin{tabular}{lrrr}\toprule Action & Truth & Calls & Recall\\\midrule
+Base & 13189 & 17338 & 63.80\\
+Help & 6968 & 534 & 1.26\\
+Switch & 7276 & 6634 & 17.74\\
+Trap & 6669 & 9929 & 30.80\\
+Rotate & 7339 & 3667 & 20.36\\
+Closeout & 6559 & 9898 & 27.46\\
+\bottomrule\end{tabular}}}
+
+All six classes appeared. Accuracy was 31.55\% versus 27.48\% for constant majority. Macro F1 averages twice true positives divided by actual plus predicted counts over classes and reached .250. Nominal matchup accuracy was 76.19\% on hidden defenders. Delay absolute error on active calls was .328 seconds. First onset error was 1.589 seconds with no predicted onset coded as eight seconds. Help almost disappeared despite balanced supervision.
+\clearpage
+\section{Revision and identity}
+Mean effective sample size was 18.87. There were 2,325 resampling steps with 12.71 distinct initial ancestors surviving on average. A hindsight selector choosing one entire path per episode reached 4.814 feet versus 5.429 for backward weighting. The path envelope contained only 45.51\% of true coordinate components. It has no nominal coverage guarantee. The online filter beat both revisions. The filter took .53 seconds for F and the full candidate menu took 6.67 seconds excluding control construction and scoring.
+
+\exhibit{Reassignment stress test on the first 120 F possessions}{{\small\begin{tabular}{lrrrrrr}\toprule Hidden & Return & R & IDF1 & Swaps & Close plays & Close IDF1\\\midrule
+1 & 0 & 6.722 & 77.04 & 0 & 0 & --\\
+1 & 1 & 6.077 & 69.17 & 0 & 0 & --\\
+2 & 0 & 12.369 & 71.43 & 173 & 70 & 69.89\\
+2 & 1 & 6.482 & 65.40 & 132 & 68 & 64.03\\
+3 & 0 & 14.135 & 70.32 & 447 & 115 & 71.05\\
+3 & 1 & 6.067 & 65.74 & 312 & 113 & 66.16\\
+4 & 0 & 14.995 & 68.97 & 807 & 120 & 68.97\\
+4 & 1 & 6.167 & 64.52 & 610 & 120 & 64.52\\
+5 & 0 & 15.545 & 69.97 & 1311 & 120 & 69.97\\
+5 & 1 & 6.040 & 65.03 & 943 & 120 & 65.03\\
+\bottomrule\end{tabular}}}
+
+We reuse the XVII secondary solver. Rank uncovered opponents, soften assignment costs by alternating row and column normalization, then select the highest probability permutation. When return is one, observed ticks 7 and 32 condition the assignment and linearly revise the interior deviations. Return zero erases the whole window. Different lengths prevent interpreting differences as pure effects. We hide one through five teammates. Close means two erased players pass within five feet, a proxy for crossing. IDF1 maximizes five-foot-valid identity matches under one global permutation divided by the equal number of predicted and true player samples. Swaps count frame correspondence changes. Cold identity remains ambiguous. This diagnostic does not establish identity performance for an integrated multi-player release.
+
+A post-lock development fixture forced opposing horizontal paths with staggered vertical offsets and perfectly coupled defenders in 120 windows. With visible returns, IDF1 ranged from 97.90\% to 100\% for two to five missing players. These deliberately simple crossings show why a favorable fixture can mislead.
+
+\textbf{Negative control.} After locking the evaluation we permuted offensive slots on 300 development queries with matching relabeling. Raw adaptive RMSE rose from 10.249 to 17.568 feet. Even the unpermuted result was weak. We cannot infer that all regressions result from indexing. A useful follow-up removes slot bonuses, randomizes correspondences and tests relabeling invariance before reserving more games.
+\clearpage
+\section{Uncertainty and decision}
+Ten thousand paired possession resamples retain entire paths, reranking tails for each draw. Central percentile intervals for XVIII minus XVII were $[.171,.391]$ feet and $[-5.58,-.42]$ percentage points. Against direct regression they were $[.140,.360]$ and $[-5.33,-.25]$. Relative tail gain versus XVII was about $-.83\%$ with interval $[-6.62,4.63]\%$. Against direct the interval was $[-6.07,4.98]\%$. We repaired 104 failed plays while losing 139 formerly successful ones. The fixed cohort gain of 13.4\% cannot satisfy the moving-tail decision rule.
+
+At worst Bernoulli variance, $1.96/(2\sqrt{1200})$ gives about 2.83 percentage points of marginal sampling precision. The interval excludes variation in training seeds or simulator choice. These exploratory intervals across three endpoints and two comparisons carry no familywise claim. We make no significance-based selections among 25 arms. No objective passed. Preserve the incumbent until a new sealed evaluation meets all three.
+
+\appendix
+\section{Audit and reproducibility}
+In a private replica follow the study register. Verify the design digest, generate development data, train each seed, test perturbations, verify the lock, compute the controls and candidates, then inspect scores. Hidden coordinate substitution left observations unchanged. Changing observations from tick 21 onward preserved predictions through tick 20 online and 15 with lag. Recomputed aggregates and film targets matched saved rows. We used local CPU and local compilation. Study files omit private case data. This study supports no personnel recommendations or provider-data permissions.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Databall. Research Foundations XVII. Local study 046, 2026.
+\bibitem{risk} R. Rockafellar and S. Uryasev. Optimization of conditional value-at-risk. Journal of Risk, 2000.
+\bibitem{smc} A. Doucet, N. de Freitas and N. Gordon, eds. Sequential Monte Carlo Methods in Practice. Springer, 2001.
+\end{thebibliography}
+\clearpage\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.67\linewidth]{forest.pdf}\\[5pt]
+\includegraphics[width=.67\linewidth]{diagnostic.pdf}
+\caption{First F query above and first familiar A query below at 4.4 seconds. Each line connects the reconstructed position to the erased target. Films additionally show the largest miss in each panel.}
+\end{figure}
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{58}{Court geometry and player identity}{Databall Research Foundations XXIX --- Continuous Camera Calibration, Persistent Visual Identity and Joint Basketball Reconstruction}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+On 1,200 new synthetic possessions the frozen offline system recovered both players continuously in 1,004 cases, compared with 801 for the previous hybrid. Named accuracy reached 99.39 percent and radial RMSE was 0.98 feet. All three goals passed. A five-component ablation retained more complete possessions. The main unresolved question is when to revise the initial player position using later sightings.
+\end{abstract}
+
+\section{Can a visual system close the oracle gap?}
+Consider two teammates crossing at the elbow. A camera jump can displace both even when their jersey numbers are clear. Conversely, one swapped number can corrupt an otherwise accurate reconstruction. Study 057 \cite{o} motivated improving geometry and identity together. We ask whether these effects survive a new draw from a related renderer without known starting positions.
+
+Recomputing from saved O trajectories reproduced 674 integrated successes (56.17 percent), 748 hybrid (62.33 percent), 1,121 with matched identities and exact camera (93.42 percent) and 1,181 with all interventions (98.42 percent). Of the remaining 19, 13 first failed before the affected name was visible and six during internal gaps. We used O for diagnosis and reliability fitting. No NBA media, historical acquisition samples or provider coordinates were used.
+
+\textbf{P stimulus.} Seeds 929000 through 930199 modify the weave timing, offensive movement frequencies, crop center, zoom, shear, cut timing, JPEG quality and jersey obstruction. Players, ball and camera share the O rendering family. The motion generator, grid, masks and hashes were fixed before development. Regeneration matched and no exact trajectory digest overlapped O. This does not prove independence from the earlier generator's design.
+
+All 241,200 input frames are distinct acquisition opportunities. The tracker receives pixels through frozen crops, optical flow and court measurements. It predicts ten names before the evaluator selects the same two original teammates for every target tick. The scorer has exclusive use of simulator trajectories and occurrence masks for P diagnostics. All 1,200 rosters remained. There were 397 pairs coming within two feet on at least one scored tick, 45 rosters with a player horizontally offscreen at start and 39 pairs with an unavailable target at start. These groups overlap.
+
+\clearpage
+\section{A and B. Recovering court geometry}
+The camera family maps feet $(x,y)$ to pixels $(u,v)$ by
+\[
+ u=\frac{a(x-65.75)+b(y-25)+c}{1+0.002y},\qquad
+ v=\frac{4.15y+43}{1+0.002y}.
+\]
+Scale, shear and horizontal offset vary by frame. The vertical mapping is known by construction. Inverting the second equation gives $y=(v-43)/(4.15-0.002v)$. At a sampled row the long arc predicts $x=88.75-\sqrt{23^2-(y-25)^2}$. This turns stripe localization into an approximately linear solve for the three horizontal parameters. A single vertical stroke cannot distinguish scale from translation.
+
+A uses a coarse arc search followed by four reweighted least squares updates. For projected stripe residual $r$ in pixels, the bounded loss $r^2/(1+(r/s)^2)$ gives a derivative proportional to $r[1+(r/s)^2]^{-2}$. Use this weight with widths 7, 4, 3 and 2 pixels, damping the normal equations. The lane, free throw circle and outer lines contribute additional rows. A seven-frame median checks consistency. Weak anchors fall back to the earlier calibration. The floor brightness estimate uses a sampled blue-channel order statistic. An early fixed bright threshold often missed dim stripes and a chroma test rejected blended edges. On 30 exposed rosters, the latter exceeded two feet of approximate probe error in 93.15 percent of frames versus 6.57 percent with adaptive brightness.
+
+B interpolates accepted anchors. Up to 28 background corners provide a median horizontal flow adjustment. Adjacent frames with center displacement above 12 pixels or shear change above 0.4 receive no smoothing across that boundary. Support determines how strongly to trust the displacement. This is retrospective interpolation and can bridge missing cut evidence.
+
+\exhibit{Camera diagnostics on P}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Arm & Median & P95 & Bad pct & Foot & Count & Late & Censored\\\midrule
+hybrid & 0.20 & 2.21 & 8.87 & 0.76 & 1774456 & 133 & 0\\
+A & 0.11 & 0.50 & 1.13 & 0.37 & 1874355 & 0 & 0\\
+B & 0.22 & 2.64 & 3.87 & 0.75 & 1886247 & 142 & 0\\
+AB & 0.10 & 0.32 & 0.35 & 0.34 & 1886477 & 1 & 0\\
+\bottomrule\end{tabular}}}
+
+At each tick measure the largest horizontal inverse error at four combinations of $x=55,90$ and $y=5,45$ feet. Median and P95 condition on finite estimates. Bad includes unavailable or over three feet. Foot is matched proposal RMSE on each arm's accepted set. On the same 1,774,456 matched points RMSE fell from 0.76 to 0.34 feet. Late counts cuts taking over 0.2 seconds to first return within one foot. AB reduced P95 latency from 0.64 to 0.16 seconds, although A alone recovered faster. No case was censored.
+
+\clearpage
+\section{C through F. Maintaining named paths}
+\textbf{C.} Four bidirectional updates combine the frozen jersey reader with shared latent appearance features, backward optical flow and court distance. For same-team adjacent candidates $i,j$, a kernel uses squared displacement in feet, appearance mismatch and pixel flow agreement. Divide by the larger row or column sum with a floor of 0.6. Add adjacent identity messages with weight 0.64 and normalize. The forward tracker competes for assignments. Reject duplicated within-team observations after fusion, preferring stronger named support. Missing names can remain unobserved. This is local association with persistent state, without a new identity embedding network.
+
+\textbf{D.} Alternate a named sighting decision with a robust correction shared by player paths. The working objective combines reprojection fidelity, identity evidence, local acceleration, geometry and continuity. Rather than fitting five global loss weights, we approximate these terms with explicit thresholds and damped local updates. Given confidence $c$, neighbor support $n$, sighting residual $e$ and path curvature $d$, form
+\[
+ p=\sigma(2.4(c-.55)+.55n-.72\min(e,4)+\min(d,2)).
+\]
+Require stable evidence and either $p>.66$ or at least five supporting neighbors. For midpoint residual $r_j$ of each observed player, set $w_j=(1+\|r_j\|^2/.52^2)^{-1}$. Minimizing $\sum_j w_j\|r_j-\delta\|^2+3\|\delta\|^2$ gives $\delta=\sum_j w_jr_j/(3+\sum_j w_j)$. Apply 75 percent damping toward this estimate. Mean proposed update discrepancies across batches were 0.0340, 0.0087 and 0.0044 feet. Three iterations do not prove convergence. Coordinated player motion can resemble camera motion.
+
+\textbf{E.} Fit a ten-by-five table from maximum jersey probability and crop quality on the first 150 O rosters. With $k$ correct reads among $n$ proposals, use $(k+1)/(n+2)$. Downweight unreliable crops and compare the forward track with recurring high-confidence sightings. P proposal calibration error was 0.21 percentage points using ten bins weighted by count. Labels use same-team nearest-foot matches within six pixels. This is a proxy for correct reads, not calibrated trajectory uncertainty.
+
+\textbf{F.} Find the earliest coherent sighting for each name. Limit displacement over the next five frames to three feet, backcast at most 1.35 such steps and shrink delayed estimates toward a nearby initialized player. Clip to court bounds. This weak relational prior can select a teammate. The policy can revise a visible start, a consequential limitation.
+
+\clearpage
+\section{Evaluation and decision}
+Observe ticks $0,2,\ldots,400$ on the 50 Hz clock. Evaluate only $3,13,\ldots,393$. For error $e_{rtj}$ in feet on roster $r$, scoring instant $t$ and name $j$, the estimators are
+\[
+ \widehat V=\frac{\sum_r\ind\{\max_{tj}e_{rtj}\le5\}}{1200},\quad
+ \widehat A=\frac{\sum_{rtj}\ind\{e_{rtj}\le5\}}{96000},\quad
+ R=\sqrt{\frac{\sum_{rtj}e_{rtj}^2}{96000}}.
+\]
+One miss by six feet with 79 other hits gives 98.75 percent named and zero whole credit. No relabeling or exclusion is permitted. The full candidate needed over 71 percent whole, over 99 percent named and under 1.5 feet simultaneously.
+
+\exhibit{P controls, full candidate and privileged comparisons}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Arm & Whole & Named & Feet & Gain & Fixed & Lost & Tail & Switches\\\midrule
+live & 4.08 & 87.50 & 5.09 & -62.67 & 2 & 754 & 27.49 & 6191\\
+integrated & 56.50 & 97.85 & 1.92 & -10.25 & 66 & 189 & 24.55 & 2885\\
+hybrid & 66.75 & 98.05 & 1.69 & 0.00 & 0 & 0 & 16.99 & 2938\\
+ABCDEF & 83.67 & 99.39 & 0.98 & 16.92 & 246 & 43 & 11.20 & 1919\\
+BC & 94.33 & 99.81 & 0.62 & 27.58 & 333 & 2 & 6.56 & 1369\\
+hybridBC & 94.08 & 99.80 & 0.62 & 27.33 & 331 & 3 & 6.57 & 1385\\
+ABCDEFG & 99.25 & 99.97 & 0.25 & 32.50 & 390 & 0 & 2.71 & 245\\
+\bottomrule\end{tabular}}}
+
+Whole and named are percentages. Gain is points versus hybrid. Fixed and lost count changed roster outcomes. Tail averages the largest 120 roster maxima in feet. Switches count changes of nearest same-team truth within five feet at both adjacent targets. The proxy can change at crossings even when the correct name persists. The live baseline uses only first-frame initialization and causal filling. A prefix perturbation check passed. Its simpler decoder confounds comparisons with offline inference.
+
+In this table only, BC and hybridBC are study 057 matched-identity and camera interventions. ABCDEFG uses visible projected feet, exact identities and camera, availability, ball and reappearance anchors, then chooses a whole path between both privileged trackers. Complete masks need no appearance reader under exact identity. The full visual candidate trails integrated BC by 128 possessions and the full reference by 187. These are conditional bounds for fixed procedures.
+
+\exhibit{Full candidate and paired hybrid comparisons}{{\footnotesize\begin{tabular}{lrrrr}\toprule Outcome & Estimate & 95 pct & Adjusted & Paired difference\\\midrule
+Whole & 83.67 & [81.58, 85.83] & [81.08, 86.25] & [14.33, 19.50]\\
+Named & 99.39 & [99.29, 99.49] & [99.27, 99.51] & [1.16, 1.53]\\
+RMSE & 0.98 & [0.88, 1.08] & [0.86, 1.10] & [-0.82, -0.60]\\
+\bottomrule\end{tabular}}}
+
+Draw 5,000 bootstrap samples of 1,200 rosters with replacement, seed 41. Preserve all 80 points and matched arms per roster. Recompute square roots after averaging. Adjusted percentile limits allocate the two-sided 5 percent budget across three endpoints by Bonferroni. Even those limits clear the goals. The paired column uses ordinary 95 percent intervals. Shared imagery rules and O-based development limit transfer. There is no repeated training uncertainty estimate.
+
+\clearpage
+\section{Component attribution and adverse findings}
+\exhibit{Single changes and cumulative integration}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Arm & Whole & Named & Feet & Gain & Fixed & Lost & Tail & Switches\\\midrule
+A & 78.67 & 98.90 & 1.30 & 11.92 & 149 & 6 & 14.62 & 2373\\
+B & 74.17 & 98.66 & 1.44 & 7.42 & 111 & 22 & 14.85 & 2760\\
+C & 71.17 & 98.45 & 1.51 & 4.42 & 72 & 19 & 15.19 & 2597\\
+D & 66.17 & 98.27 & 1.58 & -0.58 & 13 & 20 & 16.52 & 2927\\
+E & 67.50 & 98.37 & 1.49 & 0.75 & 72 & 63 & 15.31 & 2630\\
+F & 65.25 & 98.09 & 1.60 & -1.50 & 17 & 35 & 15.39 & 2951\\
+AB & 79.00 & 98.89 & 1.30 & 12.25 & 154 & 7 & 14.73 & 2385\\
+ABC & 84.33 & 99.25 & 1.11 & 17.58 & 227 & 16 & 12.25 & 2027\\
+ABCD & 84.67 & 99.36 & 1.03 & 17.92 & 231 & 16 & 12.05 & 1998\\
+ABCDE & 85.17 & 99.40 & 1.00 & 18.42 & 242 & 21 & 11.47 & 1914\\
+ABCDEF & 83.67 & 99.39 & 0.98 & 16.92 & 246 & 43 & 11.20 & 1919\\
+\bottomrule\end{tabular}}}
+
+Each single change starts at the hybrid. Camera calibration repaired 149 possessions and damaged six. Combining calibration and flow recovered 79.00 percent. Adding identity messages raised this to 84.33 percent. The joint adjustment alone decreased whole recovery. Results are descriptive because the development process explored related methods. Additive credit would double count shared repairs.
+
+\exhibit{Removal experiments with remaining components listed}{{\footnotesize\begin{tabular}{lrrrrrrrr}\toprule Arm & Whole & Named & Feet & Gain & Fixed & Lost & Tail & Switches\\\midrule
+BCDEF & 77.33 & 99.17 & 1.16 & 10.58 & 196 & 69 & 11.64 & 2309\\
+ACDEF & 83.08 & 99.39 & 0.97 & 16.33 & 240 & 44 & 11.07 & 1915\\
+ABDEF & 80.75 & 99.26 & 1.00 & 14.00 & 227 & 59 & 11.52 & 2066\\
+ABCEF & 83.33 & 99.38 & 0.99 & 16.58 & 242 & 43 & 11.20 & 1930\\
+ABCDF & 83.42 & 99.37 & 0.96 & 16.67 & 237 & 37 & 11.26 & 2006\\
+ABCDE & 85.17 & 99.40 & 1.00 & 18.42 & 242 & 21 & 11.47 & 1914\\
+ABCDEF & 83.67 & 99.39 & 0.98 & 16.92 & 246 & 43 & 11.20 & 1919\\
+\bottomrule\end{tabular}}}
+
+The ABCDE challenger recovered 1,022 possessions. Adding F rescued 11 but lost 29, a paired change of $-1.50$ points with an exploratory 95 percent interval of $[-2.58,-0.50]$. It slightly reduced RMSE. Among 39 initially unavailable pairs it rescued one and lost three. A lack of startup visibility explains only part of the regression. The full system missed 60 possessions at the first target and 196 at any point. It recovered 84.55 percent of rotation cases versus 63.18 percent for the hybrid.
+
+The primary result remains 1,004 successes and 95,414 named hits. Freeze ABCDE as a challenger. Test a policy that retains reliable starts and limits later revision to demonstrable missingness. Require over 90 percent continuity on a new panel of 1,200 while retaining named accuracy above 99 percent and RMSE below one foot. This requires 1,081 successes, 59 beyond the challenger on P. Do not select or deploy a production tracker on these results.
+
+\clearpage
+\section{Reproduction, limits and visual audit}
+The Sprint 29 register links the frozen code, seeds, prior checkpoints, prediction digests, resource ledger and source archives. The earlier decoder averages seeds 17, 27 and 41. Proposal association costs scale quadratically with candidates per frame. Kernel decoding uses four temporal passes and three local refinement passes. All jobs used local CPU. The ledger includes failed development and reporting attempts. The first scoring attempt requested a separate hybrid camera key. Both controls share the integrated camera cache. Correcting the lookup required no new inference or candidate change.
+
+P reuses the court style, vertical camera family and player renderer from study 056 \cite{p}. A more general camera, different arena and uncertain clock could reverse the gains. No media rights or real-data training clearance follows. Preserve private synthetic records and independent review gates. Separate named continuity and tactical assignment before using reconstructed paths in roster analysis.
+
+\begin{thebibliography}{9}
+\bibitem{p} Databall. Foundations XXVII, study 056. Visual initialization, 2026.
+\bibitem{o} Databall. Foundations XXVIII, study 057. Oracle interventions, 2026.
+\end{thebibliography}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.55\linewidth]{forest.pdf}\\[2pt]
+\includegraphics[width=.65\linewidth]{diagnostic.pdf}
+\caption{Top, a withheld illustration from the largest named-hit gain. Bottom, percentage of all rosters first lost in each second. The films also show the largest loss and two rotations.}
+\end{figure}
+\end{document}

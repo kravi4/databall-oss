@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{57}{Where possession tracking breaks}{Databall Research Foundations XXVIII --- Oracle Experiments, Reconstruction Failure Attribution and Real-World Validation Readiness}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+Camera calibration gave the largest individual continuity improvement on both frozen trackers. Conditioning on correct matched identities and camera parameters recovered 1,121 of 1,200 synthetic possessions. Adding visible detections recovered 60 more. Even a hindsight selector across eleven existing trajectory candidates recovered only 852. These are conditional limits on an exposed experiment. No real footage was scored.
+\end{abstract}
+\section{What the seven interventions can identify}
+An analyst following a switch needs the same two names to stay attached to their paths. A single bad exchange can ruin an otherwise accurate eight-second record. We ask where a fixed visual system loses that continuity on exposed Simulator O \cite{o}. This is retrospective engineering attribution. The query population is synthetic, so historical seasons, transaction cohorts and prospective transfer claims are outside the estimand.
+
+Each roster supplies 201 observation instants on ticks $0,2,\ldots,400$ at 50 ticks per second. Score the original two names on 40 disjoint instants $3,13,\ldots,393$. Keep fallback estimates and every roster. Let $e_{rtj}$ denote the Euclidean position error in feet for roster $r$, time $t$ and player $j$. With 1,200 rosters and 96,000 targets, report
+\[
+ v_r(S)=\ind\{\max_{t,j} e_{rtj}(S)\le5\},\quad
+ V(S)=\frac1{1200}\sum_r v_r(S),\quad
+ R(S)=\sqrt{\frac{\sum_{rtj}e_{rtj}^2(S)}{96000}} .
+\]
+Named accuracy averages the same threshold over points. One 5.1-foot miss among 79 hits gives 98.75 percent named and zero whole credit. No post-hoc relabeling is available. Lower $R$ and higher $V$ are preferred. All inference is offline. The reader, repair code, earlier forward association alternative and three decoder seeds from study 055 \cite{n} remain fixed. No parameters, confidence thresholds or camera settings were fit to these outcomes.
+
+\textbf{A and B.} Recreate the original torso ownership masks with depth ordering, ball overlap and replay panel. Keep at least 60 torso pixels and an in-frame foot. Sort anonymously by image position. Save packed visible masks and tight boxes, feed the projected integer foot and re-read appearance and flow. The reader sees the box crop. Masks define its support bounds. This cannot isolate recall from crop and localization changes. For identity alone, match raw proposals to one same-team projected foot within six pixels in increasing distance order. Set the matched jersey likelihood to one. Unmatched proposals receive zero identity evidence and retain their coordinates. This operational identity oracle is conditional on matching. Overlap, team mistakes and unresolved clutter prevent certifying every proposed identity. With A, the synthetic source directly identifies every returned detection for B.
+
+\section{Timing, interventions and inference}
+\textbf{C and D.} Use the original camera scale, skew and translation. With image location $(u,v)$ the inverse court transform is
+\[
+ y=(v-43)/(4.15-0.002v),\qquad x=[u(1+0.002y)-b(y-25)-c]/a .
+\]
+Here $a$ is horizontal scale, $b$ is centered shear and $c$ the center offset. Keep pixel quantization. A scalar versus vector arithmetic mismatch in the first extraction triggered a renderer assertion. We compared projected pixels at every acquisition tick, regenerated affected records using the original matrix product and repeated early batches before scoring. Spot checks compare three mask frames per roster. The synthetic cut and projection formulas follow the renderer clock convention, including its tick divisor of 25. Scoring time uses 50.
+
+D labels each name as foot outside frame, insufficient visible torso, or visible. Zero unavailable likelihoods before initialization and tracking. Suppress unavailable updates before trajectory repair while keeping the frozen initial estimate. Visibility conveys identity-specific absence. It supplies no hidden position.
+
+\textbf{E and F.} Replace the ball at input instants immediately before decoding. Only downstream features can benefit. As a secondary tactical proxy, compare the nearer of the two names to the ball against the true nearer name at the withheld ticks. This measures spatial responsibility only loosely. It cannot establish who should rotate. F inserts the named point on a transition from unavailable to visible, never at tick zero. The smoother can use this anchor retrospectively. Count only pre-return targets in each gap and separate right censoring. Reported intervals describe the acquisition rule rather than every physical occlusion.
+
+\textbf{G.} Freeze full candidate arrays before examining scores. Select one trajectory pair per roster from integrated and hybrid by minimizing misses, then squared error. Zero misses wins whenever available. The union of successful candidates is thus an exact check. Separately allow switching the pair jointly each frame. An exploratory bank adds nine prelisted historical outputs. Neither selector is available at inference.
+
+\textbf{Procedure.} Cache projected observations, vary the four perception bits, reconstruct twice, then vary both decoder input bits. Store predictions and digest them. Apply G after freezing. This yields 64 physical inputs per tracker and 128 scored arms per starting tracker. With fixed trajectories, table construction scales as $O(2^7NTJ)$ for $N$ rosters, $T$ target ticks and $J$ names. Training variance and independent generator variance are outside this design.
+\clearpage
+\section{Which source is worth improving first?}
+The control reproduced 56.17 percent whole accuracy, 97.34 percent named accuracy and 2.19 feet RMSE. The earlier forward tracker with the same reader recovered 62.33 percent. Both controls matched the historical success vectors. All 1,200 rosters remained eligible and all returned finite predictions. Of 1,919,777 raw proposals, 1,918,970 had a match under B. That count measures associations, not a validated identity precision.
+
+\exhibit{Individual substitutions on the integrated system}{{\footnotesize\begin{tabular}{lrrrrrrr}\toprule Source & Whole & Named & RMSE & Gain & Adjusted interval & Fixed & Lost\\\midrule
+base & 56.17 & 97.34 & 2.19 & 0.00 & [0.00, 0.00] & 0 & 0\\
+A & 65.00 & 98.22 & 1.73 & 8.83 & [5.17, 12.42] & 191 & 85\\
+B & 71.50 & 98.39 & 1.50 & 15.33 & [12.40, 18.26] & 194 & 10\\
+C & 73.67 & 98.76 & 1.71 & 17.50 & [14.50, 20.58] & 215 & 5\\
+D & 57.33 & 97.46 & 2.10 & 1.17 & [0.33, 2.17] & 15 & 1\\
+E & 56.25 & 97.34 & 2.19 & 0.08 & [0.00, 0.33] & 1 & 0\\
+F & 58.92 & 97.81 & 1.98 & 2.75 & [1.50, 4.08] & 34 & 1\\
+G & 67.50 & 98.08 & 1.75 & 11.33 & [9.00, 14.00] & 136 & 0\\
+ABCDEFG & 98.42 & 99.93 & 0.35 & 42.25 & [38.50, 46.17] & 507 & 0\\
+\bottomrule\end{tabular}}}
+
+A denotes visible detection, B matched identity, C camera, D visibility, E ball, F reappearance and G whole selection. Whole and named columns are percentages. Gains and intervals are percentage points. Distances are feet. The last row is descriptive. For a given change, repairing $a$ failures and losing $b$ previous successes gives $100(a-b)/1200$ points. Thus the camera result is $(215-5)/12=17.50$. Detection had a positive average effect but broke 85 successes. A new crop can hurt a fixed reader even when localization improves.
+
+\subsection*{Dependence and uncertainty}
+For each of 5,000 draws, sample 1,200 roster indices with replacement using seed 41. Hold the sampled indices fixed across arms. Compute paired changes in whole and named rates and recompute RMSE from the sampled mean squared error before differencing. The saved record includes ordinary percentile limits. For seven primary whole comparisons the table uses tail probabilities $0.025/7$ and $1-0.025/7$. The union bound motivates this adjustment given valid marginal coverage. Percentile coverage is approximate and the extreme quantiles use few draws. The ranking is descriptive. The camera and identity intervals overlap.
+
+This analysis treats roster draws as exchangeable conditional on O. Shared rendering, deterministic stress patterns, related tactical calls and prior inspection limit external validity. There is no new calibration fit or probabilistic forecast. The intervals do not account for simulator shift or choice of tracker after observing O. A zero lower bound for the ball is compatible with no benefit.
+
+\clearpage
+\section{Shared failures and interactions}
+Let $N$ be the seven sources. Average a source's increment over its positions in all feature orderings. A particular predecessor set $S$ occurs in $|S|!(6-|S|)!$ orderings, so its exact allocation in points is
+\[
+ \phi_i=100\sum_{S\subseteq N\setminus\{i\}}
+ \frac{V(S\cup\{i\})-V(S)}{7{6\choose |S|}} .
+\]
+The increments telescope to the complete gain within each roster. We verified that identity before aggregation. A share depends on the intervention menu. It does not assign blame uniquely to a software module.
+
+\exhibit{Hybrid single effects and allocation across all orders}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Source & Hybrid & Fixed & Lost & Integrated share & Hybrid share & Drop cost\\\midrule
+A & 75.00 & 177 & 25 & 6.95 & 8.01 & 3.83\\
+B & 74.67 & 156 & 8 & 8.50 & 6.17 & 1.08\\
+C & 80.00 & 222 & 10 & 18.58 & 17.87 & 17.25\\
+D & 63.67 & 19 & 3 & 0.66 & 0.58 & 0.00\\
+E & 62.50 & 2 & 0 & 0.04 & 0.06 & 0.00\\
+F & 64.83 & 31 & 1 & 1.44 & 1.36 & 0.00\\
+G & 67.50 & 62 & 0 & 6.08 & 2.03 & 0.00\\
+\bottomrule\end{tabular}}}
+
+Fixed and lost use the hybrid reference here. Drop cost removes one source from the complete integrated intervention. Redundant signals can have a zero drop cost yet rescue real baseline errors. For an isolated pair compute $100[V(ij)-V(i)-V(j)+V(\varnothing)]$. Of 21 integrated pairs, camera and identity add 4.42 points beyond simple addition. Identity and selection overlap by 7.67 points in the opposite direction. Detection and identity overlap by 4.92. The camera plus identity result alone reaches 93.42 percent whole, 99.71 percent named and 0.74 feet. The hybrid with camera and detection reaches 94.33 percent whole.
+
+\exhibit{Order sensitivity and tail risk}{{\footnotesize\begin{tabular}{lrrrrrr}\toprule Sources & Whole & P95 & Tail & Rotation & Hybrid whole & Hybrid tail\\\midrule
+base & 56.17 & 3.12 & 25.07 & 56.42 & 62.33 & 19.57\\
+A & 65.00 & 2.31 & 21.22 & 63.76 & 75.00 & 16.35\\
+AB & 75.42 & 1.98 & 13.62 & 73.85 & 79.58 & 13.06\\
+ABC & 98.42 & 0.12 & 3.54 & 99.54 & 98.42 & 3.56\\
+ABCD & 98.42 & 0.12 & 3.54 & 99.54 & 98.42 & 3.56\\
+ABCDE & 98.42 & 0.12 & 3.54 & 99.54 & 98.42 & 3.55\\
+ABCDEF & 98.42 & 0.12 & 3.54 & 99.54 & 98.42 & 3.54\\
+ABCDEFG & 98.42 & 0.12 & 3.53 & 99.54 & 98.42 & 3.53\\
+\bottomrule\end{tabular}}}
+
+P95 is the pooled 95th percentile of point error. Tail averages the largest 120 roster maxima. Rotation restricts whole accuracy to the simulator rotation flag. For example, one identity jump can inflate tail risk even if almost all other points are close. Later additions after ABC improve some distances without adding a successful roster.
+
+\clearpage
+\section{What remains when selection is perfect?}
+\exhibit{Selection with two or eleven candidates}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Scope & Successes & Whole & Named & RMSE & Tail\\\midrule
+2whole & 810 & 67.50 & 98.08 & 1.75 & 18.52\\
+2frame & 830 & 69.17 & 98.20 & 1.66 & 17.43\\
+11whole & 852 & 71.00 & 98.30 & 1.62 & 17.59\\
+11frame & 891 & 74.25 & 98.60 & 1.45 & 16.10\\
+\bottomrule\end{tabular}}}
+
+For the two-candidate bank the missed opportunity from always choosing integrated is 136 successes. For the hybrid it is 62. Neither candidate succeeds on 390 possessions. A wider bank leaves 348 unresolved, or 309 if switching every frame is permitted. Framewise choices can teleport between incompatible hypotheses. These ceilings apply only to the stated candidates and loss. Optimizing distance alone might choose a different path.
+
+\subsection*{All 526 baseline failures}
+The first miss occurred in second bins zero through seven with counts 136, 41, 46, 76, 51, 68, 42 and 66. The audit picks the larger error when both names fail at once. At the previous acquisition, that name was visible in 469 cases, occluded in 35 and outside the frame in 22. This is a timing association. An earlier bad observation can persist after a player returns.
+
+Exactly 100 failures had no singleton rescue, 191 had one, 129 had two, 90 had three, 13 had four and three had five. The complete intervention repaired 507 without losing a success. No tested coalition recovered the remaining 19. All 19 had an unavailable preceding sample, 13 failed at the first target, and nine lacked a sighting throughout the initial one-second window. Every one of the 19 was seen eventually. This is residual uncertainty for the tested information and estimator. It is impossible to infer a positive lower bound on irreducible error from these failures alone. That would require characterizing the conditional distribution of hidden paths given the same observations.
+
+\exhibit{Pre-return recovery on the integrated tracker}{{\footnotesize\begin{tabular}{lrrrrr}\toprule Seconds & Returns & Points & Before & After & Hit change\\\midrule
+up to 0.2 & 2334 & 812 & 3.37 & 1.78 & 35\\
+0.2 to 0.5 & 199 & 317 & 4.03 & 1.88 & 19\\
+0.5 to 1 & 162 & 604 & 5.77 & 4.66 & 47\\
+over 1 & 66 & 416 & 10.09 & 9.28 & 13\\
+\bottomrule\end{tabular}}}
+
+Bins include the upper endpoint. Before and after are pooled RMSE in feet. Hit change counts additional points within five feet. Nine terminal gaps have no observed return. A short gap can contain no scored point. Long gaps still exceed nine feet after an exact return. Endpoint information cannot describe an intervening cut by itself.
+
+\clearpage
+\section{From synthetic attribution to historical validation}
+Exact ball inputs lowered interpolated ball RMSE from 1.72 to 0.01 feet. Nearest-name agreement rose from 97.11 to 97.38 percent and from 97.37 to 97.60 percent on rotations. These secondary spatial probes do not validate tactical play classification. The small effect on continuity may reflect the limited role of ball features in this decoder.
+
+The historical V17 register \cite{v} contains 12 SportVU clips in one game and 72 Game Pulse clips in six games. Preserve 12 historical windows and 80 strict named spans, with five historical successes. A named span and the paired synthetic whole measure have different denominators. No clip is newly eligible. The register uses historical aggregate metadata only. It supplies neither independent visibility annotations nor signed permission.
+
+The harness checks increasing presentation times, decreasing game clocks, residuals, orientation, court bounds and one-to-one identities. It exercised 84 synthetic replacements and rejected 756 invalid variants. Resample games within each provider, suppressing uncertainty intervals with only one game. Before scoring, obtain the signed restricted evaluation scope, independent WM00-G decision, exact frozen span mappings, clock and orientation reviews, period-specific lineups and independently adjudicated visibility. Preserve restrictions on training and refrain from distributing private footage or named records.
+
+\subsection*{Investment decision}
+First stabilize court calibration through motion and cuts. Pair it with identity verification on the integrated path and robust crop extraction on the hybrid. Compare both choices because the marginal ordering changes with the tracker. Third, measure whether a selective detector update reduces the 85 integrated regressions. Next consider routing, reappearance, visibility and the ball in that order for integrated continuity. A separate tactical objective could change that priority.
+
+For Sprint 29, test a visual-only hybrid against 748 successes. Aim for at least 854, half the 212 net camera opportunity, with a positive lower paired confidence limit. Freeze settings before a fresh evaluation and retain the 19 residuals for development diagnostics only. Reject an upgrade if the gain depends on privileged input or a different denominator.
+
+\begin{thebibliography}{9}
+\bibitem{n} Databall. Foundations XXVI, study 055. Frozen motion decoder, 2026.
+\bibitem{o} Databall. Foundations XXVII, study 056. Visual initialization on O, 2026.
+\bibitem{v} Databall. Study 014 and V17 historical clip register, 2026.
+\end{thebibliography}
+
+\clearpage\appendix
+\section{Visual failure audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.77\linewidth]{forest.pdf}\\[6pt]
+\includegraphics[width=.86\linewidth]{diagnostic.pdf}
+\caption{Top, largest gain in named hits at the illustrated roster's 4.06-second sample. The image is rendered for inspection after scoring. Bottom, each column conditions on the first failed second. A roster can contribute to several rows. See the two synchronized films and private case records in the study register.}
+\end{figure}
+\end{document}

@@ -19,3 +19,4 @@ jobs:
           python -I -m databall examples/events.csv --ask "top dunk credit" --markdown
           python -I -m databall examples/events.csv --study 20 study-demo
           (cd study-demo && sha256sum -c SHA256SUMS)
+      - run: python research/tools/library.py --check

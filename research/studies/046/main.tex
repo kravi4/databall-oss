@@ -1,0 +1,215 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\rightskip=0pt plus 1fil
+\study{46}{Tactical supervision and reconstruction}{Databall Research Foundations XVII --- Hierarchical Basketball Intelligence and Counterfactual Trajectory Reconstruction}{Exploratory}
+\rightskip=0pt
+\begin{abstract}
+Across 1,200 unseen synthetic rosters the locked estimator achieved 5.149 feet RMSE and recovered 454 complete plays (37.83\%). Both targets were missed. We gained 22 plays over the previous integrated system but lost one against a matched direct readout. Scheduled tactical labels improved offensive classification over a majority control. Defense remained near majority performance. We retain the simpler controls for further testing.
+\end{abstract}
+\section{Decision and information}
+Would a tactical model replace either prior synthetic estimator? Each observation $O$ has nine visible players and the ball. The erased player is missing for all 40 ticks of an eight-second window at five hertz. The court measures 94 by 50 feet. We use future observations in the same window. No prior plays enter the main estimate. The target $X$ is an ordered sequence of planar positions. For Euclidean error $e_{it}$ in feet, require both
+\[
+ R=\sqrt{(40n)^{-1}\sum_{i,t}e_{it}^2}<2.5,\qquad
+ H=n^{-1}\sum_i {\bf1}\{\max_t e_{it}\le5\}>0.65 .
+\]
+The first weights each instant equally. The second requires an uninterrupted play. A single six-foot miss fails continuity even with 39 perfect locations. A path mean minimizes expected squared loss by completing the square, while two equally likely cuts can place this mean between both plausible routes.
+
+\exhibit{RMSE in feet and whole plays in percent on identical masks}{{\small\begin{tabular}{lrrrrrrr}\toprule Source & N & XV & Whole & XVI & Whole & XVII & Whole\\\midrule
+original & 1200 & 2.674 & 50.33 & 3.455 & 23.75 & 3.750 & 17.08\\
+follow & 1200 & 2.645 & 49.75 & 3.424 & 25.58 & 3.669 & 17.58\\
+transfer & 600 & 1.867 & 88.33 & 2.288 & 75.67 & 2.303 & 79.83\\
+hard & 400 & 7.141 & 0.75 & 7.983 & 0.75 & 7.947 & 0.75\\
+zone & 300 & 4.690 & 16.67 & 4.616 & 13.67 & 4.636 & 14.67\\
+E & 1200 & 5.312 & 35.75 & 5.226 & 36.00 & 5.149 & 37.83\\
+\bottomrule\end{tabular}}}
+
+XV and XVI are the frozen integrated controls \cite{prior,previous}. On the previously exposed D panel their replayed scores are 4.586 and 4.452 feet respectively, both with 20.50\% continuity. The randomized and signature controls reproduced 4.409 feet with 19.92\% and 4.414 feet with 25.08\%. Original, hard and follow come from A. Transfer and zone come from B. Only E is new.
+
+\clearpage
+\section{A and B. Simulation and tactical supervision}
+\textbf{E reservation.} Each of 1,200 independent seeds starting at 177000 defines a roster, matchup permutation, preferred formation, inertia and speed limits. Three support possessions precede the fourth query. Each target slot is erased 120 times. The generation check repeated the entire population, checked unique query bytes, positions and speeds, and sealed masks, code, input hash and the scoring plan before fitting. No model used E for normalization, retrieval, optimization or choice. The same researcher wrote both systems. Separate equations and a run marker provide procedural controls only.
+
+Let $d_i$ be the displacement to a changing tactical destination, $r_{ij}=p_i-p_j$ and $P_s$ Euclidean projection onto a speed ball of radius $s$. E updates
+\[
+ v'_i=P_{s_i}\left(m_i v_i+P_{5.2}\left(d_i+
+ 11\sum_j\frac{r_{ij}}{(1+\|r_{ij}\|^2)^2}\right)\right),
+ \qquad p'_i=\Pi_{\rm court}(p_i+0.2v'_i).
+\]
+Inertia varies from 0.48 to 0.82. Attack and defense start separately. Defense extrapolates motion and shades toward the ball. Some attackers reverse course and cancel the pass. Calls label scheduled intent even when execution breaks down. Proximity and ball interpolation are simplified, and contact, possession rules and vertical motion are omitted.
+
+\textbf{Development.} A separate first-order simulator moves a fraction of remaining distance per tick and caps travel at 3.4 feet. We generated 3,000 training queries and 600 held-out queries with distinct hashes. Every play schedules one of five offensive actions and one of three defenses. Training counts are 600 per attack and 1,000 per defense. Held-out counts are 120 and 200 respectively. Private arrays retain strategy, actor, partner, assigned defenders, onset, exclusive end, final actor-to-ball distance and paired alternative. A call is an instruction to a simulated player. It does not establish a successful screen or a legal handoff.
+
+The earlier control used noisy proxies and predicted two roles on D. Our labels are direct simulator variables. E tests transport under new mechanics. Actual broadcast frames, seasons, player acquisitions and real team outcomes are outside this synthetic population.
+
+\clearpage
+\section{C and F. Intent and interventions}
+Erase the hidden slot before all feature extraction. A frozen randomized temporal estimator supplies an anchor. Across five potential opponents pool mean, maximum and minimum of 20 relational channels. Append the canonical anchor and ball residual, giving 64 channels. Average in ten four-tick bins and encode the resulting 640 features into 48 dimensions.
+
+Use the factorization
+\[
+ P(X,Z,G\mid O)=P(G\mid O)P(Z\mid G,O)P(X\mid Z,G,O).
+\]
+Here $G$ denotes one of three team depth policies, $Z$ denotes two calls. Neural heads pass probability vectors to downstream layers. This approximates conditioning through soft embeddings. It does not marginalize a discrete graphical model exactly. The endpoint head predicts a residual and a path head predicts five residual knots relative to the anchor, scaled by six feet. Training samples ticks 0, 9, 19, 29 and 39. Linear decoding uses evenly spaced knots, introducing a small timing approximation. Loss sums cross-entropies, squared timing error in eight-tick units, endpoint error and direct and hierarchical reconstruction losses.
+
+\textbf{Paired experiment.} Change the offensive call cyclically while fixing the roster, timing, defensive call and random draws. The intervention changes associated handler logic. Both plays have identical observed prefixes. Defender motion changes by 0.881 feet on average in held-out pairs. The extra losses are half-weight alternative classification, 0.4 times mean squared strategy-logit drift and half-weight error in the change in residual knots. Strategy predictions agree on 99.33\% of pairs. Source strategy accuracy is 99.50\%.
+
+Evaluate $\|(\hat X'-\hat X)-(X'-X)\|$ averaged over positions. Errors were 1.135 feet for the unpaired hierarchy, 1.121 for paired learning and 1.124 for integration. Predicting zero change achieved 0.968 feet. The model sees each alternative's own observations. Even this reconstruction test failed to beat the null. It cannot establish the effect of an unobserved choice in a real game.
+
+Each seed (17, 27, 41) fits matched variants for 16 epochs using batches of 125, AdamW with step 0.003 and unit gradient clipping. No test-time gradient updates occur.
+
+\clearpage
+\section{Tactical transfer}
+\exhibit{Action recall in percent with unseen counts}{{\small\begin{tabular}{lrrrr}\toprule Role & Dev recall & E recall & E true & E predicted\\\midrule
+Screen & 18.33 & 31.01 & 258 & 269\\
+Cut & 63.33 & 50.84 & 238 & 338\\
+Handoff & 53.33 & 44.09 & 220 & 316\\
+Relocate & 84.17 & 28.26 & 230 & 131\\
+Drive & 85.00 & 24.02 & 254 & 146\\
+Switch & 48.50 & 90.79 & 380 & 1069\\
+Trap & 53.00 & 7.88 & 406 & 56\\
+Rotate & 43.50 & 7.73 & 414 & 75\\
+\bottomrule\end{tabular}}}
+
+Each side supplies 1,200 true labels. Macro F1 averages $2TP/(2TP+FP+FN)$ across all eight classes. Compare accuracy against the largest class separately for each side. Temporal intersection over union divides the nonnegative intersection duration by the span of true and estimated intervals. On the 600 held-out development queries the system predicted all eight classes. Macro F1 was 0.549 and mean temporal overlap 0.554. Endpoints are sigmoid outputs, with no ordering guarantee.
+
+E macro F1 fell to 0.312 despite predictions in all eight classes. Attack accuracy was 35.33\% versus 21.50\% majority. Defense reached 34.08\% versus 34.50\% majority. The system called 1,069 switches, missing most traps and rotations. Mean interval overlap was 0.552. Start and end errors were 0.681 and 0.778 seconds. Scheduled intervals can overstate actual execution on broken plays.
+
+\exhibit{Distances, hit rates, violations, first miss, coverage and elapsed seconds}{{\small\begin{tabular}{lrrrrrrr}\toprule Panel & ADE & FDE & Hit & Viol & First & Cover & Sec\\\midrule
+original & 2.904 & 3.516 & 83.30 & 0.00 & 5.135 & 93.92 & 5.6\\
+follow & 2.858 & 3.464 & 83.97 & 0.00 & 5.157 & 94.17 & 5.4\\
+transfer & 1.927 & 2.415 & 97.08 & 0.00 & 7.324 & 100.00 & 2.8\\
+hard & 5.674 & 12.103 & 58.79 & 0.00 & 4.226 & 34.75 & 1.8\\
+zone & 3.440 & 2.271 & 76.26 & 0.00 & 3.725 & 88.67 & 1.5\\
+E & 3.636 & 3.249 & 78.86 & 0.00 & 4.421 & 83.17 & 46.2\\
+\bottomrule\end{tabular}}}
+
+ADE averages Euclidean distance and FDE uses the last tick. Hit counts points within five feet. Violations count off-court estimates or speed above 18.01 feet per second. First miss in seconds caps at eight. Coverage uses the 12.130-foot radius from the development 90th percentile of maximum error. A wide radius can inflate coverage. It does not satisfy the five-foot criterion. Timing includes prediction and controls, with saved controls on familiar panels. It excludes scoring and joint diagnostics.
+
+\clearpage
+\section{D. Alternative full trajectories}
+Each predicted sample fills the hidden slot in a common observed play. Conditional on the hierarchical features $h$, we compare three generators trained on the same ten-dimensional residual vector $z$.
+\begin{itemize}
+\item The mixture head minimizes $-\log\sum_{k=1}^4\pi_k(h)\mathcal N(z;\mu_k(h),s_k^2(h)I)$ with a scale floor of 0.08. Weight this term by 0.08.
+\item The latent decoder uses a four-dimensional diagonal Gaussian posterior conditioned on $h,z$. Penalize squared reconstruction and 0.02 times the mean of $\mu^2+\sigma^2-2\log\sigma-1$. Draw standard normal latents at inference.
+\item The diffusion head predicts noise in $\sqrt{u}z+\sqrt{1-u}\epsilon$, with $u$ uniform between 0.01 and 0.99. Use six deterministic denoising steps from random initial noise. Clip intermediate clean residuals to two normalized units.
+\end{itemize}
+The conditioning vector is detached for these losses. Decode and project for speed, court limits and soft separation. The latter cannot guarantee noncontact. Each family supplies four samples per seed. A test changing batch size and roster order initially produced 0.975 feet of drift. Using the same seed-specific draws across queries reduced maximum drift to 0.000025 feet. This induces shared Monte Carlo error across plays.
+
+\exhibit{E distributions with 12 samples per family}{{\small\begin{tabular}{lrrrrrr}\toprule Model & Energy & Spread & Oracle & NLL & Collapse & Cover\\\midrule
+mdn & 3.551 & 3.109 & 3.699 & 12.086 & 0.00 & 71.76\\
+latent & 3.694 & 1.996 & 3.610 & 11.599 & 0.00 & 51.17\\
+diffusion & 3.711 & 3.637 & 3.833 & 12.147 & 0.00 & 69.31\\
+\bottomrule\end{tabular}}}
+
+For RMS path distance $d$, the energy score averages $d(X_k,X)$ minus half the mean pairwise distance including the diagonal. Lower is better. Spread is that pairwise distance. Collapse counts plays with spread below half a foot. Oracle takes the best of twelve per play using hidden truth. Only the sample mean enters deployable estimates. NLL uses a one-foot isotropic Gaussian kernel around each 80-coordinate sample, in nats per tick. This is a smoothed comparison, not an exact diffusion likelihood. Cover measures the fraction of individual coordinates in the sample range. The joint disappearance analysis below instead represents uncertainty over shared assignments.
+
+\clearpage
+\section{E. Matching through disappearance}
+Select the $k$ opponents farthest from visible members of the missing side and translate their tracks toward the expected matchup. For each identity and path use three times its normalized historical matchup distance if available. For visible return boundaries add displacement cost divided by four and velocity-difference cost times one half at both ends. Alternate row and column normalization in log space for 50 iterations on $\exp(-C/1.4)$. This solves an entropy-regularized relaxation of minimum assignment cost. We tested unit marginals and nonzero finite gradients. Normalize products of transport entries across all $k!$ permutations. Select one assignment for the entire play, correct boundary residuals by interpolation and project motion. In cold full gaps permutations tie and index order resolves ambiguity.
+
+\exhibit{First 120 E queries. Gap 1 hides ticks 8 through 31}{{\small\begin{tabular}{lrrrrrrrr}\toprule Slots & Gap & History & Feet & PI ft & IDF1 & Close & Switch & NLL\\\midrule
+1 & 0 & cold & 9.818 & 9.818 & 44.15 & 0 & 0 & -0.000\\
+1 & 0 & history & 9.818 & 9.818 & 44.15 & 0 & 0 & -0.000\\
+1 & 1 & cold & 5.153 & 5.153 & 84.97 & 0 & 0 & -0.000\\
+1 & 1 & history & 5.153 & 5.153 & 84.97 & 0 & 0 & -0.000\\
+2 & 0 & cold & 18.568 & 8.875 & 42.96 & 8 & 3 & 0.693\\
+2 & 0 & history & 8.900 & 8.875 & 42.96 & 8 & 3 & 0.063\\
+2 & 1 & cold & 4.885 & 4.787 & 83.66 & 7 & 8 & 0.035\\
+2 & 1 & history & 4.885 & 4.787 & 83.66 & 7 & 8 & 0.053\\
+3 & 0 & cold & 21.073 & 8.063 & 43.16 & 30 & 35 & 1.792\\
+3 & 0 & history & 8.076 & 8.063 & 43.16 & 30 & 35 & 0.179\\
+3 & 1 & cold & 4.835 & 4.763 & 84.21 & 27 & 33 & 0.138\\
+3 & 1 & history & 4.835 & 4.763 & 84.21 & 27 & 33 & 0.187\\
+4 & 0 & cold & 21.371 & 7.557 & 43.36 & 49 & 77 & 3.178\\
+4 & 0 & history & 7.566 & 7.557 & 43.36 & 49 & 77 & 0.277\\
+4 & 1 & cold & 4.643 & 4.577 & 85.14 & 46 & 75 & 0.261\\
+4 & 1 & history & 4.643 & 4.577 & 85.14 & 46 & 75 & 0.352\\
+5 & 0 & cold & 21.898 & 7.336 & 43.76 & 68 & 148 & 4.787\\
+5 & 0 & history & 7.343 & 7.336 & 43.76 & 68 & 148 & 0.462\\
+5 & 1 & cold & 4.503 & 4.408 & 85.42 & 67 & 117 & 0.447\\
+5 & 1 & history & 4.503 & 4.408 & 85.42 & 67 & 117 & 0.597\\
+\bottomrule\end{tabular}}}
+
+Feet uses labeled identities. PI minimizes over fixed permutations. IDF1 measures valid five-foot matches recoverable under a consistent relabeling. Close counts plays with a separation below five feet. Switch counts consecutive valid assignment changes. NLL scores the least-error permutation in nats. The mode is discrete despite differentiable transport. The multi-player distribution covers joint assignment hypotheses conditional on candidate geometry.
+
+\clearpage
+\section{Ablations and decision}
+\exhibit{Distance and whole-play percentage by source}{{\small\begin{tabular}{lrrrrrr}\toprule Menu & A ft & Pct & B ft & Pct & E ft & Pct\\\midrule
+base & 3.689 & 18.58 & 2.303 & 80.33 & 5.128 & 37.92\\
+B & 4.005 & 13.42 & 2.306 & 79.83 & 5.140 & 38.08\\
+C & 3.716 & 18.33 & 2.306 & 80.33 & 5.122 & 38.08\\
+D & 3.746 & 18.33 & 2.292 & 79.50 & 5.144 & 38.42\\
+E & 3.637 & 18.67 & 2.383 & 73.17 & 5.244 & 36.17\\
+F & 4.010 & 13.50 & 2.304 & 80.00 & 5.140 & 38.08\\
+BC & 3.799 & 17.17 & 2.304 & 80.50 & 5.130 & 37.92\\
+BCD & 3.763 & 17.17 & 2.297 & 80.17 & 5.133 & 38.25\\
+BCDE & 3.708 & 17.83 & 2.305 & 79.50 & 5.152 & 37.83\\
+BCDEF & 3.750 & 17.08 & 2.303 & 79.83 & 5.149 & 37.83\\
+CDEF & 3.708 & 17.67 & 2.305 & 79.33 & 5.153 & 37.83\\
+BDEF & 3.784 & 16.33 & 2.305 & 79.50 & 5.158 & 37.75\\
+BCEF & 3.762 & 17.08 & 2.309 & 79.33 & 5.152 & 37.58\\
+BCDF & 3.811 & 16.58 & 2.299 & 80.33 & 5.134 & 38.17\\
+mdn & 4.152 & 13.08 & 2.567 & 74.00 & 5.227 & 36.83\\
+latent & 4.022 & 13.83 & 2.479 & 77.00 & 5.217 & 36.42\\
+diffusion & 4.861 & 8.08 & 2.681 & 72.50 & 5.486 & 30.33\\
+prior & 3.455 & 23.75 & 2.288 & 75.67 & 5.226 & 36.00\\
+old15 & 2.674 & 50.33 & 1.867 & 88.33 & 5.312 & 35.75\\
+random & 3.666 & 18.42 & 2.431 & 72.00 & 5.206 & 37.17\\
+\bottomrule\end{tabular}}}
+
+A denotes the evaluation infrastructure. B uses uniform team context with learned tactical probabilities. C is the unpaired hierarchy. D averages generated paths. E corrects the anchor toward transport-weighted opponents. F uses the paired hierarchy. Base is the direct readout. For each menu blend the mean of active predictions at 45 percent with the randomized anchor at 55 percent and project. Standalone generator rows use their sample means. Single-slot transport combines tick costs with 45 percent whole-play cost. Removing a branch leaves shared training and features intact. These comparisons measure menu dependence.
+
+\clearpage
+\section{Uncertainty and implications}
+\exhibit{Paired E changes in feet and percentage points, 95\% limits}{{\small\begin{tabular}{lrrrr}\toprule Control & Low ft & High ft & Low pp & High pp\\\midrule
+prior & -0.109 & -0.049 & 0.58 & 3.17\\
+old15 & -0.213 & -0.114 & 0.50 & 3.67\\
+random & -0.086 & -0.032 & -0.50 & 1.83\\
+base & 0.014 & 0.028 & -0.50 & 0.33\\
+\bottomrule\end{tabular}}}
+
+Resample complete rosters with replacement in 10,000 draws, recomputing the root after averaging squared errors. Conditioning on the frozen seeds and generator omits model-selection and simulator uncertainty. At 65\%, the nominal binomial standard error is 1.38 percentage points. A normal approximation at two-sided 5\% size and 80\% power gives a detectable difference near 3.9 points against a fixed reference. The primary decision requires both thresholds. All secondary intervals are descriptive with no familywise claims.
+
+Primary 95\% intervals were 4.906--5.393 feet and 35.08--40.58\%. Relative error fell 1.5\% versus XVI, yet rose against the direct readout. Compared with XVI we gained 44 complete plays and lost 22. Against the direct readout we gained three and lost four. A retrospective tail audit found that 120 plays account for 48.73\% of squared error. Only 16 of 746 failures began at the first tick. This motivates testing failure timing on new data.
+
+Cold continuity was 37.67\% for attackers and 38.00\% for defenders. Mixing 60\% of the old three-play signature estimate with 40\% of the current integrated prediction before projection gave 4.976 feet and 40.58\%. The signature alone reached 5.022 and 41.92\%, versus 5.038 and 40.17\% for XVI with history. A new proposal should improve on the direct readout and both integrated controls before replacing them.
+
+Two absent teammates gave 18.568 feet cold and 8.900 with history, at the same permutation-invariant error of 8.875. Memory improved identity allocation. The remaining spatial error is substantial. Retest explicit path branching for late defensive reactions and evaluate class-balanced recall against timing-only controls.
+
+\section{Reproduction and scope}
+The exploratory register links the frozen plans, scripts, environment, usage and saved diagnostics. The prior exposed panels are descriptive controls. No provider data, paid jobs or external publication were involved. Treat E as exposed after this study. Unseen claims require new reservations. The masks identify the missing roster slot and the scorer knows the clock exactly. Neither assumption is guaranteed during real occlusions.
+
+\begin{thebibliography}{9}
+\bibitem{prior} Databall. Research Foundations XV. Study 044, local working paper, 2026.
+\bibitem{previous} Databall. Research Foundations XVI. Study 045, local working paper, 2026.
+\end{thebibliography}
+\clearpage
+\section{Visual audit}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.67\linewidth]{forest.pdf}\\[5pt]
+\includegraphics[width=.67\linewidth]{diagnostic.pdf}
+\caption{First E query above and first familiar A query below at 4.4 seconds. Each line connects the reconstructed position to the erased target. Films additionally show the largest miss in each panel.}
+\end{figure}
+\end{document}

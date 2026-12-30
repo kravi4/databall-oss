@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{20}{Broadcast reconstruction}{When does filling a gap preserve a basketball possession?}{V22 / development}
+\begin{abstract}
+A motion model reduced mean position error from 2.28 to 1.32 feet when we hid individual players between known optical endpoints. On 528 missing broadcast observations the direction reversed. Mean error rose from 21.21 to 21.51 feet. Across 84 historical clips our complete system gained 232 correct positions over V17 and preserved exactly the same five of 80 player spans. No complete ten-player window passed. We reject promotion and identify where independent visual evidence is most valuable.
+\end{abstract}
+\section{Decision and population}
+Suppose a weak-side defender tags the roller before returning to a shooter. Correct attribution requires that the same defender remain identifiable before and after the action. A plausible interpolated path can conceal an exchange of identities. We ask whether a reconstruction system can follow each required player throughout a possession and whether a model trained with optical endpoints can recover broadcast gaps.
+
+We verified the V21 archive and reproduced its development scores in isolation. Across twelve historical seasons ending in 2015--2026 we count 632 nonempty SportVU entries and 666 Game Pulse members containing 19,440,900 records. Of 1,298 games, 1,133 match a video listing. A listing supplies no frames. The paired study remains seven games, with 50,393 cached native measurements and 84 clips. Only 12 strict windows supply eligible continuous spans. The one SportVU game contributes 33 spans in four windows. Game Pulse contributes 47 in eight. Repeated evaluation on this small material limits inference to development.
+
+The separate motion study selected 128 regular games per source by a seeded hash after exclusions. Entire games were assigned to training, calibration and testing before extraction. Two training games and one test game in Game Pulse yielded no usable windows and stayed in the manifest. The realized counts are 190, 32 and 31 games. They produced 128,070, 21,777 and 20,940 masked targets respectively. Several targets can share an interval. Game assignment prevents direct overlap between these splits. This is retrospective cross-era research.
+
+\section{Measurements and loss}
+Let $x_{it}$ be player $i$'s floor location in feet, $K_{it}$ a track token, and $A_{it}$ the presence of an issued estimate for that team and jersey. We use the frozen phase convention $j=t-2$ at five samples per second. For a required interval $I$ define
+\[
+ h_{it}=A_{ij}\ind\{\|\hat x_{ij}-x_{it}\|_2\leq5\},\qquad
+ S_i(I)=\ind\{|\{K_{ij}:t\in I\}|=1\}\prod_{t\in I}h_{it}.
+\]
+Missing indices fail, including 1,210 initial reference observations previously omitted from a case export. Summing all player denominators restores 68,670. We count each required span equally. Precision divides hits by all issued predictions under the archived scorer. A separate calibration analysis conditions on matching labels. Clock phase, physical visibility and actual defensive intent remain latent.
+
+\section{What was fitted}
+We freeze V17 names and evaluate all subsets of five changes. C uses the archived timestamp correction. Sixteen unique candidates among 82 event checks have median absolute discrepancy 350 ms and 90th percentile 1,410 ms. Sparse clocks cannot establish subframe synchronization. D fits two-dimensional residuals on archived ankle and mask features. Training examples require initial error at most six feet and proxy visual support. This selection favors easy cases. E transports existing positions through a temporally adjusted planar map. A separate differentiable camera minimizes robust proxy reprojection with an orthonormal rotation, translation, log focal length and radial term. In camera coordinates $u=(X/Z,Y/Z)$, the image prediction is
+\[
+ \pi(u)=c+\exp(\ell)(1+k\|u\|^2)u .
+\]
+The median pixel residual to prior-generated targets fell from 78.39 to 16.23. Mean floor error on twelve provisional checks rose from 1.86 to 4.58 feet. Fitting a proxy more closely offers no assurance of better geometry. We excluded that physical camera from the primary candidate.
+
+F scores reciprocal identity alternatives using temporal digit votes, appearance and track evidence. A conservative gate requires positive support from both sides and a probability above 0.95. The three broadcast groups hold out the SportVU game, the regular Game Pulse game or the entire Finals series. The nine fitted heads use 28,008 grounding, 2,042 swap and 739 gap examples across held groups. These are proxy responses from aligned optical observations. We had zero new independent visual annotations. Prior detectors and track assignments are inherited.
+
+G combines retrospective within-track smoothing with endpoint-conditioned motion. For each eligible gap we sample an interior target, hide its path and use endpoint locations and local boundary velocities. Neighbor features encode relative endpoint positions and team. A shared network pools messages from up to nine players. For the residual $r$ about linear interpolation, minimize
+\[
+ -\log\sum_{k=1}^{2}p_k(z)\,\mathcal N(r;\mu_k(z),\sigma_k(z)^2 I),
+ \quad z=\left[z_{\rm self},\frac13\sum_j\phi(e_{ij})\right].
+\]
+We compare a zero-message control. AdamW runs 18 epochs at 0.004, with batch size 512 and calibration likelihood selecting checkpoints. Missing runs range from one to fifty steps. The offline model requires evidence on both sides. It generates pointwise conditional estimates without a joint path guarantee. It cannot recover a player who never enters the field of view.
+
+\section{Frozen broadcast comparison}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Method&Start&Held&Hits&Issued&Recall \%&Precision \%\\\midrule
+V14 & 23 & 5 & 30423 & 61288 & 44.30 & 49.64\\
+V15 & 24 & 5 & 30948 & 62209 & 45.07 & 49.75\\
+V16 & 23 & 5 & 30911 & 62337 & 45.01 & 49.59\\
+V17 & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+V18 & 25 & 5 & 33038 & 66080 & 48.11 & 50.00\\
+V19 & 27 & 5 & 32951 & 66116 & 47.98 & 49.84\\
+V20 & 27 & 5 & 32594 & 64140 & 47.46 & 50.82\\
+V21 & 27 & 5 & 30070 & 64081 & 43.79 & 46.92\\
+C & 27 & 5 & 32680 & 64080 & 47.59 & 51.00\\
+D & 25 & 5 & 32647 & 64080 & 47.54 & 50.95\\
+E & 28 & 5 & 32777 & 64080 & 47.73 & 51.15\\
+F & 25 & 5 & 32673 & 64080 & 47.58 & 50.99\\
+G & 26 & 5 & 32806 & 64093 & 47.77 & 51.18\\
+CEG & 28 & 5 & 32875 & 64093 & 47.87 & 51.29\\
+BCRTS & 27 & 5 & 32840 & 64080 & 47.82 & 51.25\\
+STRICT & 20 & 1 & 25924 & 44828 & 37.75 & 57.83\\
+V22 & 28 & 5 & 32905 & 64093 & 47.92 & 51.34\\
+\bottomrule\end{tabular}
+\end{center}
+All rows share 80 spans. Single letters activate one change on V17. BCRTS is the historical backward smoother. Strict denotes the V22 abstention control. V18 still achieves the most hits among numbered versions. V22 improves precision over V17 by 0.35 percentage points and falls short of the nine-span gate. It improves SportVU from 5,073 to 5,081 hits out of 10,615 and Game Pulse from 27,600 to 27,824 out of 58,055. Neither provider gains a span. Only one window qualifies for the all-ten test.
+
+Averaging marginal contributions over 120 orders attributes 6.25 hits to C, 3.42 to D, 103.42 to E, zero to F and 118.92 to G. D alone loses 26. Every subset holds five spans. The exact paired game sign test gives $p=1$ for V22, also after Holm correction across 31 comparisons. Five contributing games give just 32 sign patterns. The 10,000 paired game and window resamples return zero change throughout because the same spans pass. A degenerate interval indicates no observed disagreements and offers little information about future performance.
+
+\plot{diagnostic}{Continuity, runtime by archived link count and V21 reassignment outcomes. The survival estimate multiplies one minus the first-break hazard. Runtime uses cached observations.}
+
+\section{Forensic results}
+V21 changed 4,325 scored observations. Initially 2,839 were correct and 156 remained or became correct. There were 117 repairs and 2,800 losses. A reciprocal lookup in the old display pointed back to the selected player in every affected row. Recovering the partner from the two same-team changes fixes review. Scoring uses saved positions and reproduces the damage. The V22 veto accepts zero changes, so improved identity recognition remains unproven.
+
+Of 75 broken spans, 53 first fail on position, 19 on absence and three at the clip boundary. Fifty-two fail at entry. Using nominal same-index alignment reduces continuity to two. A privileged clip lag yields 11, best assignment with fixed tokens four, identity relinking eight and joint lag plus relinking 17. Repairing all absent observations alone yields ten and repairing off-target positions alone yields 19. These interventions consume reference answers, overlap and cannot be added.
+
+\plot{forest}{Motion interpolation, camera proxy fit, event discrepancy, first failure counts, calibration and selective risk. The final two panels use only predictions with corresponding named targets.}
+
+\section{Transfer, uncertainty and tactical checks}
+On the optical test the graph achieves 1.321 feet mean Euclidean error against 1.326 for self motion, 1.349 for cubic interpolation and 2.283 for linear interpolation. The game-resampled 95 percent interval for graph minus linear is $[-1.030,-0.893]$ feet. Against self motion it is $[-0.0093,-0.0007]$. The additional context buys little in absolute distance. Empirical coverage of nominal 90 percent radii from 48 draws is 87.85 percent. At 25 and 50 hidden steps the means rise to 3.16 and 8.40 feet. Only 42.49 percent at 50 steps fall within five feet.
+
+On the 528 supported broadcast gaps, graph hits increase from 77 to 79 while average distance worsens. Thirteen fills are issued and none of the seven with comparable labels succeeds. This small selected subset warrants an abstention default. Among 59,690 matched broadcast estimates a 0.5 confidence cut retains 56.05 percent with 65.76 percent precision. Increasing the cut to 0.6 lowers precision. The unconditional matched 90 percent radius averages nearly 49 feet. Nominal coverage is a poor guide to usefulness.
+
+On 59,683 common positions RMSE rises from 19.61 to 19.70 feet. Across 2,073 complete shared frames nearest-opponent disagreement changes from 43.86 to 43.79 percent. Mean pair-distance error remains 6.51 feet. Ball positions hit on 1,586 of 7,215 eligible samples. These errors preclude reliable switch timing, shot contests or passing-window attribution.
+
+As an external schema check we examined ten Spanish ACB games from SkillCorner \cite{skill}. Across 1,520 labeled picks the nearest defender agrees with the supplied handler defender 1,430 times. Minimum-distance joint matching agrees 1,422 times. The same provider supplies coordinates and labels. This checks an action-specific definition in another competition. It supplies no independent NBA validation.
+
+\section{Next experiment and limits}
+The first priority is a blind review of the possession entry and time anchors. We prepared 853 tasks, including 132 additions. Two independent reviewers should record visible feet, jersey ambiguity and clock events before adjudication. At a hypothetical game-level paired standard deviation of 0.10, detecting a five-point change with 80 percent power at two-sided five percent requires about 32 independent games under a normal approximation. Series dependence and attrition increase the requirement.
+
+The cached candidate took 45.9 seconds over 84 clips. Training both optical variants took 149.6 seconds locally. Neither measures end-to-end video throughput. Raw footage, new cross-series evaluation, full visual retraining and independent tactical labels remain outstanding. We retain V17 as a research control. The full V22 candidate fails the primary endpoint.
+\begin{thebibliography}{9}
+\bibitem{skill}\href{https://github.com/SkillCorner/opendata-basketball}{SkillCorner basketball open data and event definitions}.
+\bibitem{pulse}\href{https://www.neilball.org/p/nba-released-player-tracking-data-for-2025-26-season}{Neil Johnson, Game Pulse tracking archive documentation}.
+\bibitem{nba}\href{https://official.nba.com/rule-no-1-court-dimensions-equipment/}{NBA Rule 1, court dimensions and equipment}.
+\end{thebibliography}
+\end{document}

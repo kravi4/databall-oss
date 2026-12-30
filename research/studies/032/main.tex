@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{163C50}
+\definecolor{sea}{HTML}{00695F}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\study}[4]{\def\shorttitle{#2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{sea}{DATABALL \quad / \quad STUDY #1}}\fancyhead[R]{\footnotesize\textcolor{ink}{#2}}\fancyfoot[L]{\footnotesize Research draft \quad $\cdot$ \quad #4}\fancyfoot[R]{\thepage}
+\thispagestyle{empty}\noindent{\small\bfseries\color{sea} DATABALL \quad / \quad EMPIRICAL STUDIES \quad / \quad #1 \hfill #4}\par
+\vspace{6pt}\hrule height 1pt\vspace{17pt}
+\noindent{\LARGE\bfseries\color{ink}#3\par}\vspace{10pt}
+\noindent{\small Databall research series \quad $\cdot$ \quad Working paper \quad $\cdot$ \quad Author review pending}\par\vspace{9pt}}
+\newcommand{\exhibit}[2]{\par\medskip\noindent\textbf{#1}\par\nopagebreak#2}
+\newcommand{\plot}[2]{\begin{figure}[htbp]\centering\includegraphics[width=.92\linewidth]{#1.pdf}\caption{#2}\end{figure}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\study{32}{Complementarity and transfer}{Testing Player Complementarity on New Lineups and Veteran Acquisitions}{V13 / 5D}
+\begin{abstract}
+Interactions slightly worsen pooled error on 109,517 strict lineup cases. Only 5,361 have all ten offensive pairs represented in the preceding profile window. On 1,675 arriving veterans the combined forecast also loses to the earlier-fold selector. A constrained rotation simulation increases estimated contribution while moving farther from realized minutes. We study why optimized scenario output and prediction accuracy can diverge.
+\end{abstract}
+\section{An interaction needs a reference}
+Consider a creator and a shooter. Place both on a fixed team, then replace each and finally both. If the four projected efficiencies are 119, 114, 113 and 110, their interaction is $119-114-113+110=2$ points per hundred. This difference removes additive main effects for those particular replacements. It changes when a different replacement is chosen. Historical pair residuals are weaker evidence because coaches chose both deployment and opponents.
+
+\section{Shrunk residuals and role responses}
+Let $A$ mark the offensive five, $W$ weight possessions and $e$ denote the fitted scoring residual from study 031. Define $N=A^\top WA$ and $R=A^\top W\operatorname{diag}(e)A$. For distinct players the penalized constant fit is
+\[
+ \hat c_{ij}=R_{ij}/(N_{ij}+1500).
+\]
+At 375 shared possessions only one fifth of a raw five-point advantage remains. The penalty is fixed, without an empirical estimate of pair variance. A player profile averages these estimates weighted by shared exposure. Zero shared history implies a zero interaction adjustment. Pairwise residuals overlap on each possession. Their sum is a predictor with an estimated downstream coefficient, not an accounting identity.
+
+Within player, center minutes $x$ and points plus rebounds plus assists (PRA) $y$ over observed history. Use separate slopes
+\[
+ b_i=\frac{\sum xy}{600+\sum x^2},\qquad
+ d_i=\frac{\sum (x^2-\overline{x^2})y}{60000+\sum (x^2-\overline{x^2})^2}.
+\]
+The first has units PRA per additional minute. The second is a curvature diagnostic from a separate regression. They cannot be read as jointly fitted causal derivatives. Minutes respond to game state, ability and availability. A negative curvature signal alone cannot establish fatigue.
+
+For arc and rim features $a_i,r_i$ use $\sum_{i\ne j}a_i r_j=(\sum a_i)(\sum r_i)-\sum a_i r_i$. Replace $r$ by $b$ to form a directional recipient-by-spacing proxy. Its individual edges can differ by direction. Summing both directions removes ordering from the team prediction. No directed causal effect is estimated. The three interaction features are total shared residuals, cross-player arc by rim and cross-player arc by role. Difference both sides and exposure-average over the frozen lineup cases. The result is conditional on deployment. Unknown future opponents and minutes must be forecast for a real pregame decision.
+
+\exhibit{Support by prior offensive pairs. The last row overlaps the second}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+metric & n & base & score & low & high\\ \midrule
+all known & 5361 & 52.35831 & 52.35351 & -0.01592 & 0.00122\\
+some unseen & 104156 & 50.95391 & 50.95543 & -0.00054 & 0.00405\\
+mostly unseen & 73798 & 50.75202 & 50.75323 & -0.00103 & 0.00422\\
+\bottomrule\end{tabular}\end{center}}
+\section{Acquisition transport}
+The pooled forecast uses the inherited PRA target. For an arrival with no eligible history use the control. The earlier winner is chosen on the historical parent target, including its release convention, then evaluated on nonreleased arrivals. The comparison includes differences in reference choice. H2 isolates the interaction block more directly.
+
+A transport contrast integrates a common response over two role distributions. It requires overlap and an outcome law stable under reassignment. We see completed moves and lack comparable rejected destinations. An inverse propensity correction cannot resolve hidden negotiations or interference with teammates. We withhold a causal policy estimate.
+
+\exhibit{Same-season follow-up. Linked and PRA count eligible observations}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+horizon & n & linked & pra & games & observed\\ \midrule
+1 & 1675 & 1594 & 896 & 1.00000 & 0.73526\\
+10 & 1675 & 1594 & 1371 & 9.41907 & 7.35006\\
+20 & 1675 & 1594 & 1438 & 18.18444 & 14.13425\\
+82 & 1675 & 1594 & 1492 & 41.93915 & 32.26788\\
+\bottomrule\end{tabular}\end{center}}
+Here horizon counts up to that many linked player-game records from the cutoff date. The first record can be inactive. Known participation and an observed PRA value differ. The 82-row cap is an incomplete remainder-of-season proxy. Retain the existing acquisition label for formal comparison.
+\section{Replacement and constrained allocation}
+Write $a$ for projected minutes after the transaction and $b$ for the baseline. For combined rating $s$ and approximate uncertainty $\sigma$ maximize
+\[
+ m^\top s-0.25\|m-a\|^2-0.015\sum_i m_i^2\sigma_i^2
+\]
+over 240 minutes, nonnegative with upper bounds $\min(48,a_i+6)$ for active projections and zero otherwise. A constrained quadratic solve and a halfway blend provide two alternatives. This restriction cannot discover a player with zero projected minutes. It omits positional balance and overtime.
+
+Draw 1,024 common independent Gaussian player ratings per package. Set missing means to zero and missing offensive standard errors to three. Multiply offensive errors by $\sqrt2$ as an equal-variance proxy for joint impact. For each draw compute $(m-b)^\top s/48$. These scenarios ignore posterior correlations and uncertainty in opportunity. A replacement's true variance would require subtracting twice the covariance from the sum of marginal variances.
+\exhibit{Package means. Gain is modeled points per hundred, risk is probability of a loss}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+method & n & mae & gain & risk & missing\\ \midrule
+conservative & 743 & 5.85970 & 0.89529 & 0.35066 & 1.92328\\
+fixed & 743 & 5.91518 & -0.04787 & 0.54862 & 1.92328\\
+optimized & 743 & 6.18563 & 1.83845 & 0.28048 & 1.92328\\
+\bottomrule\end{tabular}\end{center}}
+\plot{diagnostic}{Minutes error against realized allocations and historical selected surplus under downside penalties. The two outcomes have different units.}
+\section{Financial sensitivity}
+For each eligible leg add earlier closed empirical forecast errors to its predicted surplus. Rank by simulated mean less a penalty times the negative part of the lower-decile mean. Select positive scores up to the ceiling of 15 percent of each year's observed legs. This retrospective screen uses known historical candidate sets. Those sets are unavailable to a real decision maker before the season. The experiment cannot infer unobserved salary, option exercise, tax or legal feasibility.
+\exhibit{Historical screen, 2020--2026. Total in millions of dollars}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+model & penalty & selected & total m & negative\\ \midrule
+opponent.resolved raw & 0.00000 & 111 & -0.58719 & 72\\
+opponent.resolved raw & 0.25000 & 6 & -0.74224 & 4\\
+opponent.resolved raw & 0.50000 & 0 & 0.00000 & 0\\
+v12 joint & 0.00000 & 112 & -7.58148 & 73\\
+v12 joint & 0.25000 & 11 & -8.14845 & 9\\
+v12 joint & 0.50000 & 1 & 1.08200 & 0\\
+v13 joint & 0.00000 & 110 & 0.23452 & 72\\
+v13 joint & 0.25000 & 9 & 1.87655 & 5\\
+v13 joint & 0.50000 & 0 & 0.00000 & 0\\
+\bottomrule\end{tabular}\end{center}}
+The small number of claims, missing follow-up and correlated packages prevent a recommendation based on these totals. Retain the specialist models and test conservative changes to assigned minutes prospectively.
+\clearpage
+\appendix
+\section{Common registered experiment and population}
+The four V13 studies share a locked comparison family. Study 030 tests dynamic opposition. Study 031 examines player measurement. Study 032 tests lineup interactions and acquisition transfer. Study 033 defines prospective bookkeeping. The historical archive includes regular seasons ending 2015 through 2026. The ending year labels the season. Earlier papers repeatedly examined this period, including the discovery of the schedule control in study 026. Every adoption claim here is retrospective.
+
+\exhibit{Input flow. Strict counts refer to trusted history}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+season & games & strict & poss & trusted\\ \midrule
+2015 & 1230 & 1035 & 233878 & 196442\\
+2016 & 1230 & 1046 & 238228 & 202462\\
+2017 & 1230 & 1010 & 240126 & 196872\\
+2018 & 1230 & 1016 & 241730 & 199408\\
+2019 & 1230 & 1025 & 248939 & 207032\\
+2020 & 1059 & 873 & 214925 & 177101\\
+2021 & 1080 & 872 & 216576 & 174634\\
+2022 & 1230 & 982 & 244120 & 194600\\
+2023 & 1230 & 1019 & 247007 & 204566\\
+2024 & 1230 & 1013 & 245095 & 201702\\
+2025 & 1230 & 1017 & 246037 & 203671\\
+2026 & 1230 & 992 & 247585 & 199636\\
+\bottomrule\end{tabular}\end{center}}
+The full archive contains 14,439 games and 2,864,246 possessions. Strict history contains 11,900 games and 2,358,126 possessions. Restricting history changes both exposure and training information. A strict outcome subset can still inherit broader history. Team net rating uses the archived strict subset, while the other principal outcomes use the strict panel. These arms overlap and cannot be counted as independent replications.
+
+Game sides are reconstructed from possessions. Preseason player summaries close strictly before June 1 of the preceding ending year. Pregame states consume only earlier closed games. Model selection uses labels closed before the earliest evaluation cutoff in the fold. Seasons 2015--2017 initialize the histories. In 2018 a correction without support falls back to its archived control. Direct basic forecasts begin in 2019. Earlier control experiments retain their original clocks. A same-clock sort discrepancy led to a documented engineering correction and repetition of the study. The focused questions remained fixed.
+
+\section{Three paired comparisons}
+H1 compares the dynamic extension with schedule and recent net. H2 compares the full possession-weighted lineup projection with the same model excluding the three interaction terms. H3 compares the joint PRA projection against a selector using only earlier closed cases. The latter evaluates trade, signing and waiver arrivals together, counting each incoming case once. Predictions for H3 correct the named reference rather than the selector. An additional refit around the selector is stored separately.
+\exhibit{Strict hypotheses. Limits are for new minus reference loss}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrr}\toprule
+hypothesis & n & base & score & delta & low & high & holm\\ \midrule
+H1 & 7793 & 13.91415 & 13.91449 & 0.00033 & -0.00485 & 0.00513 & 0.79688\\
+H2 & 109517 & 51.02040 & 51.02162 & 0.00122 & -0.00058 & 0.00343 & 0.72656\\
+H3 & 1675 & 5.72610 & 5.73683 & 0.01073 & -0.00429 & 0.02583 & 0.72656\\
+\bottomrule\end{tabular}\end{center}}
+\plot{forest}{Annual paired differences. Each axis uses its own target units. Negative values favor the challenger.}
+
+For nonnegative exposure $w_i$ report $L=\sqrt{\sum w_i(y_i-f_i)^2/\sum w_i}$. Relative improvement is $1-L_1/L_0$. Recompute both pooled roots on each of 10,000 paired draws of seasons. Keep numerator and weight totals together. These intervals condition on archived fits. The sign test enumerates all annual signs for the equally weighted sum of annual RMSE differences. Thus the sign test and weighted bootstrap target related but distinct summaries. Kish weight size $(\sum w)^2/\sum w^2$ diagnoses concentration, without solving temporal dependence.
+
+The fixed gate requires a half-percent improvement, favorable upper paired limit, Holm-adjusted evidence below 0.05 and no increase on the full panel. No focused comparison clears it. Monetary comparisons additionally require economically meaningful changes relative to a quarter million dollars per leg. There is no automatic deployment.
+
+\section{Earlier generations and ablation}
+The broad comparison uses nine outcomes and thirteen comparators, including the named specialist and V1 through V12. Some early versions are matched refits. The control column below is the archived named specialist. The final score column is V13. Each row has its own units. Wins and surplus are historical proxy outcomes. An apparent gain relative to one reference can coexist with a loss against a stronger specialist.
+\exhibit{Paired RMSE on the inherited primary populations}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
+target & n & base & V6 & V12 & score\\ \midrule
+expansion & 18960 & 14.03722 & 14.02814 & 14.01824 & 14.02880\\
+net rating & 743 & 4.91294 & 4.94749 & 4.93961 & 4.93262\\
+opponent & 1493 & 11.07581 & 11.12925 & 11.04401 & 11.05869\\
+relocation & 1675 & 5.72563 & 5.75733 & 5.71855 & 5.73683\\
+removal & 15542 & 9.95251 & 9.95202 & 9.93384 & 9.93946\\
+rotation & 13247 & 8.44994 & 8.45638 & 8.44248 & 8.45708\\
+surplus m & 1028 & 6.22545 & 6.28462 & 6.25479 & 6.26269\\
+unseen & 109517 & 51.02456 & 51.02605 & 51.01765 & 51.02162\\
+wins & 1271 & 1.07706 & 1.08631 & 1.08210 & 1.08037\\
+\bottomrule\end{tabular}\end{center}}
+For the player and lineup panels, standardize available columns using eligible earlier rows, clip at four standard deviations and map missing standardized values to zero. Skip constant or unsupported columns. If no usable input exists retain the reference. For training residual $r$ and normalized exposure matrix $W$ the correction is
+\[
+ \hat b=(Z^\top WZ+nI)^{-1}Z^\top Wr,\qquad
+ \hat y=f_0+Z\hat b .
+\]
+Use target-specific clipping from the parent learner. The joint model uses twelve profile features. Standalone, incremental, removal and training-shuffle experiments yield 432 metric contrasts. A training shuffle is a diagnostic of row association. It need not preserve all player dependencies. The model registry retains null and adverse outcomes.
+\section{Power and dependence}
+With nine nonzero differences even perfect agreement gives a minimum two-sided probability of $2/512$. For 117 contrasts the first Holm boundary is $0.05/117$. This makes a rejection unattainable in the broad family. For three focused contrasts the first boundary is $0.05/3$. Resolution alone does not ensure power.
+\exhibit{Simulated rejection fractions. Shift measured in annual standard deviations}{\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrr}\toprule
+years & rho & shift & nominal & first holm\\ \midrule
+8 & 0.00000 & 0.00000 & 0.04400 & 0.01440\\
+8 & 0.00000 & 0.50000 & 0.22040 & 0.09300\\
+8 & 0.00000 & 1.00000 & 0.66100 & 0.40560\\
+8 & 0.40000 & 0.00000 & 0.16380 & 0.07580\\
+8 & 0.40000 & 0.50000 & 0.32340 & 0.18880\\
+8 & 0.40000 & 1.00000 & 0.66200 & 0.48120\\
+9 & 0.00000 & 0.00000 & 0.04980 & 0.01880\\
+9 & 0.00000 & 0.50000 & 0.26020 & 0.12380\\
+9 & 0.00000 & 1.00000 & 0.72760 & 0.49160\\
+9 & 0.40000 & 0.00000 & 0.17380 & 0.08220\\
+9 & 0.40000 & 0.50000 & 0.35600 & 0.22240\\
+9 & 0.40000 & 1.00000 & 0.71840 & 0.55160\\
+\bottomrule\end{tabular}\end{center}}
+For each design draw 5,000 Gaussian paths with unit marginal variance and covariance $\rho^{|i-j|}$. Enumerate signs for each path. Under positive dependence even zero shifts produce inflated rejection rates. The experiment tests an assumption, without estimating the true correlation from eight seasons. Repeated players, common schedules and overlapping training sets can all induce dependence. A future study requires separate calendar blocks and a prospectively frozen analysis.
+
+\section{Related work, ethics and reproducibility}
+Possession-value modeling motivates separating action opportunities from outcomes \cite{epv}. Spatial defense models motivate caution about latent marking \cite{spatial}. Symmetric aggregation follows a principle studied in Deep Sets \cite{sets}. Calibration and policy evaluation motivate separate probability and decision tests \cite{cal,policy}. None of these references validates the Databall proxy labels.
+
+These are private research drafts. Avoid medical interpretations, contractual claims and player rankings based on imprecise conditional effects. Do not treat a missing offer as a rejection. Preserve the uncertainty of repaired games and role assignments. Source access rights and independent review remain necessary before publication.
+
+From a fresh Databall tree with the parent releases run \texttt{sh veteran/skills\_v13/replay.sh}. Use the tool environment to run \texttt{papers/build.py --v13} and \texttt{papers/verify13.py}. Each paper includes aggregate evidence hashes, editable source and local PaperOrchestra materials \cite{orchestra}. The local reader checks extraction. No external writing service or publication was used.
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{spatial} A. Franks, A. Miller, L. Bornn and K. Goldsberry. Characterizing the Spatial Structure of Defensive Skill in Professional Basketball. \arx{1405.0231}.
+\bibitem{policy} M. Dudík, J. Langford and L. Li. Doubly Robust Policy Evaluation and Learning. \arx{1103.4601}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}
+\begin{thebibliography}{9}\raggedright
+\bibitem{epv} D. Cervone, A. D'Amour, L. Bornn and K. Goldsberry. A Multiresolution Stochastic Process Model for Predicting Basketball Possession Outcomes. \arx{1408.0777}.
+\bibitem{sets} M. Zaheer et al. Deep Sets. \arx{1703.06114}.
+\bibitem{cal} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On Calibration of Modern Neural Networks. \arx{1706.04599}.
+\bibitem{spatial} A. Franks, A. Miller, L. Bornn and K. Goldsberry. Characterizing the Spatial Structure of Defensive Skill in Professional Basketball. \arx{1405.0231}.
+\bibitem{policy} M. Dudík, J. Langford and L. Li. Doubly Robust Policy Evaluation and Learning. \arx{1103.4601}.
+\bibitem{orchestra} Y. Song, Y. Song, T. Pfister and J. Yoon. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026. \arx{2604.05018}.
+\end{thebibliography}
+\end{document}
