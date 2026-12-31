@@ -31,6 +31,32 @@ class Native(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             optical.membership(np.zeros((3, 4)), ["train", "cal", "test"])
 
+    def test_worlds(self):
+        import worlds, json, cascade
+
+        specs = json.loads(worlds.SCHEMA.read_text())
+        self.assertEqual(set(specs), {f"{k:03}" for k in worlds.STUDIES})
+        self.assertEqual(len(specs), 20)
+        for k, (n, stem) in worlds.STAGES.items():
+            self.assertTrue((native.SRC / f"sprint{n}" / (stem + ".py")).is_file())
+            self.assertEqual(specs[f"{k:03}"]["x"][0][0], 1200)
+        for n, commands in cascade.PLAN.items():
+            for command in commands:
+                name = command.split()[0]
+                if name != "followcache":
+                    self.assertTrue(
+                        (native.SRC / f"sprint{n}" / (name + ".py")).is_file()
+                    )
+        a = np.ones((2, 40, 11, 2), dtype="f")
+        spec = {"x": [list(a.shape), a.dtype.str]}
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            worlds.validate({"x": a}, spec)
+        a[0, 0, 0, 0] = 95
+        with self.assertRaisesRegex(ValueError, "off court"):
+            worlds.validate({"x": a}, spec)
+        a[0, 0, 0, 0] = 2
+        worlds.validate({"x": a}, spec)
+
     def test_missing_parent(self):
         with self.assertRaisesRegex(ValueError, "missing input"):
             native.run(41, self.d / "out", self.d)

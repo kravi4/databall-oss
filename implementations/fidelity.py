@@ -5,16 +5,56 @@ import json
 
 ROOT = Path(__file__).resolve().parent
 SPEC = {
-    "002": ("Tactical fits", "courts.py", "Upstream action reconstruction and downstream evaluation"),
-    "004": ("State fits", "courts.py", "Prepared possessions and a constant load prior"),
-    "009": ("Motion model", "optical.py", "Trajectory extraction and identity adjudication"),
-    "015": ("Defense estimates and scores", "courts.py", "Event construction and downstream player validation"),
-    "020": ("Graph motion model", "optical.py", "Optical ingestion and downstream identity analysis"),
-    "026": ("Dynamic action models", "courts.py", "Profile construction from prepared data and downstream evaluation"),
-    "029": ("Robust motion experiment", "optical.py", "Field corruptions and independent tracking evidence"),
-    "030": ("Team strength models", "courts.py", "Prepared baseline forecasts and adapted comparison loop"),
-    "034": ("Detection and landmarks", "optical.py", "External comparators and native feed throughput"),
-    "042": ("Native arena stages", "native.py 042", "Six-component rounding mismatch. Full chain and independent BYOD run unverified"),
+    "002": (
+        "Tactical fits",
+        "courts.py",
+        "Upstream action reconstruction and downstream evaluation",
+    ),
+    "004": (
+        "State fits",
+        "courts.py",
+        "Prepared possessions and a constant load prior",
+    ),
+    "009": (
+        "Motion model",
+        "optical.py",
+        "Trajectory extraction and identity adjudication",
+    ),
+    "015": (
+        "Defense estimates and scores",
+        "courts.py",
+        "Event construction and downstream player validation",
+    ),
+    "020": (
+        "Graph motion model",
+        "optical.py",
+        "Optical ingestion and downstream identity analysis",
+    ),
+    "026": (
+        "Dynamic action models",
+        "courts.py",
+        "Profile construction from prepared data and downstream evaluation",
+    ),
+    "029": (
+        "Robust motion experiment",
+        "optical.py",
+        "Field corruptions and independent tracking evidence",
+    ),
+    "030": (
+        "Team strength models",
+        "courts.py",
+        "Prepared baseline forecasts and adapted comparison loop",
+    ),
+    "034": (
+        "Detection and landmarks",
+        "optical.py",
+        "External comparators and native feed throughput",
+    ),
+    "042": (
+        "Native arena stages",
+        "native.py 042",
+        "Four RMSE checks pass. Reused control differs beyond reported precision. Full chain unverified",
+    ),
     "023": (
         "Original choice experiment",
         "panels.py 023",
@@ -58,6 +98,95 @@ SPEC = {
 }
 
 
+def group(script, gap, items):
+    for k, stage in items.items():
+        assert k not in SPEC
+        SPEC[k] = (stage, script, gap)
+
+
+group(
+    "lineup_folds.py",
+    "Requires point-in-time player profiles and lineup cases. First-appearance selection remains upstream",
+    {"001": "Original rolling lineup trainer"},
+)
+group(
+    "acquisitions.py",
+    "Prepared covariates and fixed 25-game outcomes. Missing upstream cohort and complete benchmark suite",
+    {
+        "005": "Original trial nuisance fits and pseudo-outcomes",
+        "008": "Minutes-to-production correction only",
+        "010": "Joint hurdle, empirical residuals and copula",
+        "016": "Direct and stacked minutes fits",
+        "017": "Two surplus distributions and risk calibration",
+        "028": "Destination utility and smoothed choice likelihood",
+    },
+)
+group(
+    "rotations.py",
+    "Prepared complete rosters and adapted predictors. No historical acquisition selection or full panel inference",
+    {
+        "003": "Arrival-preserving allocation",
+        "006": "Hurdle, minutes projection and lineup intervals",
+        "007": "Gaussian fit and predictive scores",
+        "011": "Paired loss contrasts only",
+        "012": "Possession simulation and opportunity allocation",
+        "013": "V9 insertion simulation",
+        "018": "V10 insertion simulation",
+        "024": "V11 insertion simulation",
+    },
+)
+group(
+    "season_replay.py",
+    "Prepared shots, boxes or schedule. Requires real feature vintages and release-specific controls",
+    {
+        "022": "Coach and team substitution hazards",
+        "027": "Forecast issuance and settlement only",
+        "031": "Possession profile estimator",
+        "032": "Pair profile construction only",
+        "033": "Local event registration and historical predictions",
+    },
+)
+group(
+    "identities.py",
+    "Controlled corruptions of supplied tracks. Missing independent visual identity and broadcast evaluation",
+    {
+        "014": "Gap classification and calibration",
+        "019": "Segment motion smoothing",
+        "021": "Robust trajectory smoother",
+        "025": "Kalman measurement model",
+        "035": "Reciprocal swaps",
+        "036": "Dynamic assignment",
+        "037": "Spatial identity association without digit cues",
+    },
+)
+group(
+    "relationships.py",
+    "Prepared independent panels. Event ownership, matching, transport and analyst validation remain upstream or outside scope",
+    {
+        "061": "Raw and matched pair accounting",
+        "063": "Five shot-probability models",
+        "064": "Hierarchical player and zone fits",
+        "069": "Directional rolling ridge forecasts",
+    },
+)
+SPEC["043"] = (
+    "Partial training",
+    "cascade.py 043",
+    "Nine population files, refits, diffusion, role and long fits exercised. Routing, scoring and full chain unverified",
+)
+for i in [*range(44, 61), 62, 66, 67]:
+    k = f"{i:03}"
+    if i <= 53:
+        gap = f"Experimental cascade.py {k} training chain unverified. Historical assertions limit BYOD."
+    else:
+        gap = "No full pixel training or identity evaluation. 057 reuses the 056 scene."
+    SPEC[k] = (
+        "Population only" if i <= 53 else "Population and sample rendering",
+        f"worlds.py {k}",
+        gap,
+    )
+
+
 def render():
     studies = json.loads((ROOT / "studies.json").read_text())
     assert [s["id"] for s in studies] == [f"{n:03}" for n in range(1, 71)]
@@ -66,7 +195,7 @@ def render():
         "",
         "[Commands and data contracts](native.md) · [Compact training for all 70](training.md) · [Original source index](INDEX.md)",
         "",
-        "Each row identifies the furthest archived execution path available here. A shared benchmark tests a release's forecast model on supplied features. It cannot stand in for a paper-specific experiment. Compact-only rows have no native command. The final column identifies outstanding work or scope limits.",
+        "Each row identifies an exercised stage. See the [workflows and verification limits](prepared.md). None of the population-only or partial rows counts as full reproduction. A shared benchmark tests a release's forecast model on supplied features. It cannot stand in for a paper-specific experiment. Compact-only rows have no native command. The final column identifies outstanding work or scope limits.",
         "",
         "| Paper | Execution level | Script under implementations | Outstanding or conditional |",
         "|---|---|---|---|",

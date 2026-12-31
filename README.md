@@ -18,9 +18,17 @@ Run the original simulation chain for Studies 039–041, including all three gen
 uv run --script implementations/native.py 041 --out ../assignment
 ```
 
-Both Study 040 discrepancies now reproduce at published precision on the recorded runtime. [Inspect the checkpoint verification and Study 042 residual](implementations/native.md#read-the-evidence).
+[Verify Studies 040 and 042](implementations/native.md#read-the-evidence). The Study 042 six-component RMSE now matches at 4.277 feet after rebuilding the temporal checkpoints with the recorded runtime.
 
-**Pick a starting point.** The [native guide](implementations/native.md#exercise-the-prepared-input-runners) includes possession, team strength, trajectory and pixel models with editable example inputs. Across the 70 papers, 18 have study-specific archived stages, 22 have shared benchmarks and 30 have compact workflows alone. Coverage varies within the first group. The [per-paper ledger](implementations/native-coverage.md) lists each remaining gap.
+**Start with a real training loop.** This command fits the archived Study 001 lineup networks on synthetic data, reloads their weights, scores 11 held-out seasons in two cohorts and repeats the work through the supplied-data interface.
+
+```bash
+python3 implementations/check_prepared.py lineup_folds --out ../lineup-check
+```
+
+[Choose a research workflow](implementations/prepared.md) · [See every remaining gap](implementations/native-coverage.md)
+
+All 70 papers have compact workflows. The deeper paths vary. For 49 papers we can run specific archived estimators, transforms or scoring stages. Study 043 has partial training. For the other 20 the verified path covers simulation inputs, including sample rendering for ten. **Full native reproduction of all 70 remains open.**
 
 ## Train from observations across all 70 papers
 

@@ -2,6 +2,8 @@
 
 [Coverage of all 70 studies](native-coverage.md) · [Original sources](INDEX.md) · [Smaller training workflows](training.md)
 
+[New prepared-data workflows and input contracts](prepared.md)
+
 ## Choose an experiment
 
 Run from the repository root with uv, Python 3.12 and a new output path outside the checkout. The first invocation resolves libraries. No Databall account, cloud bucket or private database is needed. Run one command at a time on a machine with spare CPU, memory and disk. The simulation chain can take tens of minutes or longer. It creates thousands of files.
@@ -47,7 +49,20 @@ Run this after the synthetic 041 command above. Use only checkpoints you created
 uv run --script implementations/verify_relational.py ../assignment/var/foundation11 ../assignment/var/foundation12/fresh.npz
 ```
 
-**042 remains provisional.** The local stage run through ensemble reused earlier 041 controls. On panel 3, temporal RMSE was 3.545922 feet (paper 3.546). The six-component model gave 4.277577 (rounds to 4.278, paper 4.277). The discrepancy is open. Inspect `anchor-comparison.json` even when training exits successfully. The launcher does not recreate the archival freeze, figures or sign-off.
+### Study 042 checkpoint verification
+
+Reusing earlier 041 temporal checkpoints yielded 4.277577 (rounded 4.278). With the archived simulator panels held fixed, the three temporal networks were trained again on 041 training data with the runtime above. Their terminal losses matched the historical log. Rebuilding all 15 base caches, refitting the 20 heads at each seed, recalibrating and evaluating recovered the original panel 3 six-component value of 4.2770300110186446. Avoid mixing runtimes across stages.
+
+| Synthetic evaluation | Temporal RMSE (ft) | Six-component RMSE (ft) |
+|---|---:|---:|
+| Panel 3, 1,200 cases | 3.546 | 4.277 |
+| Panel 4, 600 cases | 8.745 | 6.386 |
+
+```bash
+uv run --script implementations/verify_arena.py ../arena/var/foundation13
+```
+
+The verifier reconstructs each erased slot from the seeded permutation, then recomputes squared Euclidean error at 40 ticks per case in the saved predictions. It checks the case losses before averaging over cases and seeds and comparing all four published values. Only use the publication comparison with the original synthetic population. The local rerun reused spatial features and other 041 weights. The separate integrated control and its paired comparison still differed at full precision. This check covers two models. It does not recreate every table, figure or archival freeze.
 
 To supply 042, add a `042/` directory to the 041 input tree below. Run `uv run --script implementations/native.py 042 --inputs ../tracks --out ../my-arena`. Supply `p0.npz` through `p4.npz` with 7200, 1800, 1200, 1200 and 600 plays. Each needs float32 `x[N,40,11,2]` in feet at 5 Hz, binary `state[N,40,6]` (screen, trap, rotation, cut, mismatch, breakdown) and integer `marks[N,40,5]` in 0–5. Follow [arena.py](source/foundation/sprint13/arena.py) for ordering. Supply coordinate arrays alone in `rotation.npy`, `adapt.npy`, `repeat.npy` with 3600, 3600 and 1200 plays. Repeated tracks are rejected. Seed indices are local identifiers. Ensemble evaluation still draws fresh synthetic challenges. The input validator passed on generated arena files. An independent BYOD chain remains untested.
 
