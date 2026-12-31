@@ -11,6 +11,7 @@ Run from the repository root with uv, Python 3.12 and a new output path outside 
 | Nine-network pilot | `uv run --script implementations/native.py 039 --out ../pilot` | Simulator, three model variants at three seeds, validation choice and two held-out tasks |
 | Invisible player | `uv run --script implementations/native.py 040 --out ../relational` | 039 followed by all 60 relational fits, refits, invariants, scoring, report and challenge |
 | Assignment and temporal models | `uv run --script implementations/native.py 041 --out ../assignment` | 039 and 040 followed by assignment, 63 main fits, refits, ten evaluation modes and follow-up |
+| Arena | `uv run --script implementations/native.py 042 --out ../arena` | 039–041 plus panels, refits, path cache, expansion, ablations, stress, adaptation and ensemble |
 | Ten-player scoring | `uv run --script implementations/native.py 070 --out ../ten` | Archived 1,200-case scoring and paired bootstrap on prepared simulated forecasts |
 | Destination choice | `uv run --script implementations/panels.py 023 --out ../choice` | Original rolling conditional logit fits and menu scoring |
 | Identity resolution | `uv run --script implementations/panels.py 038 --out ../identity` | Original linkage models, calibration and decision thresholds |
@@ -31,14 +32,51 @@ For synthetic 039–041 runs, inspect `anchor-comparison.json` for selected RMSE
 | [039](../research/studies/039/main.pdf) | JEPA repair | 10.471 | 10.471 |
 | 039 | JEPA forecast | 5.530 | 5.530 |
 | [040](../research/studies/040/main.pdf) | Frozen 039 | 14.543 | 14.543 |
-| 040 | ABCDEF | 11.714 | **11.893** |
+| 040 | ABCDEF | 11.714 | 11.714 |
 | [041 follow-up](../research/studies/041/main.pdf) | 039 | 15.271 | 15.271 |
-| 041 follow-up | 040 | 17.730 | **17.606** |
+| 041 follow-up | 040 | 17.730 | 17.730 |
 | 041 follow-up | Motion prior | 18.483 | 18.483 |
 | 041 follow-up | Integrated | 5.712 | 5.712 |
 | 041 follow-up | Temporal | 3.597 | 3.597 |
 
-The two discrepancies share the relational model. Their cause is unresolved. Compare per-seed loss traces, simulator hashes and tensor-library versions before drawing conclusions. The tests keep the published targets fixed. This run verified the individual native stages. The complete chained 040 and 041 commands have not been independently repeated on external data.
+The relational model previously gave 11.893 and 17.606 with PyTorch 2.8 and NumPy 2.3.5. Reusing identical simulator inputs with PyTorch 2.16.0 and NumPy 2.5.5 reproduced all 60 training traces. Rescoring the saved checkpoints gave 11.714255 and 17.729554. Both libraries changed together, so the individual cause is undetermined. The table combines stage runs with reused predecessors. It does not establish end-to-end agreement on a new machine.
+
+Run this after the synthetic 041 command above. Use only checkpoints you created. The verifier uses the archived prediction interface, computes mean squared Euclidean error over masked points per seed, then takes the square root of the mean across seeds. It exits nonzero if either rounded value differs.
+
+```bash
+uv run --script implementations/verify_relational.py ../assignment/var/foundation11 ../assignment/var/foundation12/fresh.npz
+```
+
+**042 remains provisional.** The local stage run through ensemble reused earlier 041 controls. On panel 3, temporal RMSE was 3.545922 feet (paper 3.546). The six-component model gave 4.277577 (rounds to 4.278, paper 4.277). The discrepancy is open. Inspect `anchor-comparison.json` even when training exits successfully. The launcher does not recreate the archival freeze, figures or sign-off.
+
+To supply 042, add a `042/` directory to the 041 input tree below. Run `uv run --script implementations/native.py 042 --inputs ../tracks --out ../my-arena`. Supply `p0.npz` through `p4.npz` with 7200, 1800, 1200, 1200 and 600 plays. Each needs float32 `x[N,40,11,2]` in feet at 5 Hz, binary `state[N,40,6]` (screen, trap, rotation, cut, mismatch, breakdown) and integer `marks[N,40,5]` in 0–5. Follow [arena.py](source/foundation/sprint13/arena.py) for ordering. Supply coordinate arrays alone in `rotation.npy`, `adapt.npy`, `repeat.npy` with 3600, 3600 and 1200 plays. Repeated tracks are rejected. Seed indices are local identifiers. Ensemble evaluation still draws fresh synthetic challenges. The input validator passed on generated arena files. An independent BYOD chain remains untested.
+
+## Exercise the prepared input runners
+
+These examples write their own input fixtures. The second command in each pair trains again from those files. Replace the input directory with your own matching records. Keep outputs private and outside the repository.
+
+```bash
+uv run --script implementations/courts.py --out ../court
+uv run --script implementations/courts.py --inputs ../court --out ../court-refit
+uv run --script implementations/optical.py --out ../vision
+uv run --script implementations/optical.py --inputs ../vision --out ../vision-refit
+```
+
+### Possessions and team strength
+
+Use the generated CSV headers as the schema. These two synthetic tables are independent experiments. Never join them by their example game IDs.
+
+* `possessions.csv` uses unique game and row keys, availability dates, team, home, inbound, period and remaining seconds, ten distinct player IDs (offense first), points and binary event flags. Include seasons ending 2015–2026 with enough trusted possessions in every season to estimate both classes. The June 1 cutoff limits fits. Study 002 estimates all, fast and slow tactical coefficients. 004 runs state updates with a fixed load prior of 15. 015 fits and scores defensive outcomes. 026 uses previous-season profiles for action and lineup comparisons. Inspect `losses.csv`, `dynamic.csv` and `lagged_profiles.csv`.
+* `schedule.csv` uses one row per game with ordered team IDs, date, home indicator, team scores, positive possession counts, strict flag and seven pregame forecasts. Supply forecasts computed only from earlier information. 030 runs original state and fitting functions with a public rolling comparison loop. Compare `predictions_full.csv` and `predictions_strict.csv`. The runner cannot verify the vintage of supplied features.
+
+### Trajectories and pixels
+
+Both archives require a string `split` vector with train, cal and test represented. Assign whole games before windowing. The runner checks duplicate samples, but cannot detect different clips of the same game.
+
+* `trajectories.npz` contains finite `xy[N,T,10,2]` in feet at 5 Hz with 130–3600 continuous frames per clip and five players per team in stable order. 009 trains the motion model, 020 the graph model and 029 the robustness experiment. Inspect `results/motion19.csv`, `motion.csv` and `stress23.csv`.
+* `images.npz` contains RGB uint8 `images[N,128,224,3]`, `boxes[N,B,5]` (class 1–9 and normalized left, top, right, bottom with class 0 padding), and `landmarks[N,48,3]` (normalized x, y and visibility 0–2). Provide visible landmarks and detection targets per split. 034 trains both heads on CPU because Apple GPU backward failed on a tensor layout. An isolated copy changes device selection. Scoring stops before the separate video throughput diagnostic. Inspect `results/detection.csv` and `landmark24.csv`.
+
+Local fixture round trips matched all 11 court CSV outputs and all five listed optical score tables byte for byte. These checks exercise supplied-input training. They do not validate new historical populations, camera calibration or human identity labels.
 
 ## Supply trajectories
 

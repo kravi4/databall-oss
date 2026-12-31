@@ -5,6 +5,16 @@ import json
 
 ROOT = Path(__file__).resolve().parent
 SPEC = {
+    "002": ("Tactical fits", "courts.py", "Upstream action reconstruction and downstream evaluation"),
+    "004": ("State fits", "courts.py", "Prepared possessions and a constant load prior"),
+    "009": ("Motion model", "optical.py", "Trajectory extraction and identity adjudication"),
+    "015": ("Defense estimates and scores", "courts.py", "Event construction and downstream player validation"),
+    "020": ("Graph motion model", "optical.py", "Optical ingestion and downstream identity analysis"),
+    "026": ("Dynamic action models", "courts.py", "Profile construction from prepared data and downstream evaluation"),
+    "029": ("Robust motion experiment", "optical.py", "Field corruptions and independent tracking evidence"),
+    "030": ("Team strength models", "courts.py", "Prepared baseline forecasts and adapted comparison loop"),
+    "034": ("Detection and landmarks", "optical.py", "External comparators and native feed throughput"),
+    "042": ("Native arena stages", "native.py 042", "Six-component rounding mismatch. Full chain and independent BYOD run unverified"),
     "023": (
         "Original choice experiment",
         "panels.py 023",
@@ -23,7 +33,7 @@ SPEC = {
     "040": (
         "Native training and scoring",
         "native.py 040",
-        "Numerical disagreement and independent full BYOD rerun",
+        "Independent full BYOD rerun. Both relational RMSEs verified on recorded runtime",
     ),
     "041": (
         "Native training and scoring",

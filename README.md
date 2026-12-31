@@ -18,7 +18,9 @@ Run the original simulation chain for Studies 039–041, including all three gen
 uv run --script implementations/native.py 041 --out ../assignment
 ```
 
-The native guide also covers the original ten-player scorer, four prepared-data experiments and the V5–V13 walk-forward comparisons. Seven of nine selected simulation RMSEs matched the published values to three decimals. [Two discrepancies remain open](implementations/native.md#read-the-evidence). Full native coverage is incomplete.
+Both Study 040 discrepancies now reproduce at published precision on the recorded runtime. [Inspect the checkpoint verification and Study 042 residual](implementations/native.md#read-the-evidence).
+
+**Pick a starting point.** The [native guide](implementations/native.md#exercise-the-prepared-input-runners) includes possession, team strength, trajectory and pixel models with editable example inputs. Across the 70 papers, 18 have study-specific archived stages, 22 have shared benchmarks and 30 have compact workflows alone. Coverage varies within the first group. The [per-paper ledger](implementations/native-coverage.md) lists each remaining gap.
 
 ## Train from observations across all 70 papers
 

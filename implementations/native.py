@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
-# dependencies = ["numpy==2.3.5", "pandas==2.2.3", "scipy==1.17.0", "torch==2.8.0", "scikit-learn==1.8.0"]
+# dependencies = ["numpy==2.5.5", "pandas==2.2.3", "scipy==1.17.0", "torch==2.16.0", "scikit-learn==1.8.0"]
 # [tool.uv.sources]
 # torch = [{ index = "torch-cpu", marker = "sys_platform == 'linux'" }]
 # [[tool.uv.index]]
@@ -11,6 +11,8 @@
 """Run original study jobs with fresh, local inputs and immutable source files."""
 
 import argparse
+import arena_inputs
+import platform
 import hashlib
 import json
 import os
@@ -26,6 +28,7 @@ COUNTS = {40: [5000, 1000, 1000], 41: [6000, 1200, 1200]}
 STEPS = {
     40: "model refit test eval11 report challenge",
     41: "assignment learn refits checks run results follow extra",
+    42: "refit paths expand model13 dev evaluate stress more adapt ensemble",
     70: "stress",
 }
 
@@ -84,6 +87,12 @@ def comparison(stage, evidence):
             ("frozen", z["frozen"][0], 14.543),
             ("ABCDEF", z["ABCDEF"][0], 11.714),
         ]
+    elif stage == 42:
+        z = read("panel3")
+        values = [
+            ("temporal", z["temporal"][0], 3.546),
+            ("ABCDEF", z["ABCDEF"][0], 4.277),
+        ]
     else:
         z = read("follow")
         values = [
@@ -124,6 +133,9 @@ def run(n, work, inputs=None):
     files = []
     if inputs:
         for j in seq:
+            if j == 42:
+                files.extend(inputs / "042" / name for name in arena_inputs.FILES)
+                continue
             files.extend(
                 [inputs / f"{j:03}" / f"d{i}.npz" for i in range(3)]
                 if j in COUNTS
@@ -144,6 +156,19 @@ def run(n, work, inputs=None):
         inputs={str(p.relative_to(inputs)): sha(p) for p in files},
         jobs=[],
     )
+    if n != 70:
+        import torch
+
+        manifest.update(
+            torch=str(torch.__version__),
+            machine=platform.machine(),
+            os=platform.system(),
+        )
+        if np.__version__ != "2.5.5" or torch.__version__.split("+")[0] != "2.16.0":
+            print(
+                "Runtime differs from the archive. Check numerical agreement separately.",
+                file=sys.stderr,
+            )
     seen = set()
     for j in seq:
         index = 35 if j == 70 else j - 29
@@ -163,13 +188,23 @@ def run(n, work, inputs=None):
         )
         env.pop("PYTHONPATH", None)
 
+        if j == 42:
+            # Sprint 13 imports ../sprint12 relative to the isolated work tree.
+            for prev in range(10, 13):
+                for f in (SRC / f"sprint{prev}").glob("*.py"):
+                    check(
+                        str(f.relative_to(ROOT)) in locks, "unexpected archive module"
+                    )
+                    shutil.copyfile(f, folder.parent / f"sprint{prev}" / f.name)
+            env.update(W=str(arr.parent / "foundation12"), R=str(arr))
+
         def job(name, *args):
             print(f"{j:03}", name, *args, flush=True)
             with (folder / "run.log").open("a") as log:
                 subprocess.run(
                     [sys.executable, "-Bu", str(src / f"{name}.py"), *args],
                     cwd=folder,
-                    env=env,
+                    env=dict(env, W=str(arr)) if j == 42 and name == "refit" else env,
                     stdout=log,
                     stderr=subprocess.STDOUT,
                     check=True,
@@ -195,7 +230,13 @@ def run(n, work, inputs=None):
             job("pilot")
             job("score")
             continue
-        if j == 70:
+        if j == 42:
+            if inputs:
+                arena_inputs.supply(inputs / "042", arr, seen)
+            else:
+                job("arena")
+                job("rotation")
+        elif j == 70:
             from native_stress import write
 
             write(work, inputs / "070.npz" if inputs else None)
@@ -209,7 +250,9 @@ def run(n, work, inputs=None):
             else:
                 job("gen" if j == 40 else "generate")
         for name in STEPS[j].split():
-            if name == "results":
+            if j == 42 and inputs and name == "more":
+                continue
+            if name in ("results", "evaluate"):
                 job(name, "--lock")
             job(name)
     if not inputs and n != 70:
@@ -235,7 +278,7 @@ def run(n, work, inputs=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("id", type=int, choices=[39, 40, 41, 70])
+    parser.add_argument("id", type=int, choices=[39, 40, 41, 42, 70])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--inputs", type=Path)
     args = parser.parse_args()

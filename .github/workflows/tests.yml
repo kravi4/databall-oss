@@ -109,3 +109,30 @@ jobs:
               return r
           assert result("ten")==result("ten2")
           PY
+  prepared-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refit possession and schedule models from supplied tables
+        working-directory: implementations
+        run: |
+          python -m pip install uv
+          d="$RUNNER_TEMP"
+          uv run --script courts.py --out "$d/court"
+          uv run --script courts.py --inputs "$d/court" --out "$d/refit"
+          for f in "$d/refit/"*.csv; do cmp "$f" "$d/court/$(basename "$f")"; done
+      - name: Refit tracking and pixel models from supplied arrays
+        working-directory: implementations
+        run: |
+          d="$RUNNER_TEMP"
+          uv run --script optical.py --out "$d/opt"
+          uv run --script optical.py --inputs "$d/opt" --out "$d/opt2"
+          for f in motion19 motion stress23 detection landmark24; do
+            cmp "$d/opt/results/$f.csv" "$d/opt2/results/$f.csv"
+          done

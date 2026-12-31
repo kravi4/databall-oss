@@ -16,6 +16,21 @@ class Native(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.d = Path(t.name)
 
+    def test_arena_reuse(self):
+        seen = set()
+        x = np.random.default_rng(42).normal(size=(2, 40, 11, 2)).astype("float32")
+        native.arena_inputs.tracks(x, 2, seen)
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            native.arena_inputs.tracks(x[::-1], 2, seen)
+        with self.assertRaisesRegex(ValueError, "invalid"):
+            native.arena_inputs.tracks(x[:, :39], 2, set())
+
+    def test_duplicate_frame(self):
+        import optical
+
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            optical.membership(np.zeros((3, 4)), ["train", "cal", "test"])
+
     def test_missing_parent(self):
         with self.assertRaisesRegex(ValueError, "missing input"):
             native.run(41, self.d / "out", self.d)
