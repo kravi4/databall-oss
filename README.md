@@ -28,7 +28,17 @@ python3 implementations/check_prepared.py lineup_folds --out ../lineup-check
 
 [Choose a research workflow](implementations/prepared.md) · [See every remaining gap](implementations/native-coverage.md)
 
-All 70 papers have compact workflows. The deeper paths vary. For 49 papers we can run specific archived estimators, transforms or scoring stages. Study 043 has partial training. For the other 20 the verified path covers simulation inputs, including sample rendering for ten. **Full native reproduction of all 70 remains open.**
+All 70 papers have compact workflows. The deeper paths vary. For 50 papers we have exercised archived estimators, transforms or scoring stages, including [Study 054 with a numerical discrepancy](implementations/prepared.md#camera-training-and-evaluation). Studies 043 and 055 have partial training. For 18 the verified path covers simulation inputs, including sample rendering for eight. **Full native reproduction of all 70 remains open.**
+
+## Reconstruct a teammate analysis
+
+Start with game scores, roster roles, lineups and individual actions. This command builds the matched comparisons, trains the shot and player models and evaluates transfer forecasts across twelve simulated seasons. It then repeats the run through the CSV interface and compares the outputs.
+
+```bash
+python3 implementations/check_prepared.py historical --out ../history-check
+```
+
+See [input definitions and example outputs](implementations/prepared.md#historical-teammate-reconstruction) for your own games.
 
 ## Train from observations across all 70 papers
 

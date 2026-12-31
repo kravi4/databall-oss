@@ -2,7 +2,7 @@
 
 [Coverage of all 70 studies](native-coverage.md) · [Original sources](INDEX.md) · [Smaller training workflows](training.md)
 
-[New prepared-data workflows and input contracts](prepared.md)
+[Workflow index](prepared.md) · [Historical teammate reconstruction](prepared.md#historical-teammate-reconstruction) · [Camera replay and discrepancies](prepared.md#camera-training-and-evaluation)
 
 ## Choose an experiment
 

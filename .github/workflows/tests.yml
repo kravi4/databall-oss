@@ -142,7 +142,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        family: [lineup_folds, acquisitions, identities, relationships, rotations, season_replay, worlds]
+        family: [lineup_folds, acquisitions, identities, relationships, historical, rotations, season_replay, worlds]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -153,3 +153,28 @@ jobs:
       - run: python -m pip install uv
       - name: Refit using the supplied-input interface and compare tables
         run: python -B implementations/check_prepared.py "${{ matrix.family }}" --out "$RUNNER_TEMP/roundtrip"
+      - name: Check role availability, ownership and scoring guards
+        if: matrix.family == 'historical'
+        working-directory: implementations
+        run: uv run --script historical.py --self-test
+  camera-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv
+      - name: Compare rendered-camera training and held-out scoring across input paths
+        working-directory: implementations
+        run: |
+          d="$RUNNER_TEMP"
+          uv run --script camera_chain.py --out "$d/a"
+          mkdir -p "$d/p/053" "$d/p/054"
+          cp "$d/a/foundation/sprint24/L.npz" "$d/p/053/panel.npz"
+          cp "$d/a/foundation/sprint25/M.npz" "$d/p/054/panel.npz"
+          uv run --script camera_chain.py --inputs "$d/p" --out "$d/b"
+          uv run --script camera_verify.py "$d/a" --compare "$d/b"

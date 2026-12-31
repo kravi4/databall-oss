@@ -160,8 +160,8 @@ group(
     },
 )
 group(
-    "relationships.py",
-    "Prepared independent panels. Event ownership, matching, transport and analyst validation remain upstream or outside scope",
+    "historical.py",
+    "Requires verified constant lineups and event ownership. Restricted game/role matching. No private reconstruction, transport study or narrative validation",
     {
         "061": "Raw and matched pair accounting",
         "063": "Five shot-probability models",
@@ -172,7 +172,7 @@ group(
 SPEC["043"] = (
     "Partial training",
     "cascade.py 043",
-    "Nine population files, refits, diffusion, role and long fits exercised. Routing, scoring and full chain unverified",
+    "Nine population files, refits, diffusion, role and long fits exercised. Routing fitted. Test case generation and scoring unfinished",
 )
 for i in [*range(44, 61), 62, 66, 67]:
     k = f"{i:03}"
@@ -185,6 +185,18 @@ for i in [*range(44, 61), 62, 66, 67]:
         f"worlds.py {k}",
         gap,
     )
+
+
+SPEC["054"] = (
+    "Rendered, trained and scored",
+    "camera_chain.py",
+    "Local full arm 620/1,200 vs paper 629. See camera_verify.py for per-arm differences",
+)
+SPEC["055"] = (
+    "Three neural fits and frame policy",
+    "recovery_chain.py",
+    "Experimental --full rendering and held-out scoring unverified",
+)
 
 
 def render():

@@ -6,6 +6,10 @@ from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
 JOBS = {
+    "historical": (
+        "inputs",
+        "pairs.csv attempts.csv flow.csv investigations.csv results/predictions.csv results/rates.csv results/scores.csv results/talent2026.csv",
+    ),
     "lineup_folds": ("lineups.csv", "scores.csv channels.csv training.csv"),
     "relationships": (".", "predictions.csv rates.csv scores.csv talent2026.csv"),
     "identities": (".", "results/gate.csv errors.csv"),

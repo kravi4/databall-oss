@@ -151,9 +151,9 @@ def run(out, inputs):
                 (a.i != a.j).all()
                 and a.filter(regex="^[npsu][01]$").ge(0).all().all()
                 and not a.duplicated(
-                    ["season", "team", "comp", "tier", "i", "j", "game_id"]
+                    ["season", "team", "comp", "tier", "i", "j", "game_id", "k"]
                 ).any(),
-                "one row per pair/game",
+                "one row per pair/game/role count",
             )
         else:
             require(
